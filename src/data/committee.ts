@@ -17,6 +17,15 @@ export const committeeMembers: CommitteeMember[] = [
     roleBn: "সভাপতি",
     image: "/images/committee/mahfuz.png",
   },
+
+  {
+    id: "rasel",
+    nameEn: "Rasel Shuvo",
+    nameBn: "রাসেল শুভ",
+    roleEn: "Senior Vice President",
+    roleBn: "সিনিয়র সহ-সভাপতি",
+    image: "/images/committee/rasel.png",
+  },
   {
     id: "rakib",
     nameEn: "Rakib Hasan",
@@ -24,14 +33,6 @@ export const committeeMembers: CommitteeMember[] = [
     roleEn: "Senior Vice President",
     roleBn: "সিনিয়র সহ-সভাপতি",
     image: "/images/committee/rakib.png",
-  },
-  {
-    id: "rasel",
-    nameEn: "Rasel Shuvo",
-    nameBn: "রাসেল শুভ",
-    roleEn: "Senior Vice President",
-    roleBn: "সিনিয়র সহ-সভাপতি",
-    image: "/images/committee/rasel.png",
   },
   {
     id: "ebi",
@@ -76,7 +77,7 @@ export const committeeMembers: CommitteeMember[] = [
     image: "/images/admin/sourav.jpg",
     isKeyLeader: true,
   },
-   {
+  {
     id: "smoron",
     nameEn: "Md. Sakhaowat Hossain",
     nameBn: "মোঃ সাখাওয়াৎ হোসেন",
@@ -116,7 +117,7 @@ export const committeeMembers: CommitteeMember[] = [
     roleBn: "ক্রীড়া সম্পাদক",
     image: "/images/committee/labib.png",
   },
- 
+
   {
     id: "himel",
     nameEn: "SH Himel Siam",
