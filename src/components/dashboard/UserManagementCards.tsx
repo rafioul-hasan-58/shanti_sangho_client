@@ -8,6 +8,7 @@ import { isAdminVerified } from "@/lib/authRole";
 import type { ManagedUser } from "@/lib/types/dashboard";
 import type { UserStatus } from "@/types";
 import { formatBloodGroupDisplay } from "@/lib/bloodGroup";
+import { MemberAuthProviderIcon } from "@/components/members/MemberCardShared";
 import {
   DeleteActionIcon,
   EditActionIcon,
@@ -63,56 +64,6 @@ function PlayerQuotaBadgeIcon({ isBn }: { isBn: boolean }) {
         <path d="M10 21l2-6-3-3 3-4 4 2 3-2" />
         <path d="M6 17l3-2" />
       </svg>
-    </span>
-  );
-}
-
-/** Auth provider badge showing Google icon for Google sign-ins or `@` for email/password sign-ins. */
-function AuthProviderIcon({ isGoogle, isBn }: { isGoogle: boolean; isBn: boolean }) {
-  const label = isGoogle
-    ? isBn
-      ? "গুগল লগইন"
-      : "Google Sign-In"
-    : isBn
-      ? "ইমেইল লগইন"
-      : "Email Sign-In";
-
-  if (isGoogle) {
-    return (
-      <span
-        title={label}
-        aria-label={label}
-        className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white border border-slate-200/90 shadow-2xs shrink-0"
-      >
-        <svg viewBox="0 0 24 24" className="w-3 h-3" aria-hidden="true">
-          <path
-            fill="#4285F4"
-            d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"
-          />
-          <path
-            fill="#34A853"
-            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.27v3.15C3.3 21.45 7.36 24 12 24z"
-          />
-          <path
-            fill="#FBBC05"
-            d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.27C.46 8.2.01 10.04.01 12s.45 3.8 1.26 5.42l4.01-3.15z"
-          />
-          <path
-            fill="#EA4335"
-            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.36 0 3.3 2.55 1.27 6.58l4.01 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-          />
-        </svg>
-      </span>
-    );
-  }
-
-  return (
-    <span
-      title={label}
-      aria-label={label}
-      className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white border border-slate-200/90 text-slate-700 font-extrabold text-[11px] leading-none shadow-2xs shrink-0"
-    >
-      @
     </span>
   );
 }
@@ -355,7 +306,7 @@ export default function UserManagementCards({
             <div
               className={`flex items-center justify-between gap-1.5 rounded-xl border px-2.5 py-1.5 text-[10px] sm:text-[11px] text-slate-600 min-w-0 ${palette.metaBox}`}
             >
-              <AuthProviderIcon isGoogle={isGoogleLogin} isBn={isBn} />
+              <MemberAuthProviderIcon isGoogle={isGoogleLogin} isBn={isBn} />
               <span className="font-bold text-rose-700 shrink-0">
                 🩸 {bloodLabel}
               </span>

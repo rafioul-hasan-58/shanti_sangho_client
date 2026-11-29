@@ -101,7 +101,7 @@ export function PlayerQuotaBadgeIcon({
   );
 }
 
-/** Auth provider badge showing Google icon for Google sign-ins or `@` for email/password sign-ins. */
+/** Auth provider badge showing Google icon for Google sign-ins or Gmail icon for email/password sign-ins. */
 export function MemberAuthProviderIcon({
   isGoogle,
   isBn,
@@ -150,9 +150,15 @@ export function MemberAuthProviderIcon({
     <span
       title={label}
       aria-label={label}
-      className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white border border-slate-200/90 text-slate-700 font-extrabold text-[11px] leading-none shadow-2xs shrink-0"
+      className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white border border-slate-200/90 shadow-2xs shrink-0"
     >
-      @
+      <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" aria-hidden="true">
+        <path fill="#4285F4" d="M3 8V18a1.5 1.5 0 0 0 1.5 1.5H7V11L3 8Z" />
+        <path fill="#34A853" d="M17 11v8.5h2.5A1.5 1.5 0 0 0 21 18V8l-4 3Z" />
+        <path fill="#EA4335" d="M7 7v4l5 3.75L17 11V7l-5 3.75L7 7Z" />
+        <path fill="#C5221F" d="M3 6.65V8l4 3V7L5.13 5.6A1.35 1.35 0 0 0 3 6.65Z" />
+        <path fill="#FBBC05" d="M21 6.65V8l-4 3V7l1.87-1.4A1.35 1.35 0 0 1 21 6.65Z" />
+      </svg>
     </span>
   );
 }
