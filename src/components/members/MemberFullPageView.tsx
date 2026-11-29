@@ -332,42 +332,13 @@ export default function MemberFullPageView({
                     <span>{isBn ? "স্থায়ী ঠিকানা" : "Permanent Address"}</span>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        {isBn ? "গ্রাম" : "Village"}
-                      </p>
-                      <p className="font-extrabold text-slate-900 text-sm mt-0.5">
-                        {member.village || (isBn ? "সাভারচালা" : "Shavarchala")}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        {isBn ? "ডাকঘর" : "Post Office"}
-                      </p>
-                      <p className="font-extrabold text-slate-900 text-sm mt-0.5">
-                        {isBn ? "সাভারচালা" : "Shavarchala"}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        {isBn ? "উপজেলা" : "Upazila"}
-                      </p>
-                      <p className="font-extrabold text-slate-900 text-sm mt-0.5">
-                        {isBn ? "মির্জাপুর" : "Mirzapur"}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        {isBn ? "জেলা" : "District"}
-                      </p>
-                      <p className="font-extrabold text-slate-900 text-sm mt-0.5">
-                        {isBn ? "টাঙ্গাইল" : "Tangail"}
-                      </p>
-                    </div>
+                  <div>
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      {isBn ? "গ্রাম" : "Village"}
+                    </p>
+                    <p className="font-extrabold text-slate-900 text-sm mt-0.5">
+                      {member.village || (isBn ? "সাভারচালা" : "Shavarchala")}
+                    </p>
                   </div>
                 </div>
 
