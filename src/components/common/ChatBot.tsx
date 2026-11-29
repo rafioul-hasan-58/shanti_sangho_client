@@ -86,10 +86,18 @@ export default function ChatBot({ locale }: { locale: Locale }) {
     };
   }, [pathname]);
 
-  // Hide on dashboard, admin portals, /members page, and member details view (checked AFTER all hooks)
+  // Hide on dashboard, admin portals, auth pages, /members page, and member details view (checked AFTER all hooks)
+  const isAuthRoute =
+    pathname?.includes("/login") ||
+    pathname?.includes("/register") ||
+    pathname?.includes("/forgot-password") ||
+    pathname?.includes("/verify-otp") ||
+    pathname?.includes("/reset-password");
+
   if (
     pathname?.includes("/dashboard") ||
     pathname?.includes("/admin") ||
+    isAuthRoute ||
     isMembersRoute ||
     isMemberActive
   ) {
@@ -209,6 +217,8 @@ export default function ChatBot({ locale }: { locale: Locale }) {
     if (
       q.includes("সদস্য") ||
       q.includes("নিবন্ধন") ||
+      q.includes("রেজিস্টার") ||
+      q.includes("রেজিস্ট্রেশন") ||
       q.includes("যোগ") ||
       q.includes("register") ||
       q.includes("join") ||
@@ -217,9 +227,9 @@ export default function ChatBot({ locale }: { locale: Locale }) {
     ) {
       return {
         reply: isBn
-          ? "সাভারচালা শান্তি সংঘ পরিবারের অংশ হতে ওয়েবসাইটে নিবন্ধন সম্পন্ন করুন। নিবন্ধিত সদস্যরা টুর্নামেন্টে অংশগ্রহণ, ক্লাবের ড্যাশবোর্ড এবং বাৎসরিক আয়োজনে অগ্রাধিকার পান।"
+          ? "সাভারচালা শান্তি সংঘ পরিবারের অংশ হতে ওয়েবসাইটে রেজিস্ট্রেশন সম্পন্ন করুন। রেজিস্টার্ড সদস্যরা টুর্নামেন্টে অংশগ্রহণ, ক্লাবের ড্যাশবোর্ড এবং বাৎসরিক আয়োজনে অগ্রাধিকার পান।"
           : `To join the ${FULL_BRAND_NAME_EN} family, simply register your account online. Registered members enjoy priority in tournaments, member directory, and club dashboard access.`,
-        action: { label: isBn ? "নিবন্ধন ফর্ম খুলুন" : "Register Now", href: `/${locale}/register` },
+        action: { label: isBn ? "রেজিস্টার ফর্ম খুলুন" : "Register Now", href: `/${locale}/register` },
       };
     }
 

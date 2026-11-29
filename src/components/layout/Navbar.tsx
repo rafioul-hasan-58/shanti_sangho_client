@@ -248,7 +248,7 @@ export default function Navbar({
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center py-2 px-3 bg-white/20 text-white font-extrabold text-xs uppercase tracking-wider rounded text-center border border-white/30 hover:bg-white/30"
               >
-                {isBn ? "নিবন্ধন" : "Register"}
+                {isBn ? "রেজিস্টার" : "Register"}
               </Link>
             </div>
           )}

@@ -250,7 +250,7 @@ export default function AdminOverviewView({
                       <th className="py-3.5 px-4">{isBn ? "যোগাযোগ" : "Contact"}</th>
                       <th className="py-3.5 px-4">{isBn ? "রক্ত ও এলাকা" : "Blood & Area"}</th>
                       <th className="py-3.5 px-4">{isBn ? "অবস্থা" : "Status"}</th>
-                      <th className="py-3.5 px-4">{isBn ? "নিবন্ধন সময়" : "Registered"}</th>
+                      <th className="py-3.5 px-4">{isBn ? "রেজিস্ট্রেশন সময়" : "Registered"}</th>
                       <th className="py-3.5 px-4 text-right">{isBn ? "অ্যাকশন" : "Actions"}</th>
                     </tr>
                   </thead>

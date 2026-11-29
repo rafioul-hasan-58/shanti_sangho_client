@@ -70,7 +70,7 @@ export default function RegisterForm({
     if (!agreeTerms) {
       setError(
         isBn
-          ? "নিবন্ধন সম্পন্ন করতে আপনাকে ক্লাবের শর্তাবলীতে সম্মতি জানাতে হবে।"
+          ? "রেজিস্ট্রেশন সম্পন্ন করতে আপনাকে ক্লাবের শর্তাবলীতে সম্মতি জানাতে হবে।"
           : "You must agree to club terms to complete registration."
       );
       return;
@@ -83,7 +83,7 @@ export default function RegisterForm({
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : null;
       setError(
-        msg || (isBn ? "নিবন্ধন ব্যর্থ হয়েছে।" : "Registration failed. Please try again.")
+        msg || (isBn ? "রেজিস্ট্রেশন ব্যর্থ হয়েছে।" : "Registration failed. Please try again.")
       );
     } finally {
       setLoading(false);
@@ -296,7 +296,7 @@ export default function RegisterForm({
             {loading ? (
               <>
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                <span>{isBn ? "নিবন্ধন সম্পন্ন হচ্ছে..." : "Creating account..."}</span>
+                <span>{isBn ? "রেজিস্ট্রেশন সম্পন্ন হচ্ছে..." : "Creating account..."}</span>
               </>
             ) : (
               <span>{dict.auth.signUpBtn}</span>

@@ -958,7 +958,7 @@ export default function MembersDirectory({
           </h3>
           <p className="text-white/85 text-xs sm:text-sm max-w-xl">
             {isBn
-              ? "ক্লাবের নিয়মিত খেলাধুলা, বাৎসরিক টুর্নামেন্ট ও সামাজিক কর্মকাণ্ডে সক্রিয়ভাবে অংশ নিতে এখনই নিবন্ধন করুন।"
+              ? "ক্লাবের নিয়মিত খেলাধুলা, বাৎসরিক টুর্নামেন্ট ও সামাজিক কর্মকাণ্ডে সক্রিয়ভাবে অংশ নিতে এখনই রেজিস্টার করুন।"
               : "Register today to participate in our regular sports, annual SPL tournament, and community leadership programs."}
           </p>
         </div>

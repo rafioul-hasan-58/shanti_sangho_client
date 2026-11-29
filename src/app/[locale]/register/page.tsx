@@ -15,10 +15,10 @@ export async function generateMetadata({
   const isBn = locale === "bn";
   return {
     title: isBn
-      ? "নিবন্ধন | সাভারচালা শান্তি সংঘ"
+      ? "রেজিস্টার | সাভারচালা শান্তি সংঘ"
       : `Register | ${FULL_BRAND_NAME_EN}`,
     description: isBn
-      ? "সাভারচালা শান্তি সংঘে নতুন সদস্য হিসেবে নিবন্ধন করুন।"
+      ? "সাভারচালা শান্তি সংঘে নতুন সদস্য হিসেবে রেজিস্টার করুন।"
       : `Create your new account at ${FULL_BRAND_NAME_EN}.`,
   };
 }

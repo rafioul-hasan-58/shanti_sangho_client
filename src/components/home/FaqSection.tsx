@@ -243,7 +243,7 @@ export default function FaqSection({ locale }: Props) {
     },
     {
       id: "join",
-      categoryBn: "সদস্যপদ ও নিবন্ধন",
+      categoryBn: "সদস্যপদ ও রেজিস্ট্রেশন",
       categoryEn: "Membership & Registration",
       badgeBn: "সরাসরি যুক্ত হোন",
       badgeEn: "Join Online",

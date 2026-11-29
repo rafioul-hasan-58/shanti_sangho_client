@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { UserPlus } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { useAuth } from "@/context/AuthContext";
@@ -109,6 +110,15 @@ export default function LoginForm({
           }
           onError={(msg) => setError(msg)}
         />
+
+        {/* Prominent Emerald Register Button */}
+        <Link
+          href={`/${locale}/register`}
+          className="group w-full h-11 md:h-12 px-4 mb-3.5 md:mb-4 flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#006a4e] to-[#007a5a] hover:from-[#005a42] hover:to-[#006a4e] text-white font-semibold text-sm leading-relaxed transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.99]"
+        >
+          <UserPlus className="w-4 h-4 shrink-0 stroke-[2.2] transition-transform duration-200 group-hover:scale-105" />
+          <span>{dict.auth.registerBtn}</span>
+        </Link>
 
         {/* Divider */}
         <div className="flex items-center gap-3 my-3.5 md:my-4">
