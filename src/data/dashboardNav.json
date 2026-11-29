@@ -66,20 +66,20 @@
           "status": "ready"
         },
         {
+          "id": "admin_finance",
+          "labelBn": "ফাইন্যান্স ও ফান্ড",
+          "labelEn": "Club Finance",
+          "icon": "finance",
+          "type": "tab",
+          "status": "ready"
+        },
+        {
           "id": "leadership",
           "labelBn": "নেতৃত্ব",
           "labelEn": "Leadership",
           "icon": "crown",
           "type": "group",
           "children": [
-            {
-              "id": "leadership_pioneers",
-              "labelBn": "অগ্রদূত",
-              "labelEn": "Pioneers",
-              "icon": "award",
-              "type": "tab",
-              "status": "cooking"
-            },
             {
               "id": "leadership_committee",
               "labelBn": "কমিটি",
@@ -105,14 +105,6 @@
           "icon": "live",
           "type": "tab",
           "status": "cooking"
-        },
-        {
-          "id": "admin_finance",
-          "labelBn": "ফাইন্যান্স ও ফান্ড",
-          "labelEn": "Club Finance",
-          "icon": "finance",
-          "type": "tab",
-          "status": "ready"
         }
       ]
     }
