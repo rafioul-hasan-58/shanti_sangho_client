@@ -9,9 +9,11 @@ import {
   type ReactNode,
 } from "react";
 import type { AuthUser } from "@/types";
+import type { ManagedUser } from "@/lib/types/dashboard";
 import { useRole } from "./RoleContext";
 import {
   API_BASE_URL,
+  apiRequest,
   clearStoredSession,
   fetchWithAuth,
   getStoredAccessToken,
@@ -23,6 +25,7 @@ import {
 } from "@/lib/api";
 import {
   fetchMemberById,
+  fetchMemberProfile,
   updateMemberProfile,
   type UpdateProfilePayload,
 } from "@/lib/api/memberService";
@@ -54,6 +57,7 @@ interface AuthContextType {
     password: string
   ) => Promise<AuthUser>;
   updateProfile: (profileData: Partial<AuthUser>) => Promise<AuthUser>;
+  impersonateUser: (target: ManagedUser) => Promise<AuthUser>;
   refreshSession: () => Promise<string | null>;
   logout: () => void;
   clearError: () => void;
@@ -74,6 +78,9 @@ const AuthContext = createContext<AuthContextType>({
     throw new Error("AuthContext not initialized");
   },
   updateProfile: async () => {
+    throw new Error("AuthContext not initialized");
+  },
+  impersonateUser: async () => {
     throw new Error("AuthContext not initialized");
   },
   refreshSession: async () => null,
@@ -664,6 +671,147 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [user]
   );
 
+  /** Super Admin impersonation via POST /auth/impersonate */
+  const impersonateUser = useCallback(
+    async (target: ManagedUser): Promise<AuthUser> => {
+      setError(null);
+
+      const actingUser = user ?? getStoredUser();
+      if (!actingUser || normalizeRole(actingUser.role) !== "SUPER_ADMIN") {
+        const msg = "Only Super Admin can login as another user";
+        setError(msg);
+        throw new Error(msg);
+      }
+
+      const email = target.email?.trim();
+      if (!email) {
+        const msg = "Target user email is required";
+        setError(msg);
+        throw new Error(msg);
+      }
+
+      try {
+        const apiRes = await apiRequest<Record<string, unknown>>(
+          "/auth/impersonate",
+          {
+            method: "POST",
+            body: JSON.stringify({ email }),
+          }
+        );
+
+        const data = (
+          apiRes.data && typeof apiRes.data === "object" ? apiRes.data : apiRes
+        ) as Record<string, unknown>;
+
+        const { accessToken, refreshToken } = extractTokensFromAuthPayload(
+          apiRes as unknown as Record<string, unknown>,
+          data
+        );
+
+        if (!accessToken) {
+          throw new Error("Impersonation response did not include an access token");
+        }
+
+        const backendUser =
+          data.user && typeof data.user === "object"
+            ? (data.user as Record<string, unknown>)
+            : null;
+
+        const baseUser = buildAuthUser({
+          provider:
+            target.authProvider?.toUpperCase() === "GOOGLE"
+              ? "google"
+              : "credentials",
+          backendUser,
+          data,
+          token: accessToken,
+          refreshToken,
+          fallbackId: target.id,
+          fallbackName: target.fullName || target.name,
+          fallbackEmail: email,
+          fallbackPicture: target.profileImage || target.picture || undefined,
+        });
+
+        const mergedUser: AuthUser = {
+          ...baseUser,
+          fatherName: baseUser.fatherName ?? target.fatherName ?? null,
+          motherName: baseUser.motherName ?? target.motherName ?? null,
+          phoneNumber: baseUser.phoneNumber ?? target.phoneNumber ?? null,
+          phone: baseUser.phone ?? target.phone ?? target.phoneNumber ?? null,
+          bloodGroup: baseUser.bloodGroup ?? target.bloodGroup,
+          membershipType: baseUser.membershipType ?? target.membershipType,
+          bio: baseUser.bio ?? target.bio ?? null,
+          summary: baseUser.summary ?? target.summary ?? null,
+          profession: baseUser.profession ?? target.profession ?? null,
+          village: baseUser.village ?? target.village ?? null,
+          currentLocation:
+            baseUser.currentLocation ?? target.currentLocation ?? null,
+          whatsappNumber:
+            baseUser.whatsappNumber ?? target.whatsappNumber ?? null,
+          facebookProfile:
+            baseUser.facebookProfile ?? target.facebookProfile ?? null,
+          adminVerified: baseUser.adminVerified ?? target.adminVerified ?? null,
+          emailVerified: baseUser.emailVerified ?? target.emailVerified ?? null,
+          googleId: baseUser.googleId ?? target.googleId ?? undefined,
+          token: accessToken,
+          ...(refreshToken ? { refreshToken } : {}),
+        };
+
+        // Store the impersonated tokens first so fetchMemberProfile() uses the new session
+        persistStoredSession(mergedUser, accessToken, refreshToken);
+
+        const freshProfile = await fetchMemberProfile().catch(() => null);
+        const resolvedPic =
+          freshProfile?.profileImage ||
+          mergedUser.profileImage ||
+          mergedUser.picture;
+
+        const finalUser: AuthUser = freshProfile
+          ? {
+              ...mergedUser,
+              name: freshProfile.fullName || mergedUser.name,
+              fullName: freshProfile.fullName || mergedUser.fullName,
+              picture: resolvedPic || undefined,
+              profileImage: resolvedPic || null,
+              fatherName: freshProfile.fatherName ?? mergedUser.fatherName,
+              motherName: freshProfile.motherName ?? mergedUser.motherName,
+              phoneNumber: freshProfile.phoneNumber ?? mergedUser.phoneNumber,
+              phone: freshProfile.phoneNumber ?? mergedUser.phone,
+              bloodGroup: freshProfile.bloodGroup ?? mergedUser.bloodGroup,
+              membershipType:
+                freshProfile.membershipType ?? mergedUser.membershipType,
+              bio: freshProfile.bio ?? mergedUser.bio,
+              summary: freshProfile.summary ?? mergedUser.summary,
+              profession: freshProfile.profession ?? mergedUser.profession,
+              village: freshProfile.village ?? mergedUser.village,
+              currentLocation:
+                freshProfile.currentLocation ?? mergedUser.currentLocation,
+              whatsappNumber:
+                freshProfile.whatsappNumber ?? mergedUser.whatsappNumber,
+              facebookProfile:
+                freshProfile.facebookProfile ?? mergedUser.facebookProfile,
+              adminVerified:
+                freshProfile.adminVerified ?? mergedUser.adminVerified,
+              token: accessToken,
+              ...(refreshToken ? { refreshToken } : {}),
+            }
+          : mergedUser;
+
+        setUser(finalUser);
+        setRole(toViewRole(finalUser.role));
+        persistStoredSession(finalUser, accessToken, refreshToken);
+
+        return finalUser;
+      } catch (err: unknown) {
+        const msg =
+          err instanceof Error ? err.message : "Failed to login as this user";
+        setError(msg);
+        throw err instanceof Error ? err : new Error(msg);
+      }
+    },
+    [user, setRole]
+  );
+
   /** Sign out */
   const logout = useCallback(() => {
     setUser(null);
@@ -687,6 +835,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         loginWithCredentials,
         registerWithCredentials,
         updateProfile,
+        impersonateUser,
         refreshSession: refreshAccessToken,
         logout,
         clearError,

@@ -11,6 +11,7 @@ import { formatBloodGroupDisplay } from "@/lib/bloodGroup";
 import {
   DeleteActionIcon,
   EditActionIcon,
+  LoginAsActionIcon,
   SuspendActionIcon,
   ViewActionIcon,
 } from "./UserActionIcons";
@@ -21,11 +22,13 @@ interface UserManagementCardsProps {
   currentUserId?: string;
   busyUserId?: string | null;
   isPendingView?: boolean;
+  canImpersonate?: boolean;
   onApprove?: (user: ManagedUser) => void;
   onToggleBlock: (user: ManagedUser) => void;
   onView: (user: ManagedUser) => void;
   onEdit: (user: ManagedUser) => void;
   onDelete: (user: ManagedUser) => void;
+  onLoginAs?: (user: ManagedUser) => void;
 }
 
 const CARD_PALETTES = [
@@ -121,11 +124,13 @@ export default function UserManagementCards({
   currentUserId,
   busyUserId,
   isPendingView = false,
+  canImpersonate = false,
   onApprove,
   onToggleBlock,
   onView,
   onEdit,
   onDelete,
+  onLoginAs,
 }: UserManagementCardsProps) {
   const [openMenuUserId, setOpenMenuUserId] = useState<string | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -216,7 +221,7 @@ export default function UserManagementCards({
                 {isMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 top-full mt-1 z-30 w-36 rounded-xl bg-white border border-slate-200 shadow-xl py-1 text-xs animate-in fade-in zoom-in-95 duration-100"
+                    className="absolute right-0 top-full mt-1 z-30 w-44 rounded-xl bg-white border border-slate-200 shadow-xl py-1 text-xs animate-in fade-in zoom-in-95 duration-100"
                   >
                     <button
                       type="button"
@@ -242,6 +247,21 @@ export default function UserManagementCards({
                       <EditActionIcon />
                       <span>{isBn ? "এডিট" : "Edit"}</span>
                     </button>
+                    {canImpersonate && onLoginAs && (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        disabled={isSelf || isBusy || !u.email}
+                        onClick={() => {
+                          setOpenMenuUserId(null);
+                          onLoginAs(u);
+                        }}
+                        className="w-full px-3 py-2 text-left font-bold text-indigo-700 hover:bg-indigo-50 disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 cursor-pointer"
+                      >
+                        <LoginAsActionIcon className="w-3.5 h-3.5 shrink-0 text-indigo-600" />
+                        <span>{isBn ? "এই ইউজার হিসেবে লগইন করুন" : "Login as this user"}</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       role="menuitem"

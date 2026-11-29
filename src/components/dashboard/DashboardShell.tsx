@@ -288,6 +288,7 @@ export default function DashboardShell({
                 <AdminUsersView
                   locale={locale}
                   currentUserId={user?.id}
+                  currentUserRole={user ? normalizeRole(user.role) : undefined}
                   subTab={activeTab === "admin_users_pending" ? "pending" : "all"}
                   onSubTabChange={(next) =>
                     handleTabChange(

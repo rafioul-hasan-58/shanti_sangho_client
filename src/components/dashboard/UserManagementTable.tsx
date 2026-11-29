@@ -13,6 +13,7 @@ import { formatBloodGroupDisplay } from "@/lib/bloodGroup";
 import {
   DeleteActionIcon,
   EditActionIcon,
+  LoginAsActionIcon,
   SuspendActionIcon,
   ViewActionIcon,
 } from "./UserActionIcons";
@@ -28,12 +29,14 @@ interface UserManagementTableProps {
   currentUserId?: string;
   busyUserId?: string | null;
   isPendingView?: boolean;
+  canImpersonate?: boolean;
   onApprove?: (user: ManagedUser) => void;
   onRoleChange: (userId: string, role: Role) => void;
   onToggleBlock: (user: ManagedUser) => void;
   onView: (user: ManagedUser) => void;
   onEdit: (user: ManagedUser) => void;
   onDelete: (user: ManagedUser) => void;
+  onLoginAs?: (user: ManagedUser) => void;
 }
 
 /** Desktop-only responsive table view for all managed users. */
@@ -43,12 +46,14 @@ export default function UserManagementTable({
   currentUserId,
   busyUserId,
   isPendingView = false,
+  canImpersonate = false,
   onApprove,
   onRoleChange,
   onToggleBlock,
   onView,
   onEdit,
   onDelete,
+  onLoginAs,
 }: UserManagementTableProps) {
   const [openMenuUserId, setOpenMenuUserId] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -214,7 +219,7 @@ export default function UserManagementTable({
                       {isMenuOpen && (
                         <div
                           role="menu"
-                          className={`absolute right-0 z-50 w-44 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-1.5 text-xs animate-in fade-in zoom-in-95 duration-150 ${
+                          className={`absolute right-0 z-50 w-52 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-1.5 text-xs animate-in fade-in zoom-in-95 duration-150 ${
                             isLastRows
                               ? "bottom-full mb-1.5 origin-bottom-right"
                               : "top-full mt-1.5 origin-top-right"
@@ -261,6 +266,24 @@ export default function UserManagementTable({
                             <EditActionIcon className="w-4 h-4 text-[#006a4e]" />
                             <span>{isBn ? "এডিট করুন" : "Edit User"}</span>
                           </button>
+
+                          {canImpersonate && onLoginAs && (
+                            <button
+                              type="button"
+                              role="menuitem"
+                              disabled={isSelf || isBusy || !u.email}
+                              onClick={() => {
+                                setOpenMenuUserId(null);
+                                onLoginAs(u);
+                              }}
+                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-indigo-700 hover:bg-indigo-50 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed text-left"
+                            >
+                              <LoginAsActionIcon className="w-4 h-4 text-indigo-600 shrink-0" />
+                              <span>
+                                {isBn ? "এই ইউজার হিসেবে লগইন করুন" : "Login as this user"}
+                              </span>
+                            </button>
+                          )}
 
                           <button
                             type="button"

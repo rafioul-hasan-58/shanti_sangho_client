@@ -16,6 +16,8 @@ import type {
   UsersQueryParams,
 } from "@/lib/types/dashboard";
 import type { Role } from "@/types";
+import { useAuth } from "@/context/AuthContext";
+import { normalizeRole } from "@/lib/authRole";
 import { FULL_BRAND_NAME_EN } from "@/lib/constants/site";
 import WelcomeCard from "./WelcomeCard";
 import UserManagementTable from "./UserManagementTable";
@@ -30,6 +32,7 @@ export type UserManagementSubTab = "all" | "pending";
 interface AdminUsersViewProps {
   locale?: string;
   currentUserId?: string;
+  currentUserRole?: Role;
   subTab?: UserManagementSubTab;
   onSubTabChange?: (next: UserManagementSubTab) => void;
 }
@@ -58,11 +61,16 @@ const DEFAULT_META: UsersPaginationMeta = {
 export default function AdminUsersView({
   locale = "en",
   currentUserId,
+  currentUserRole,
   subTab: controlledSubTab,
   onSubTabChange,
 }: AdminUsersViewProps) {
   const router = useRouter();
+  const { user: authUser, impersonateUser } = useAuth();
   const isBn = locale === "bn";
+  const resolvedUserId = currentUserId ?? authUser?.id;
+  const isSuperAdmin =
+    normalizeRole(currentUserRole ?? authUser?.role) === "SUPER_ADMIN";
   const [internalSubTab, setInternalSubTab] =
     useState<UserManagementSubTab>("all");
   const activeSubTab = controlledSubTab ?? internalSubTab;
@@ -292,6 +300,29 @@ export default function AdminUsersView({
     }
   };
 
+  const handleLoginAsUser = async (target: ManagedUser) => {
+    if (!isSuperAdmin || busyUserId) return;
+    setBusyUserId(target.id);
+    setFeedback(null);
+
+    try {
+      await impersonateUser(target);
+      router.push(`/${locale}/dashboard?tab=profile`);
+    } catch (err) {
+      setFeedback({
+        type: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : isBn
+              ? "এই ইউজার হিসেবে লগইন করা যায়নি।"
+              : "Failed to login as this user.",
+      });
+    } finally {
+      setBusyUserId(null);
+    }
+  };
+
   const handleLimitChange = (nextLimit: number) => {
     setFilters((prev) => ({ ...prev, limit: nextLimit }));
     setPage(1);
@@ -459,27 +490,31 @@ export default function AdminUsersView({
             <UserManagementTable
               users={users}
               isBn={isBn}
-              currentUserId={currentUserId}
+              currentUserId={resolvedUserId}
               busyUserId={busyUserId}
               isPendingView={isPendingView}
+              canImpersonate={isSuperAdmin}
               onApprove={handleApproveUser}
               onRoleChange={handleRoleChange}
               onToggleBlock={handleToggleBlock}
               onView={handleViewUser}
               onEdit={(u) => setEditingUser(u)}
               onDelete={(u) => setDeletingUser(u)}
+              onLoginAs={handleLoginAsUser}
             />
             <UserManagementCards
               users={users}
               isBn={isBn}
-              currentUserId={currentUserId}
+              currentUserId={resolvedUserId}
               busyUserId={busyUserId}
               isPendingView={isPendingView}
+              canImpersonate={isSuperAdmin}
               onApprove={handleApproveUser}
               onToggleBlock={handleToggleBlock}
               onView={handleViewUser}
               onEdit={(u) => setEditingUser(u)}
               onDelete={(u) => setDeletingUser(u)}
+              onLoginAs={handleLoginAsUser}
             />
           </>
         )}
@@ -499,7 +534,7 @@ export default function AdminUsersView({
         <UserEditModal
           user={editingUser}
           isBn={isBn}
-          isSelf={Boolean(currentUserId && editingUser?.id === currentUserId)}
+          isSelf={Boolean(resolvedUserId && editingUser?.id === resolvedUserId)}
           onClose={() => setEditingUser(null)}
           onSaved={(updated, message) => {
             setUsers((prev) =>
