@@ -142,6 +142,10 @@
     "goToLoginBtn": "লগইন পেজে যান"
   },
   "profile": {
-    "dateOfBirth": "জন্ম তারিখ"
+    "dateOfBirth": "জন্ম তারিখ",
+    "setBirthdayTitle": "জন্ম তারিখ নির্ধারণ",
+    "selectBirthdayPlaceholder": "জন্ম তারিখ নির্বাচন করুন",
+    "submitBirthday": "নিশ্চিত করুন",
+    "clearBirthday": "তারিখ মুছে ফেলুন"
   }
 }

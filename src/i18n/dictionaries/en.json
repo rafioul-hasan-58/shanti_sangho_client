@@ -142,6 +142,10 @@
     "goToLoginBtn": "Go to Sign In"
   },
   "profile": {
-    "dateOfBirth": "Date of Birth"
+    "dateOfBirth": "Date of Birth",
+    "setBirthdayTitle": "Set Birthday",
+    "selectBirthdayPlaceholder": "Select date of birth",
+    "submitBirthday": "Submit",
+    "clearBirthday": "Clear Birthday"
   }
 }

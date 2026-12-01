@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import ThemedSelect from "@/components/common/ThemedSelect";
+import BirthdayPickerField from "@/components/common/BirthdayPickerField";
 import MemberImageUploader from "@/components/members/MemberImageUploader";
 import { BLOOD_GROUP_OPTIONS, toPrismaBloodGroup } from "@/lib/bloodGroup";
 import { toDateInputValue, toIsoDateTimeOrNull } from "@/lib/format";
@@ -359,12 +360,12 @@ export default function UserEditModal({
 
           <div>
             <label className={LABEL_CLASS}>{isBn ? "জন্ম তারিখ" : "Date of Birth"}</label>
-            <input
-              type="date"
-              max={new Date().toISOString().slice(0, 10)}
+            <BirthdayPickerField
               value={form.dateOfBirth}
-              onChange={(e) => setField("dateOfBirth", e.target.value)}
-              className={INPUT_CLASS}
+              onChange={(val) => setField("dateOfBirth", val)}
+              isBn={isBn}
+              size="md"
+              disabled={submitting}
             />
           </div>
 

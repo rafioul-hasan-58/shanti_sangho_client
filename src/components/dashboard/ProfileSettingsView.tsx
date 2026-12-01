@@ -46,6 +46,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRole } from "@/context/RoleContext";
 import VerifiedTick from "@/components/common/VerifiedTick";
 import ThemedSelect from "@/components/common/ThemedSelect";
+import BirthdayPickerField from "@/components/common/BirthdayPickerField";
 import type { BloodGroup, MembershipType } from "@/types";
 import { BLOOD_GROUP_OPTIONS, formatBloodGroupDisplay } from "@/lib/bloodGroup";
 import { toDateInputValue, toIsoDateTimeOrNull } from "@/lib/format";
@@ -698,21 +699,15 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                 >
                   {isBn ? "জন্ম তারিখ" : "Date of Birth"}
                 </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <Calendar className="w-4 h-4" />
-                  </div>
-                  <input
-                    id="profile-date-of-birth"
-                    type="date"
-                    max={new Date().toISOString().slice(0, 10)}
-                    value={profileForm.dateOfBirth}
-                    onChange={(e) =>
-                      setProfileForm({ ...profileForm, dateOfBirth: e.target.value })
-                    }
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20 transition-all outline-none shadow-2xs"
-                  />
-                </div>
+                <BirthdayPickerField
+                  id="profile-date-of-birth"
+                  value={profileForm.dateOfBirth}
+                  onChange={(val) =>
+                    setProfileForm({ ...profileForm, dateOfBirth: val })
+                  }
+                  isBn={isBn}
+                  size="lg"
+                />
               </div>
 
               {/* Blood Group */}
