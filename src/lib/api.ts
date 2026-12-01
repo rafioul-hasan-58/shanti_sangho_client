@@ -9,6 +9,10 @@ import {
   resolveAuthMeta,
   toViewRole,
 } from "@/lib/authRole";
+import {
+  normalizePreferredLanguage,
+  setPreferredLocaleCookie,
+} from "@/lib/localePreference";
 
 export const API_BASE_URL = (
   process.env.API_BASE_URL ||
@@ -220,6 +224,9 @@ export async function refreshAccessToken(): Promise<string | null> {
             profileImage: updatedPicture || null,
             role: resolved.role,
             status: resolved.status ?? currentUser.status,
+            preferredLanguage:
+              normalizePreferredLanguage(backendUser?.preferredLanguage) ??
+              currentUser.preferredLanguage,
             token: nextAccessToken,
             refreshToken: nextRefreshToken,
           }
@@ -238,6 +245,9 @@ export async function refreshAccessToken(): Promise<string | null> {
       } catch {}
 
       if (updatedUser) {
+        if (updatedUser.preferredLanguage) {
+          setPreferredLocaleCookie(updatedUser.preferredLanguage);
+        }
         notifyAuthListeners(updatedUser);
       }
 

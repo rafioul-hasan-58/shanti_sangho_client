@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
+import { useAuth } from "@/context/AuthContext";
+import { setPreferredLocaleCookie } from "@/lib/localePreference";
 
 const labels: Record<Locale, string> = { bn: "বাং", en: "EN" };
 
@@ -21,6 +23,7 @@ function LanguageSwitcherInner({
   const router = useRouter();
   const pathname = usePathname() || `/${locale}`;
   const searchParams = useSearchParams();
+  const { user, updateProfile } = useAuth();
   const rest = pathname.split("/").slice(2).join("/");
 
   const queryStr = searchParams?.toString();
@@ -32,6 +35,10 @@ function LanguageSwitcherInner({
   ) => {
     if (typeof window !== "undefined") {
       e.preventDefault();
+      setPreferredLocaleCookie(targetLocale);
+      if (user && user.preferredLanguage !== targetLocale) {
+        void updateProfile({ preferredLanguage: targetLocale }).catch(() => {});
+      }
       const freshSearch =
         window.location.search || (queryStr ? `?${queryStr}` : "");
       const targetUrl = `/${targetLocale}${rest ? `/${rest}` : ""}${freshSearch}`;
@@ -118,6 +125,7 @@ function LanguageSwitcherFallback({
   ) => {
     if (typeof window !== "undefined") {
       e.preventDefault();
+      setPreferredLocaleCookie(targetLocale);
       const freshSearch = window.location.search || "";
       window.location.href = `/${targetLocale}${rest ? `/${rest}` : ""}${freshSearch}`;
     }

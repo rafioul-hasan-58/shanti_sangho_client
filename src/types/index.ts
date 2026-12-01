@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 export type Role = "USER" | "MODERATOR" | "ADMIN" | "SUPER_ADMIN";
 export type MemberRole = Role;
 export type ViewRole = "user" | "admin";
@@ -39,6 +41,7 @@ export interface Member {
   fatherName?: string | null;
   motherName?: string | null;
   dateOfBirth?: string | null;
+  preferredLanguage?: Locale | null;
   phoneNumber?: string | null;
   bloodGroup: BloodGroup;
   bio?: string | null;
@@ -147,6 +150,7 @@ export interface AuthUser {
   fatherName?: string | null;
   motherName?: string | null;
   dateOfBirth?: string | null;
+  preferredLanguage?: Locale | null;
   bloodGroup?: BloodGroup | string | null;
   bio?: string | null;
   summary?: string | null;

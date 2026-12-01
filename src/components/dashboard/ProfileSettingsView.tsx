@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Image from "next/image";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Camera,
   Sparkles,
@@ -30,6 +31,7 @@ import {
   Calendar,
   ShieldCheck,
   Sparkle,
+  Globe,
 } from "lucide-react";
 import type { Area } from "react-easy-crop";
 import { ImageCropModal } from "@/components/common/ImageCropModal";
@@ -48,8 +50,13 @@ import VerifiedTick from "@/components/common/VerifiedTick";
 import ThemedSelect from "@/components/common/ThemedSelect";
 import BirthdayPickerField from "@/components/common/BirthdayPickerField";
 import type { BloodGroup, MembershipType } from "@/types";
+import type { Locale } from "@/i18n/config";
 import { BLOOD_GROUP_OPTIONS, formatBloodGroupDisplay } from "@/lib/bloodGroup";
 import { toDateInputValue, toIsoDateTimeOrNull } from "@/lib/format";
+import {
+  normalizePreferredLanguage,
+  swapLocaleInPath,
+} from "@/lib/localePreference";
 import {
   getRoleDisplayMeta,
   isAdminVerified,
@@ -62,6 +69,9 @@ interface ProfileSettingsViewProps {
 
 export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsViewProps) {
   const isBn = locale === "bn";
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { user, updateProfile } = useAuth();
   const { role } = useRole();
 
@@ -76,6 +86,9 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
       fatherName: u?.fatherName || "",
       motherName: u?.motherName || "",
       dateOfBirth: toDateInputValue(u?.dateOfBirth),
+      preferredLanguage: (normalizePreferredLanguage(u?.preferredLanguage) ||
+        normalizePreferredLanguage(locale) ||
+        "bn") as Locale,
       phoneNumber: u?.phoneNumber || (u as any)?.phone || "",
       bloodGroup: (u?.bloodGroup as BloodGroup) || "UNKNOWN",
       membershipType: (u?.membershipType as MembershipType) || "PERMANENT",
@@ -87,7 +100,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
       whatsappNumber: u?.whatsappNumber || "",
       facebookProfile: u?.facebookProfile || "",
     }),
-    []
+    [locale]
   );
 
   const [profileForm, setProfileForm] = useState(() => buildProfileForm(user));
@@ -289,6 +302,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
         fatherName: profileForm.fatherName.trim() || null,
         motherName: profileForm.motherName.trim() || null,
         dateOfBirth: toIsoDateTimeOrNull(profileForm.dateOfBirth),
+        preferredLanguage: profileForm.preferredLanguage,
         phoneNumber: profileForm.phoneNumber.trim() || null,
         bloodGroup: profileForm.bloodGroup,
         membershipType: profileForm.membershipType,
@@ -304,6 +318,15 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
       setSavedProfileForm(profileForm);
       setProfileSaveSuccess(true);
       setTimeout(() => setProfileSaveSuccess(false), 4500);
+
+      if (profileForm.preferredLanguage !== locale) {
+        const nextUrl = swapLocaleInPath(
+          pathname || `/${locale}/dashboard`,
+          searchParams?.toString() || "",
+          profileForm.preferredLanguage
+        );
+        router.replace(nextUrl, { scroll: false });
+      }
     } catch (err) {
       console.error("Profile save error:", err);
       const errMsg = err instanceof Error ? err.message : "";
@@ -740,6 +763,37 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                         <span className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0 inline-block" />
                       ),
                   }))}
+                />
+              </div>
+
+              {/* Preferred Language */}
+              <div className="sm:col-span-2">
+                <label className="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
+                  {isBn ? "পছন্দের ভাষা" : "Preferred Language"}
+                </label>
+                <ThemedSelect
+                  ariaLabel={isBn ? "পছন্দের ভাষা" : "Preferred Language"}
+                  variant="form"
+                  size="lg"
+                  className="w-full"
+                  value={profileForm.preferredLanguage}
+                  onChange={(val) =>
+                    setProfileForm({
+                      ...profileForm,
+                      preferredLanguage: val as Locale,
+                    })
+                  }
+                  icon={<Globe className="w-4 h-4 text-brand-700" />}
+                  options={[
+                    {
+                      value: "bn",
+                      label: isBn ? "বাংলা (Bengali)" : "Bengali (বাংলা)",
+                    },
+                    {
+                      value: "en",
+                      label: isBn ? "ইংরেজি (English)" : "English",
+                    },
+                  ]}
                 />
               </div>
             </div>

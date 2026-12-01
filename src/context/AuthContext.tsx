@@ -10,6 +10,11 @@ import {
 } from "react";
 import type { AuthUser } from "@/types";
 import type { ManagedUser } from "@/lib/types/dashboard";
+import type { Locale } from "@/i18n/config";
+import {
+  normalizePreferredLanguage,
+  setPreferredLocaleCookie,
+} from "@/lib/localePreference";
 import { useRole } from "./RoleContext";
 import {
   API_BASE_URL,
@@ -54,7 +59,8 @@ interface AuthContextType {
   registerWithCredentials: (
     fullName: string,
     email: string,
-    password: string
+    password: string,
+    preferredLanguage?: Locale
   ) => Promise<AuthUser>;
   updateProfile: (profileData: Partial<AuthUser>) => Promise<AuthUser>;
   impersonateUser: (target: ManagedUser) => Promise<AuthUser>;
@@ -217,6 +223,9 @@ function buildAuthUser(params: {
     fatherName: asString(backendUser?.fatherName) || asString(data?.fatherName),
     motherName: asString(backendUser?.motherName) || asString(data?.motherName),
     dateOfBirth: asString(backendUser?.dateOfBirth) || asString(data?.dateOfBirth),
+    preferredLanguage:
+      normalizePreferredLanguage(backendUser?.preferredLanguage) ||
+      normalizePreferredLanguage(data?.preferredLanguage),
     phoneNumber: asString(backendUser?.phoneNumber) || asString(backendUser?.phone) || asString(data?.phoneNumber) || asString(data?.phone),
     phone: asString(backendUser?.phoneNumber) || asString(backendUser?.phone) || asString(data?.phoneNumber) || asString(data?.phone),
     bloodGroup: asString(backendUser?.bloodGroup) || asString(data?.bloodGroup),
@@ -259,6 +268,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             fatherName: fresh.fatherName ?? prev.fatherName,
             motherName: fresh.motherName ?? prev.motherName,
             dateOfBirth: fresh.dateOfBirth ?? prev.dateOfBirth,
+            preferredLanguage: fresh.preferredLanguage ?? prev.preferredLanguage,
             phoneNumber: fresh.phoneNumber ?? prev.phoneNumber,
             phone: fresh.phoneNumber ?? prev.phone,
             bloodGroup: fresh.bloodGroup ?? prev.bloodGroup,
@@ -275,6 +285,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           persistStoredSession(merged);
           return merged;
         });
+        if (fresh.preferredLanguage) {
+          setPreferredLocaleCookie(fresh.preferredLanguage);
+        }
       }
     } catch {
       // Silently catch background sync if offline or unauthenticated
@@ -293,6 +306,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(nextUser);
       setRole(toViewRole(nextUser.role));
       persistStoredSession(nextUser, resolvedAccess, resolvedRefresh);
+      if (nextUser.preferredLanguage) {
+        setPreferredLocaleCookie(nextUser.preferredLanguage);
+      }
 
       if (nextUser.id) {
         void syncFreshProfile(nextUser.id);
@@ -499,15 +515,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (
       fullName: string,
       email: string,
-      password: string
+      password: string,
+      preferredLanguage?: Locale
     ): Promise<AuthUser> => {
       setError(null);
 
       try {
+        const normalizedLang = normalizePreferredLanguage(preferredLanguage);
         const apiRes = await fetch(`${API_BASE_URL}/auth/register`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ fullName, email, password }),
+          body: JSON.stringify({
+            fullName,
+            email,
+            password,
+            ...(normalizedLang ? { preferredLanguage: normalizedLang } : {}),
+          }),
         });
 
         const apiJson = await apiRes.json().catch(() => null);
@@ -568,12 +591,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error("No authenticated user session found");
       }
 
-      // 1. Prepare strictly filtered payload (only allowed 15 update fields)
+      // 1. Prepare strictly filtered payload
+      const normalizedLang = normalizePreferredLanguage(profileData.preferredLanguage);
       const apiPayload: UpdateProfilePayload = {
         fullName: profileData.fullName ?? profileData.name,
         fatherName: profileData.fatherName,
         motherName: profileData.motherName,
         dateOfBirth: profileData.dateOfBirth,
+        ...(normalizedLang ? { preferredLanguage: normalizedLang } : {}),
         profileImage: profileData.profileImage ?? profileData.picture,
         phoneNumber: profileData.phoneNumber ?? profileData.phone,
         whatsappNumber: profileData.whatsappNumber,
@@ -617,6 +642,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           }
           if (backendUser.dateOfBirth !== undefined) {
             updatedUser.dateOfBirth = (backendUser.dateOfBirth as string) || null;
+          }
+          if (backendUser.preferredLanguage !== undefined) {
+            const lang = normalizePreferredLanguage(backendUser.preferredLanguage);
+            if (lang) updatedUser.preferredLanguage = lang;
           }
           if (backendUser.bloodGroup) {
             updatedUser.bloodGroup = String(backendUser.bloodGroup);
@@ -671,6 +700,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // 2. Persist confirmed session in local state & storage
       setUser(updatedUser);
       persistStoredSession(updatedUser);
+      if (updatedUser.preferredLanguage) {
+        setPreferredLocaleCookie(updatedUser.preferredLanguage);
+      }
 
       return updatedUser;
     },
@@ -743,6 +775,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           fatherName: baseUser.fatherName ?? target.fatherName ?? null,
           motherName: baseUser.motherName ?? target.motherName ?? null,
           dateOfBirth: baseUser.dateOfBirth ?? target.dateOfBirth ?? null,
+          preferredLanguage:
+            baseUser.preferredLanguage ?? target.preferredLanguage ?? null,
           phoneNumber: baseUser.phoneNumber ?? target.phoneNumber ?? null,
           phone: baseUser.phone ?? target.phone ?? target.phoneNumber ?? null,
           bloodGroup: baseUser.bloodGroup ?? target.bloodGroup,
@@ -783,6 +817,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               fatherName: freshProfile.fatherName ?? mergedUser.fatherName,
               motherName: freshProfile.motherName ?? mergedUser.motherName,
               dateOfBirth: freshProfile.dateOfBirth ?? mergedUser.dateOfBirth,
+              preferredLanguage:
+                freshProfile.preferredLanguage ?? mergedUser.preferredLanguage,
               phoneNumber: freshProfile.phoneNumber ?? mergedUser.phoneNumber,
               phone: freshProfile.phoneNumber ?? mergedUser.phone,
               bloodGroup: freshProfile.bloodGroup ?? mergedUser.bloodGroup,
@@ -808,6 +844,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(finalUser);
         setRole(toViewRole(finalUser.role));
         persistStoredSession(finalUser, accessToken, refreshToken);
+        if (finalUser.preferredLanguage) {
+          setPreferredLocaleCookie(finalUser.preferredLanguage);
+        }
 
         return finalUser;
       } catch (err: unknown) {

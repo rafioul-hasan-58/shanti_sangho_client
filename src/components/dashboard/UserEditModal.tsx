@@ -12,6 +12,8 @@ import type {
   UpdateManagedUserPayload,
 } from "@/lib/types/dashboard";
 import type { BloodGroup, MembershipType, Role, UserStatus } from "@/types";
+import type { Locale } from "@/i18n/config";
+import { normalizePreferredLanguage } from "@/lib/localePreference";
 import {
   MEMBERSHIP_OPTIONS,
   ROLE_OPTIONS,
@@ -31,6 +33,7 @@ interface EditFormState {
   fatherName: string;
   motherName: string;
   dateOfBirth: string;
+  preferredLanguage: Locale;
   phoneNumber: string;
   whatsappNumber: string;
   bloodGroup: BloodGroup;
@@ -55,6 +58,7 @@ function buildInitialState(u: ManagedUser): EditFormState {
     fatherName: u.fatherName || "",
     motherName: u.motherName || "",
     dateOfBirth: toDateInputValue(u.dateOfBirth),
+    preferredLanguage: normalizePreferredLanguage(u.preferredLanguage) ?? "bn",
     phoneNumber: u.phoneNumber || "",
     whatsappNumber: u.whatsappNumber || "",
     bloodGroup: toPrismaBloodGroup(u.bloodGroup),
@@ -132,6 +136,7 @@ export default function UserEditModal({
         fatherName: form.fatherName,
         motherName: form.motherName,
         dateOfBirth: toIsoDateTimeOrNull(form.dateOfBirth),
+        preferredLanguage: form.preferredLanguage,
         phoneNumber: form.phoneNumber,
         whatsappNumber: form.whatsappNumber,
         bloodGroup: form.bloodGroup,
@@ -370,6 +375,21 @@ export default function UserEditModal({
           </div>
 
           <div>
+            <label className={LABEL_CLASS}>{isBn ? "পছন্দের ভাষা" : "Preferred Language"}</label>
+            <ThemedSelect
+              ariaLabel={isBn ? "পছন্দের ভাষা" : "Preferred Language"}
+              value={form.preferredLanguage}
+              size="md"
+              className="w-full"
+              onChange={(val) => setField("preferredLanguage", val as Locale)}
+              options={[
+                { value: "bn", label: isBn ? "বাংলা (Bengali)" : "Bengali (বাংলা)" },
+                { value: "en", label: isBn ? "ইংরেজি (English)" : "English" },
+              ]}
+            />
+          </div>
+
+          <div>
             <label className={LABEL_CLASS}>{isBn ? "পেশা" : "Profession"}</label>
             <input
               type="text"
@@ -399,7 +419,7 @@ export default function UserEditModal({
             />
           </div>
 
-          <div className="sm:col-span-2">
+          <div>
             <label className={LABEL_CLASS}>{isBn ? "ফেসবুক প্রোফাইল" : "Facebook Profile URL"}</label>
             <input
               type="text"

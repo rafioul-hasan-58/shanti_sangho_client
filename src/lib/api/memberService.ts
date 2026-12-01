@@ -15,6 +15,8 @@ import { apiRequest, type ApiResponse } from "@/lib/api";
 import { normalizeRole, normalizeUserStatus } from "@/lib/authRole";
 import { toPrismaBloodGroup } from "@/lib/bloodGroup";
 import { toIsoDateTimeOrNull } from "@/lib/format";
+import { normalizePreferredLanguage } from "@/lib/localePreference";
+import type { Locale } from "@/i18n/config";
 import type {
   ManagedUser,
   Member,
@@ -97,6 +99,7 @@ export function mapApiMember(raw: Record<string, unknown>, idx = 0): ManagedUser
     fatherName: asNullableString(raw.fatherName),
     motherName: asNullableString(raw.motherName),
     dateOfBirth: asNullableString(raw.dateOfBirth),
+    preferredLanguage: normalizePreferredLanguage(raw.preferredLanguage) ?? "bn",
     email: typeof raw.email === "string" ? raw.email : "",
     profileImage,
     imagePublicId: asNullableString(raw.imagePublicId) || asNullableString(raw.publicId),
@@ -374,6 +377,10 @@ export function sanitizeUpdateMemberPayload(
   if (payload.fatherName !== undefined) clean.fatherName = asNullableString(payload.fatherName);
   if (payload.motherName !== undefined) clean.motherName = asNullableString(payload.motherName);
   if (payload.dateOfBirth !== undefined) clean.dateOfBirth = toIsoDateTimeOrNull(payload.dateOfBirth);
+  if (payload.preferredLanguage !== undefined) {
+    const lang = normalizePreferredLanguage(payload.preferredLanguage);
+    if (lang) clean.preferredLanguage = lang;
+  }
   if (payload.profileImage !== undefined) clean.profileImage = asNullableString(payload.profileImage);
   if (payload.imagePublicId !== undefined) clean.imagePublicId = asNullableString(payload.imagePublicId);
   if (payload.phoneNumber !== undefined) clean.phoneNumber = asNullableString(payload.phoneNumber);
@@ -533,6 +540,7 @@ export interface UpdateProfilePayload {
   fatherName?: string | null;
   motherName?: string | null;
   dateOfBirth?: string | null;
+  preferredLanguage?: Locale;
   profileImage?: string | null;
   picture?: string | null;
   phoneNumber?: string | null;
@@ -572,6 +580,10 @@ export function sanitizeUpdateProfilePayload(
   if (payload.fatherName !== undefined) clean.fatherName = sanitizeOptional(payload.fatherName);
   if (payload.motherName !== undefined) clean.motherName = sanitizeOptional(payload.motherName);
   if (payload.dateOfBirth !== undefined) clean.dateOfBirth = toIsoDateTimeOrNull(payload.dateOfBirth);
+  if (payload.preferredLanguage !== undefined) {
+    const lang = normalizePreferredLanguage(payload.preferredLanguage);
+    if (lang) clean.preferredLanguage = lang;
+  }
 
   const rawImage = payload.profileImage !== undefined ? payload.profileImage : payload.picture;
   if (rawImage !== undefined) clean.profileImage = sanitizeOptional(rawImage);

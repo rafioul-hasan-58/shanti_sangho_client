@@ -50,7 +50,8 @@ export default function LoginForm({
     setLoading(true);
     try {
       const loggedInUser = await loginWithCredentials(email, password);
-      router.push(getPostLoginRedirect(loggedInUser.role, locale));
+      const targetLocale = loggedInUser.preferredLanguage || locale;
+      router.push(getPostLoginRedirect(loggedInUser.role, targetLocale));
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : null;
       setError(
@@ -105,9 +106,10 @@ export default function LoginForm({
             if (isLoading) setError(null);
             setGoogleLoading(isLoading);
           }}
-          onSuccess={(loggedInUser) =>
-            router.push(getPostLoginRedirect(loggedInUser.role, locale))
-          }
+          onSuccess={(loggedInUser) => {
+            const targetLocale = loggedInUser.preferredLanguage || locale;
+            router.push(getPostLoginRedirect(loggedInUser.role, targetLocale));
+          }}
           onError={(msg) => setError(msg)}
         />
 

@@ -16,6 +16,7 @@ import type {
   Role,
   UserStatus,
 } from "@/types";
+import type { Locale } from "@/i18n/config";
 
 export type {
   BloodGroup,
@@ -143,6 +144,7 @@ export interface UpdateManagedUserPayload {
   fatherName?: string | null;
   motherName?: string | null;
   dateOfBirth?: string | null;
+  preferredLanguage?: Locale;
   profileImage?: string | null;
   imagePublicId?: string | null;
   phoneNumber?: string | null;

@@ -92,6 +92,13 @@ export default function UserDetailsModal({
     { label: isBn ? "পিতার নাম" : "Father's Name", value: freshUser.fatherName || "—" },
     { label: isBn ? "মাতার নাম" : "Mother's Name", value: freshUser.motherName || "—" },
     { label: isBn ? "জন্ম তারিখ" : "Date of Birth", value: formatDateOfBirth(freshUser.dateOfBirth, isBn) },
+    {
+      label: isBn ? "পছন্দের ভাষা" : "Preferred Language",
+      value:
+        freshUser.preferredLanguage === "en"
+          ? isBn ? "ইংরেজি (English)" : "English"
+          : isBn ? "বাংলা (Bengali)" : "Bengali (বাংলা)",
+    },
     { label: isBn ? "রক্তের গ্রুপ" : "Blood Group", value: formatBloodGroupDisplay(freshUser.bloodGroup) },
     { label: isBn ? "পেশা" : "Profession", value: freshUser.profession || "—" },
     { label: isBn ? "গ্রাম" : "Village", value: freshUser.village || "—" },

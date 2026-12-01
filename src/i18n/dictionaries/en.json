@@ -143,6 +143,7 @@
   },
   "profile": {
     "dateOfBirth": "Date of Birth",
+    "preferredLanguage": "Preferred Language",
     "setBirthdayTitle": "Set Birthday",
     "selectBirthdayPlaceholder": "Select date of birth",
     "submitBirthday": "Submit",

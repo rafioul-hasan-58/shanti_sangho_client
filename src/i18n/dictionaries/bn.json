@@ -143,6 +143,7 @@
   },
   "profile": {
     "dateOfBirth": "জন্ম তারিখ",
+    "preferredLanguage": "পছন্দের ভাষা",
     "setBirthdayTitle": "জন্ম তারিখ নির্ধারণ",
     "selectBirthdayPlaceholder": "জন্ম তারিখ নির্বাচন করুন",
     "submitBirthday": "সাবমিট",

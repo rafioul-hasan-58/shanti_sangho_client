@@ -78,8 +78,14 @@ export default function RegisterForm({
 
     setLoading(true);
     try {
-      await registerWithCredentials(fullName, email, password);
-      router.push(`/${locale}/dashboard`);
+      const registeredUser = await registerWithCredentials(
+        fullName,
+        email,
+        password,
+        locale
+      );
+      const targetLocale = registeredUser.preferredLanguage || locale;
+      router.push(`/${targetLocale}/dashboard`);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : null;
       setError(
@@ -134,9 +140,10 @@ export default function RegisterForm({
             if (isLoading) setError(null);
             setGoogleLoading(isLoading);
           }}
-          onSuccess={(loggedInUser) =>
-            router.push(getPostLoginRedirect(loggedInUser.role, locale))
-          }
+          onSuccess={(loggedInUser) => {
+            const targetLocale = loggedInUser.preferredLanguage || locale;
+            router.push(getPostLoginRedirect(loggedInUser.role, targetLocale));
+          }}
           onError={(msg) => setError(msg)}
         />
 
