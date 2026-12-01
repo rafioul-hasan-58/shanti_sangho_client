@@ -196,7 +196,7 @@ export default function BirthdayPickerModal({
           <button
             type="button"
             onClick={handleSubmit}
-            className="w-full h-11 rounded-2xl bg-pitch hover:bg-brand-800 active:scale-[0.98] text-white text-xs font-extrabold uppercase tracking-[0.12em] shadow-md transition-all cursor-pointer"
+            className="w-full h-11 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs font-extrabold uppercase tracking-[0.12em] shadow-md shadow-brand-600/20 transition-all cursor-pointer"
           >
             {isBn ? "নিশ্চিত করুন" : "Submit"}
           </button>

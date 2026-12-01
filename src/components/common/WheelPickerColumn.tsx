@@ -105,7 +105,7 @@ export default function WheelPickerColumn({
         const distance = Math.abs(idx - selectedIndex);
         const textStyle =
           distance === 0
-            ? "text-base sm:text-lg font-extrabold text-pitch scale-105 opacity-100"
+            ? "text-base sm:text-lg font-extrabold text-brand-700 scale-105 opacity-100"
             : distance === 1
             ? "text-sm font-semibold text-slate-500 opacity-75"
             : distance === 2
