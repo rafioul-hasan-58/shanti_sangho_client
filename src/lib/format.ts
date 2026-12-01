@@ -132,3 +132,72 @@ export function formatRegistrationTime(
     return "—";
   }
 }
+
+/**
+ * Extract a "yyyy-MM-dd" value from an ISO DateTime string or Date for `<input type="date">`.
+ */
+export function toDateInputValue(value?: string | Date | null): string {
+  if (!value) return "";
+  if (value instanceof Date) {
+    return isValid(value) ? value.toISOString().slice(0, 10) : "";
+  }
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) {
+    return trimmed.slice(0, 10);
+  }
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
+}
+
+/**
+ * Normalize a date input ("yyyy-MM-dd" or ISO string) into an ISO-8601 DateTime string
+ * for Prisma `DateTime?`, or `null` when empty.
+ */
+export function toIsoDateTimeOrNull(value?: string | null): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    const [year, month, day] = trimmed.split("-").map(Number);
+    const utc = new Date(Date.UTC(year, month - 1, day));
+    if (
+      utc.getUTCFullYear() === year &&
+      utc.getUTCMonth() === month - 1 &&
+      utc.getUTCDate() === day
+    ) {
+      return `${trimmed}T00:00:00.000Z`;
+    }
+    return null;
+  }
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+}
+
+/**
+ * Format a nullable `dateOfBirth` ISO DateTime string without timezone day-shift.
+ */
+export function formatDateOfBirth(
+  value?: string | null,
+  isBn: boolean = false
+): string {
+  if (!value || typeof value !== "string") return "—";
+  const trimmed = value.trim();
+  if (!trimmed) return "—";
+
+  let utcDate: Date;
+  if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) {
+    const [year, month, day] = trimmed.slice(0, 10).split("-").map(Number);
+    utcDate = new Date(Date.UTC(year, month - 1, day));
+  } else {
+    utcDate = new Date(trimmed);
+  }
+
+  if (Number.isNaN(utcDate.getTime())) return "—";
+  return utcDate.toLocaleDateString(isBn ? "bn-BD" : "en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}

@@ -48,6 +48,7 @@ import VerifiedTick from "@/components/common/VerifiedTick";
 import ThemedSelect from "@/components/common/ThemedSelect";
 import type { BloodGroup, MembershipType } from "@/types";
 import { BLOOD_GROUP_OPTIONS, formatBloodGroupDisplay } from "@/lib/bloodGroup";
+import { toDateInputValue, toIsoDateTimeOrNull } from "@/lib/format";
 import {
   getRoleDisplayMeta,
   isAdminVerified,
@@ -73,6 +74,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
       name: u?.name || (u as any)?.fullName || "",
       fatherName: u?.fatherName || "",
       motherName: u?.motherName || "",
+      dateOfBirth: toDateInputValue(u?.dateOfBirth),
       phoneNumber: u?.phoneNumber || (u as any)?.phone || "",
       bloodGroup: (u?.bloodGroup as BloodGroup) || "UNKNOWN",
       membershipType: (u?.membershipType as MembershipType) || "PERMANENT",
@@ -131,7 +133,8 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
   const completionStats = useMemo(() => {
     const checks = [
       { key: "name", label: isBn ? "নাম" : "Full Name", weight: 10, valid: Boolean(profileForm.name?.trim()) },
-      { key: "photo", label: isBn ? "প্রোফাইল ছবি" : "Profile Photo", weight: 15, valid: Boolean(user?.profileImage || user?.picture) },
+      { key: "photo", label: isBn ? "প্রোফাইল ছবি" : "Profile Photo", weight: 10, valid: Boolean(user?.profileImage || user?.picture) },
+      { key: "dateOfBirth", label: isBn ? "জন্ম তারিখ" : "Date of Birth", weight: 5, valid: Boolean(profileForm.dateOfBirth?.trim()) },
       { key: "bloodGroup", label: isBn ? "রক্তের গ্রুপ" : "Blood Group", weight: 10, valid: profileForm.bloodGroup !== "UNKNOWN" },
       { key: "phone", label: isBn ? "মোবাইল নম্বর" : "Phone", weight: 10, valid: Boolean(profileForm.phoneNumber?.trim()) },
       { key: "father", label: isBn ? "বাবার নাম" : "Father's Name", weight: 5, valid: Boolean(profileForm.fatherName?.trim()) },
@@ -284,6 +287,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
         name: trimmedName,
         fatherName: profileForm.fatherName.trim() || null,
         motherName: profileForm.motherName.trim() || null,
+        dateOfBirth: toIsoDateTimeOrNull(profileForm.dateOfBirth),
         phoneNumber: profileForm.phoneNumber.trim() || null,
         bloodGroup: profileForm.bloodGroup,
         membershipType: profileForm.membershipType,
@@ -686,8 +690,33 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                 </div>
               </div>
 
+              {/* Date of Birth */}
+              <div>
+                <label
+                  htmlFor="profile-date-of-birth"
+                  className="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5"
+                >
+                  {isBn ? "জন্ম তারিখ" : "Date of Birth"}
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <Calendar className="w-4 h-4" />
+                  </div>
+                  <input
+                    id="profile-date-of-birth"
+                    type="date"
+                    max={new Date().toISOString().slice(0, 10)}
+                    value={profileForm.dateOfBirth}
+                    onChange={(e) =>
+                      setProfileForm({ ...profileForm, dateOfBirth: e.target.value })
+                    }
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20 transition-all outline-none shadow-2xs"
+                  />
+                </div>
+              </div>
+
               {/* Blood Group */}
-              <div className="sm:col-span-2">
+              <div>
                 <label className="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
                   {isBn ? "রক্তের গ্রুপ" : "Blood Group"}
                 </label>

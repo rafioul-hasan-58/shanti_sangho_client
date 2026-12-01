@@ -8,6 +8,7 @@ import VerifiedTick from "@/components/common/VerifiedTick";
 import { isAdminVerified } from "@/lib/authRole";
 import { fetchMemberById } from "@/lib/api/memberService";
 import { formatBloodGroupDisplay } from "@/lib/bloodGroup";
+import { formatDateOfBirth } from "@/lib/format";
 import {
   DeleteActionIcon,
   EditActionIcon,
@@ -90,6 +91,7 @@ export default function UserDetailsModal({
     { label: isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp", value: freshUser.whatsappNumber || "—" },
     { label: isBn ? "পিতার নাম" : "Father's Name", value: freshUser.fatherName || "—" },
     { label: isBn ? "মাতার নাম" : "Mother's Name", value: freshUser.motherName || "—" },
+    { label: isBn ? "জন্ম তারিখ" : "Date of Birth", value: formatDateOfBirth(freshUser.dateOfBirth, isBn) },
     { label: isBn ? "রক্তের গ্রুপ" : "Blood Group", value: formatBloodGroupDisplay(freshUser.bloodGroup) },
     { label: isBn ? "পেশা" : "Profession", value: freshUser.profession || "—" },
     { label: isBn ? "গ্রাম" : "Village", value: freshUser.village || "—" },

@@ -142,6 +142,7 @@ export interface UpdateManagedUserPayload {
   fullName?: string;
   fatherName?: string | null;
   motherName?: string | null;
+  dateOfBirth?: string | null;
   profileImage?: string | null;
   imagePublicId?: string | null;
   phoneNumber?: string | null;

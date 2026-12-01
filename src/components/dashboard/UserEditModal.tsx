@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import ThemedSelect from "@/components/common/ThemedSelect";
 import MemberImageUploader from "@/components/members/MemberImageUploader";
 import { BLOOD_GROUP_OPTIONS, toPrismaBloodGroup } from "@/lib/bloodGroup";
+import { toDateInputValue, toIsoDateTimeOrNull } from "@/lib/format";
 import { updateUserById } from "@/lib/api/memberService";
 import type {
   ManagedUser,
@@ -28,6 +29,7 @@ interface EditFormState {
   fullName: string;
   fatherName: string;
   motherName: string;
+  dateOfBirth: string;
   phoneNumber: string;
   whatsappNumber: string;
   bloodGroup: BloodGroup;
@@ -51,6 +53,7 @@ function buildInitialState(u: ManagedUser): EditFormState {
     fullName: u.fullName || "",
     fatherName: u.fatherName || "",
     motherName: u.motherName || "",
+    dateOfBirth: toDateInputValue(u.dateOfBirth),
     phoneNumber: u.phoneNumber || "",
     whatsappNumber: u.whatsappNumber || "",
     bloodGroup: toPrismaBloodGroup(u.bloodGroup),
@@ -127,6 +130,7 @@ export default function UserEditModal({
         fullName: trimmedName,
         fatherName: form.fatherName,
         motherName: form.motherName,
+        dateOfBirth: toIsoDateTimeOrNull(form.dateOfBirth),
         phoneNumber: form.phoneNumber,
         whatsappNumber: form.whatsappNumber,
         bloodGroup: form.bloodGroup,
@@ -354,6 +358,17 @@ export default function UserEditModal({
           </div>
 
           <div>
+            <label className={LABEL_CLASS}>{isBn ? "জন্ম তারিখ" : "Date of Birth"}</label>
+            <input
+              type="date"
+              max={new Date().toISOString().slice(0, 10)}
+              value={form.dateOfBirth}
+              onChange={(e) => setField("dateOfBirth", e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+
+          <div>
             <label className={LABEL_CLASS}>{isBn ? "পেশা" : "Profession"}</label>
             <input
               type="text"
@@ -383,7 +398,7 @@ export default function UserEditModal({
             />
           </div>
 
-          <div>
+          <div className="sm:col-span-2">
             <label className={LABEL_CLASS}>{isBn ? "ফেসবুক প্রোফাইল" : "Facebook Profile URL"}</label>
             <input
               type="text"

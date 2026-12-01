@@ -5,6 +5,7 @@ import UserAvatar from "@/components/layout/UserAvatar";
 import RoleBadge from "@/components/layout/RoleBadge";
 import VerifiedTick from "@/components/common/VerifiedTick";
 import { isAdminVerified } from "@/lib/authRole";
+import { formatDateOfBirth } from "@/lib/format";
 import type { ManagedUser } from "@/lib/types/dashboard";
 import {
   MEMBER_CARD_PALETTES,
@@ -84,6 +85,15 @@ export default function MemberDetailsModal({
             label: isBn ? "পিতার নাম" : "Father's Name",
             value: member.fatherName,
             icon: "👤",
+          },
+        ]
+      : []),
+    ...(member.dateOfBirth
+      ? [
+          {
+            label: isBn ? "জন্ম তারিখ" : "Date of Birth",
+            value: formatDateOfBirth(member.dateOfBirth, isBn),
+            icon: "🎂",
           },
         ]
       : []),

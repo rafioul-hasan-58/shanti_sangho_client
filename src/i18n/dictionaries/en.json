@@ -140,5 +140,8 @@
     "showPasswordLabel": "Show",
     "hidePasswordLabel": "Hide",
     "goToLoginBtn": "Go to Sign In"
+  },
+  "profile": {
+    "dateOfBirth": "Date of Birth"
   }
 }

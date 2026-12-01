@@ -216,6 +216,7 @@ function buildAuthUser(params: {
     adminVerified: meta.adminVerified ?? null,
     fatherName: asString(backendUser?.fatherName) || asString(data?.fatherName),
     motherName: asString(backendUser?.motherName) || asString(data?.motherName),
+    dateOfBirth: asString(backendUser?.dateOfBirth) || asString(data?.dateOfBirth),
     phoneNumber: asString(backendUser?.phoneNumber) || asString(backendUser?.phone) || asString(data?.phoneNumber) || asString(data?.phone),
     phone: asString(backendUser?.phoneNumber) || asString(backendUser?.phone) || asString(data?.phoneNumber) || asString(data?.phone),
     bloodGroup: asString(backendUser?.bloodGroup) || asString(data?.bloodGroup),
@@ -257,6 +258,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             profileImage: resolvedPic || null,
             fatherName: fresh.fatherName ?? prev.fatherName,
             motherName: fresh.motherName ?? prev.motherName,
+            dateOfBirth: fresh.dateOfBirth ?? prev.dateOfBirth,
             phoneNumber: fresh.phoneNumber ?? prev.phoneNumber,
             phone: fresh.phoneNumber ?? prev.phone,
             bloodGroup: fresh.bloodGroup ?? prev.bloodGroup,
@@ -566,11 +568,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error("No authenticated user session found");
       }
 
-      // 1. Prepare strictly filtered payload (only allowed 14 update fields)
+      // 1. Prepare strictly filtered payload (only allowed 15 update fields)
       const apiPayload: UpdateProfilePayload = {
         fullName: profileData.fullName ?? profileData.name,
         fatherName: profileData.fatherName,
         motherName: profileData.motherName,
+        dateOfBirth: profileData.dateOfBirth,
         profileImage: profileData.profileImage ?? profileData.picture,
         phoneNumber: profileData.phoneNumber ?? profileData.phone,
         whatsappNumber: profileData.whatsappNumber,
@@ -611,6 +614,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           }
           if (backendUser.motherName !== undefined) {
             updatedUser.motherName = (backendUser.motherName as string) || null;
+          }
+          if (backendUser.dateOfBirth !== undefined) {
+            updatedUser.dateOfBirth = (backendUser.dateOfBirth as string) || null;
           }
           if (backendUser.bloodGroup) {
             updatedUser.bloodGroup = String(backendUser.bloodGroup);
@@ -736,6 +742,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           ...baseUser,
           fatherName: baseUser.fatherName ?? target.fatherName ?? null,
           motherName: baseUser.motherName ?? target.motherName ?? null,
+          dateOfBirth: baseUser.dateOfBirth ?? target.dateOfBirth ?? null,
           phoneNumber: baseUser.phoneNumber ?? target.phoneNumber ?? null,
           phone: baseUser.phone ?? target.phone ?? target.phoneNumber ?? null,
           bloodGroup: baseUser.bloodGroup ?? target.bloodGroup,
@@ -775,6 +782,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               profileImage: resolvedPic || null,
               fatherName: freshProfile.fatherName ?? mergedUser.fatherName,
               motherName: freshProfile.motherName ?? mergedUser.motherName,
+              dateOfBirth: freshProfile.dateOfBirth ?? mergedUser.dateOfBirth,
               phoneNumber: freshProfile.phoneNumber ?? mergedUser.phoneNumber,
               phone: freshProfile.phoneNumber ?? mergedUser.phone,
               bloodGroup: freshProfile.bloodGroup ?? mergedUser.bloodGroup,

@@ -140,5 +140,8 @@
     "showPasswordLabel": "দেখুন",
     "hidePasswordLabel": "লুকান",
     "goToLoginBtn": "লগইন পেজে যান"
+  },
+  "profile": {
+    "dateOfBirth": "জন্ম তারিখ"
   }
 }

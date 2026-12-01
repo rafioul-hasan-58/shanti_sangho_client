@@ -38,6 +38,7 @@ export interface Member {
   email: string;
   fatherName?: string | null;
   motherName?: string | null;
+  dateOfBirth?: string | null;
   phoneNumber?: string | null;
   bloodGroup: BloodGroup;
   bio?: string | null;
@@ -145,6 +146,7 @@ export interface AuthUser {
   membershipType?: MembershipType | null;
   fatherName?: string | null;
   motherName?: string | null;
+  dateOfBirth?: string | null;
   bloodGroup?: BloodGroup | string | null;
   bio?: string | null;
   summary?: string | null;

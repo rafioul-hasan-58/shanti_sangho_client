@@ -5,6 +5,7 @@
 - [x] Hero carousel
 - [x] Member + admin dashboard shells, role switcher
 - [x] Login / register pages
+- [x] `dateOfBirth` field in user profile, profile settings, edit modal, and user details views
 
 ## Next
 - [ ] Mobile menu in Navbar

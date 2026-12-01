@@ -17,6 +17,7 @@ import {
   IdCard,
   Building2,
   Navigation,
+  Calendar,
 } from "lucide-react";
 import UserAvatar from "@/components/layout/UserAvatar";
 import RoleBadge from "@/components/layout/RoleBadge";
@@ -28,6 +29,7 @@ import {
   PlayerQuotaBadgeIcon,
 } from "./MemberCardShared";
 import { formatBloodGroupDisplay } from "@/lib/bloodGroup";
+import { formatDateOfBirth } from "@/lib/format";
 import { MEMBERSHIP_BADGE_MAP } from "@/components/dashboard/userManagementConfig";
 
 interface MemberFullPageViewProps {
@@ -310,6 +312,19 @@ export default function MemberFullPageView({
                     </p>
                     <p className="font-extrabold text-slate-900 text-sm">
                       {member.motherName}
+                    </p>
+                  </div>
+                )}
+
+                {/* Date of Birth (if available) */}
+                {member.dateOfBirth && (
+                  <div className="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 space-y-1">
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                      <span>{isBn ? "জন্ম তারিখ" : "Date of Birth"}</span>
+                    </p>
+                    <p className="font-extrabold text-slate-900 text-sm">
+                      {formatDateOfBirth(member.dateOfBirth, isBn)}
                     </p>
                   </div>
                 )}

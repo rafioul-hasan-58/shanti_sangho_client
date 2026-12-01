@@ -23,6 +23,7 @@ import {
   updateMemberById,
 } from "@/lib/api/memberService";
 import { formatBloodGroupDisplay } from "@/lib/bloodGroup";
+import { formatDateOfBirth } from "@/lib/format";
 import type { ManagedUser } from "@/lib/types/dashboard";
 import {
   DeleteActionIcon,
@@ -203,6 +204,7 @@ export default function UserDetailsPageView({
       { label: isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp", value: freshUser.whatsappNumber || "—" },
       { label: isBn ? "পিতার নাম" : "Father's Name", value: freshUser.fatherName || "—" },
       { label: isBn ? "মাতার নাম" : "Mother's Name", value: freshUser.motherName || "—" },
+      { label: isBn ? "জন্ম তারিখ" : "Date of Birth", value: formatDateOfBirth(freshUser.dateOfBirth, isBn) },
       { label: isBn ? "রক্তের গ্রুপ" : "Blood Group", value: bloodLabel },
       { label: isBn ? "পেশা" : "Profession", value: freshUser.profession || "—" },
       { label: isBn ? "গ্রাম" : "Village", value: freshUser.village || "—" },
