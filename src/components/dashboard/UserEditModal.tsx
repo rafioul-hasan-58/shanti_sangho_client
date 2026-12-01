@@ -162,8 +162,8 @@ export default function UserEditModal({
         err instanceof Error
           ? err.message
           : isBn
-            ? "ইউজারর তথ্য আপডেট করা যায়নি।"
-            : "Failed to update user."
+            ? "সদস্যের তথ্য আপডেট করা যায়নি।"
+            : "Failed to update member."
       );
     } finally {
       setSubmitting(false);
@@ -183,7 +183,7 @@ export default function UserEditModal({
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
             <h4 className="text-lg font-black text-[var(--text)]">
-              {isBn ? "ইউজারের তথ্য এডিট করুন" : "Edit User Profile & Controls"}
+              {isBn ? "সদস্যের তথ্য এডিট করুন" : "Edit Member Profile & Controls"}
             </h4>
             <p className="text-xs text-slate-500">{user.email}</p>
           </div>

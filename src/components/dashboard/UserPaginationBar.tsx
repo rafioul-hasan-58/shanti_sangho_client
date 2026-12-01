@@ -68,7 +68,7 @@ export default function UserPaginationBar({
     customEntityLabel ??
     (isPendingView
       ? isBn ? "অপেক্ষমাণ" : "Pending"
-      : isBn ? "ইউজার" : "Users");
+      : isBn ? "সদস্য" : "Members");
 
   return (
     <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/45 px-3.5 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">

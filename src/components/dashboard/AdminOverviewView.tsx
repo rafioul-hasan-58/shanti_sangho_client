@@ -74,8 +74,8 @@ export default function AdminOverviewView({
   const handleRemoveUser = async (userId: string) => {
     const confirmed = window.confirm(
       isBn
-        ? "আপনি কি নিশ্চিতভাবে এই ইউজারকে তালিকা থেকে মুছে ফেলতে চান?"
-        : "Are you sure you want to remove this user?"
+        ? "আপনি কি নিশ্চিতভাবে এই সদস্যকে তালিকা থেকে মুছে ফেলতে চান?"
+        : "Are you sure you want to remove this member?"
     );
     if (!confirmed) return;
 
@@ -185,13 +185,13 @@ export default function AdminOverviewView({
       </section>
 
       {/* 4. PENDING USERS PREVIEW (After Expenditure Overview • Max 6: Table on Desktop, Cards on Mobile) */}
-      <section aria-label="Pending user requests">
+      <section aria-label="Pending member requests">
         <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#006a4e]/15 shadow-xs space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100 animate-pulse shrink-0" />
               <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight truncate">
-                {isBn ? "সাম্প্রতিক পেন্ডিং ইউজার" : "Recent Pending Users"}
+                {isBn ? "সাম্প্রতিক পেন্ডিং সদস্য" : "Recent Pending Members"}
               </h3>
             </div>
 
@@ -202,7 +202,7 @@ export default function AdminOverviewView({
                 className="group inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/90 active:scale-95 text-[#006a4e] border border-emerald-200/90 text-xs sm:text-sm font-extrabold shadow-2xs transition-all cursor-pointer shrink-0"
               >
                 <span>
-                  {isBn ? "সব পেন্ডিং ইউজার দেখুন" : "View All Pending Users"}
+                  {isBn ? "সব পেন্ডিং সদস্য দেখুন" : "View All Pending Members"}
                 </span>
                 <svg
                   className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -230,12 +230,12 @@ export default function AdminOverviewView({
               <p className="text-2xl">🎉</p>
               <p className="text-sm font-bold text-[#12231d]">
                 {isBn
-                  ? "কোনো পেন্ডিংইউজার নেই!"
-                  : "No pending users right now!"}
+                  ? "কোনো পেন্ডিং সদস্য নেই!"
+                  : "No pending members right now!"}
               </p>
               <p className="text-xs text-slate-500">
                 {isBn
-                  ? "সব সাম্প্রতিক ইউজার অনুমোদিত ও সক্রিয় রয়েছে।"
+                  ? "সব সাম্প্রতিক সদস্য অনুমোদিত ও সক্রিয় রয়েছে।"
                   : "All recent registrations have been reviewed and verified."}
               </p>
             </div>
@@ -246,7 +246,7 @@ export default function AdminOverviewView({
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-100 bg-[#f7f4ea]/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                      <th className="py-3.5 px-4">{isBn ? "সদস্য" : "User"}</th>
+                      <th className="py-3.5 px-4">{isBn ? "সদস্য" : "Member"}</th>
                       <th className="py-3.5 px-4">{isBn ? "যোগাযোগ" : "Contact"}</th>
                       <th className="py-3.5 px-4">{isBn ? "রক্ত ও এলাকা" : "Blood & Area"}</th>
                       <th className="py-3.5 px-4">{isBn ? "অবস্থা" : "Status"}</th>

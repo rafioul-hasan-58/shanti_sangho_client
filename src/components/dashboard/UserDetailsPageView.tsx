@@ -107,8 +107,8 @@ export default function UserDetailsPageView({
             err instanceof Error
               ? err.message
               : isBn
-                ? "ইউজারর তথ্য লোড করা যায়নি।"
-                : "Failed to load user details."
+                ? "সদস্যের তথ্য লোড করা যায়নি।"
+                : "Failed to load member details."
           );
         }
       })
@@ -140,7 +140,7 @@ export default function UserDetailsPageView({
             ? err.message
             : isBn
               ? "স্ট্যাটাস পরিবর্তন করা যায়নি।"
-              : "Failed to update user status.",
+              : "Failed to update member status.",
       });
     } finally {
       setBusy(false);
@@ -171,7 +171,7 @@ export default function UserDetailsPageView({
             ? err.message
             : isBn
               ? "অনুমোদন করা যায়নি।"
-              : "Failed to approve user.",
+              : "Failed to approve member.",
       });
     } finally {
       setBusy(false);
@@ -232,7 +232,7 @@ export default function UserDetailsPageView({
             >
               <path d="M14.71 6.71a.996.996 0 0 0-1.41 0L8.71 11.3a.996.996 0 0 0 0 1.41l4.59 4.59a.996.996 0 1 0 1.41-1.41L10.83 12l3.88-3.88c.38-.38.38-1.02 0-1.41z" />
             </svg>
-            <span>{isBn ? "ইউজার তালিকায় ফিরুন" : "Back to Users"}</span>
+            <span>{isBn ? "সদস্য তালিকায় ফিরুন" : "Back to Members"}</span>
           </Link>
 
           <div className="hidden sm:flex items-center gap-2 text-xs text-emerald-100 min-w-0">
@@ -241,7 +241,7 @@ export default function UserDetailsPageView({
             </Link>
             <span>/</span>
             <Link href={backHref} className="hover:text-white transition-colors">
-              {isBn ? "ইউজার ম্যানেজমেন্ট" : "Users"}
+              {isBn ? "সদস্য ম্যানেজমেন্ট" : "Members"}
             </Link>
             <span>/</span>
             <span className="text-white font-bold truncate max-w-[200px]">
@@ -292,7 +292,7 @@ export default function UserDetailsPageView({
               href={backHref}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-extrabold transition-colors"
             >
-              {isBn ? "ইউজার তালিকায় ফিরুন" : "Back to Users"}
+              {isBn ? "সদস্য তালিকায় ফিরুন" : "Back to Members"}
             </Link>
           </div>
         ) : freshUser ? (
@@ -306,7 +306,7 @@ export default function UserDetailsPageView({
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen((prev) => !prev)}
-                  aria-label={isBn ? "ইউজার অ্যাকশন মেনু" : "User actions menu"}
+                  aria-label={isBn ? "সদস্য অ্যাকশন মেনু" : "Member actions menu"}
                   aria-expanded={mobileMenuOpen}
                   className="h-9 w-9 rounded-full bg-white/95 backdrop-blur-md text-slate-700 hover:text-[#006a4e] shadow-md border border-white/60 flex items-center justify-center transition-transform active:scale-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
                 >
@@ -326,7 +326,7 @@ export default function UserDetailsPageView({
                         className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#006a4e] hover:bg-emerald-50 transition-colors cursor-pointer disabled:opacity-40"
                       >
                         <Check className="w-4 h-4 text-[#006a4e] stroke-[2.4]" />
-                        <span>{isBn ? "অনুমোদন করুন" : "Approve User"}</span>
+                        <span>{isBn ? "অনুমোদন করুন" : "Approve Member"}</span>
                       </button>
                     )}
 
@@ -377,7 +377,7 @@ export default function UserDetailsPageView({
                       className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#f42a41] hover:bg-red-50 transition-colors cursor-pointer disabled:opacity-40 border-t border-slate-100 mt-1 pt-1.5"
                     >
                       <Trash2 className="w-4 h-4 text-[#f42a41] stroke-[2.2]" />
-                      <span>{isBn ? "ডিলিট করুন" : "Delete User"}</span>
+                      <span>{isBn ? "ডিলিট করুন" : "Delete Member"}</span>
                     </button>
                   </div>
                 )}

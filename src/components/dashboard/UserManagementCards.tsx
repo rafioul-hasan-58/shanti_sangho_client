@@ -148,7 +148,7 @@ export default function UserManagementCards({
               <div className="relative">
                 <button
                   type="button"
-                  aria-label={isBn ? "অ্যাকশন মেনু" : "User actions"}
+                  aria-label={isBn ? "অ্যাকশন মেনু" : "Member actions"}
                   aria-expanded={isMenuOpen}
                   aria-haspopup="menu"
                   onClick={(e) => {
@@ -210,7 +210,7 @@ export default function UserManagementCards({
                         className="w-full px-3 py-2 text-left font-bold text-indigo-700 hover:bg-indigo-50 disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 cursor-pointer"
                       >
                         <LoginAsActionIcon className="w-3.5 h-3.5 shrink-0 text-indigo-600" />
-                        <span>{isBn ? "এই ইউজার হিসেবে লগইন করুন" : "Login as this user"}</span>
+                        <span>{isBn ? "এই সদস্য হিসেবে লগইন করুন" : "Login as this member"}</span>
                       </button>
                     )}
                     <button

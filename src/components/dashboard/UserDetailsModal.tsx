@@ -65,7 +65,7 @@ export default function UserDetailsModal({
       })
       .catch((err) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load user details");
+          setError(err instanceof Error ? err.message : "Failed to load member details");
         }
       })
       .finally(() => {
@@ -243,7 +243,7 @@ export default function UserDetailsModal({
             className="px-4 py-2 rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <EditActionIcon />
-            <span>{isBn ? "তথ্য এডিট করুন" : "Edit User"}</span>
+            <span>{isBn ? "তথ্য এডিট করুন" : "Edit Member"}</span>
           </button>
 
           <button

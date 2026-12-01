@@ -167,8 +167,8 @@ export default function AdminUsersView({
           err instanceof Error
             ? err.message
             : isBn
-              ? "ইউজারর তালিকা লোড করা যায়নি।"
-              : "Failed to load users.",
+              ? "সদস্যদের তালিকা লোড করা যায়নি।"
+              : "Failed to load members.",
       });
     } finally {
       setLoading(false);
@@ -228,7 +228,7 @@ export default function AdminUsersView({
             ? err.message
             : isBn
               ? "রোল পরিবর্তন করা যায়নি।"
-              : "Failed to update user role.",
+              : "Failed to update member role.",
       });
     } finally {
       setBusyUserId(null);
@@ -292,8 +292,8 @@ export default function AdminUsersView({
           err instanceof Error
             ? err.message
             : isBn
-              ? "ইউজার অনুমোদন করা যায়নি।"
-              : "Failed to approve user.",
+              ? "সদস্য অনুমোদন করা যায়নি।"
+              : "Failed to approve member.",
       });
     } finally {
       setBusyUserId(null);
@@ -315,8 +315,8 @@ export default function AdminUsersView({
           err instanceof Error
             ? err.message
             : isBn
-              ? "এই ইউজার হিসেবে লগইন করা যায়নি।"
-              : "Failed to login as this user.",
+              ? "এই সদস্য হিসেবে লগইন করা যায়নি।"
+              : "Failed to login as this member.",
       });
     } finally {
       setBusyUserId(null);
@@ -483,7 +483,7 @@ export default function AdminUsersView({
           </div>
         ) : users.length === 0 ? (
           <div className="py-12 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 text-sm text-slate-500">
-            {isBn ? "কোনো ইউজার পাওয়া যায়নি।" : "No users match your filters."}
+            {isBn ? "কোনো সদস্য পাওয়া যায়নি।" : "No members match your filters."}
           </div>
         ) : (
           <>

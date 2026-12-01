@@ -194,7 +194,7 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
                   {user.profileImage ? (
                     <Image
                       src={user.profileImage}
-                      alt={user.name || "User"}
+                      alt={user.name || "Member"}
                       width={36}
                       height={36}
                       className="object-cover w-full h-full"
@@ -206,7 +206,7 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-black text-slate-900 truncate">
-                    {user.name || "Admin User"}
+                    {user.name || "Admin Member"}
                   </p>
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <span className="inline-block px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-[#006a4e]/10 text-[#006a4e]">

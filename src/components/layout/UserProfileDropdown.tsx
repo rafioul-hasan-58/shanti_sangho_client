@@ -127,7 +127,7 @@ export default function UserProfileDropdown({
         onClick={toggleDropdown}
         aria-haspopup="menu"
         aria-expanded={isOpen}
-        aria-label="User profile menu"
+        aria-label="Member profile menu"
         className={`group relative rounded-full p-0.5 transition-all cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-white ${
           isOpen
             ? "ring-2 ring-white shadow-md scale-105"

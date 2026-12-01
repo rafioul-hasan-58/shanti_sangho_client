@@ -684,14 +684,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const actingUser = user ?? getStoredUser();
       if (!actingUser || normalizeRole(actingUser.role) !== "SUPER_ADMIN") {
-        const msg = "Only Super Admin can login as another user";
+        const msg = "Only Super Admin can login as another member";
         setError(msg);
         throw new Error(msg);
       }
 
       const email = target.email?.trim();
       if (!email) {
-        const msg = "Target user email is required";
+        const msg = "Target member email is required";
         setError(msg);
         throw new Error(msg);
       }
@@ -812,7 +812,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return finalUser;
       } catch (err: unknown) {
         const msg =
-          err instanceof Error ? err.message : "Failed to login as this user";
+          err instanceof Error ? err.message : "Failed to login as this member";
         setError(msg);
         throw err instanceof Error ? err : new Error(msg);
       }

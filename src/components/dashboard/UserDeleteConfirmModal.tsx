@@ -36,8 +36,8 @@ export default function UserDeleteConfirmModal({
         err instanceof Error
           ? err.message
           : isBn
-            ? "ইউজার মুছে ফেলা যায়নি।"
-            : "Failed to delete user."
+            ? "সদস্য মুছে ফেলা যায়নি।"
+            : "Failed to delete member."
       );
     } finally {
       setSubmitting(false);
@@ -59,7 +59,7 @@ export default function UserDeleteConfirmModal({
           </div>
           <div>
             <h4 className="text-base font-black text-[var(--text)]">
-              {isBn ? "ইউজার স্থায়ীভাবে মুছবেন?" : "Delete User Permanently?"}
+              {isBn ? "সদস্য স্থায়ীভাবে মুছবেন?" : "Delete Member Permanently?"}
             </h4>
             <p className="text-xs text-slate-600 mt-1">
               {isBn

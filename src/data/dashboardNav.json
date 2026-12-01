@@ -59,8 +59,8 @@
       "items": [
         {
           "id": "admin_users",
-          "labelBn": "ইউজার ম্যানেজমেন্ট",
-          "labelEn": "User Management",
+          "labelBn": "সদস্য ম্যানেজমেন্ট",
+          "labelEn": "Member Management",
           "icon": "users_cog",
           "type": "tab",
           "status": "ready"

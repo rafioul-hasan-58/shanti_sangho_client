@@ -81,7 +81,7 @@ export default function UserManagementTable({
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-slate-100 bg-slate-50/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-            <th className="py-3.5 px-4">{isBn ? "সদস্য" : "User"}</th>
+            <th className="py-3.5 px-4">{isBn ? "সদস্য" : "Member"}</th>
             <th className="py-3.5 px-4">{isBn ? "যোগাযোগ" : "Contact"}</th>
             <th className="py-3.5 px-4">{isBn ? "রোল" : "Role"}</th>
             <th className="py-3.5 px-4">{isBn ? "স্ট্যাটাস" : "Status"}</th>
@@ -200,7 +200,7 @@ export default function UserManagementTable({
                     >
                       <button
                         type="button"
-                        aria-label={isBn ? "ইউজার অ্যাকশন মেনু" : "User actions menu"}
+                        aria-label={isBn ? "সদস্য অ্যাকশন মেনু" : "Member actions menu"}
                         aria-haspopup="menu"
                         aria-expanded={isMenuOpen}
                         onClick={(e) => {
@@ -264,7 +264,7 @@ export default function UserManagementTable({
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-[#006a4e] hover:bg-[#006a4e]/10 transition-colors cursor-pointer"
                           >
                             <EditActionIcon className="w-4 h-4 text-[#006a4e]" />
-                            <span>{isBn ? "এডিট করুন" : "Edit User"}</span>
+                            <span>{isBn ? "এডিট করুন" : "Edit Member"}</span>
                           </button>
 
                           {canImpersonate && onLoginAs && (
@@ -280,7 +280,7 @@ export default function UserManagementTable({
                             >
                               <LoginAsActionIcon className="w-4 h-4 text-indigo-600 shrink-0" />
                               <span>
-                                {isBn ? "এই ইউজার হিসেবে লগইন করুন" : "Login as this user"}
+                                {isBn ? "এই সদস্য হিসেবে লগইন করুন" : "Login as this member"}
                               </span>
                             </button>
                           )}
