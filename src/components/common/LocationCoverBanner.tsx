@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { hasCoordinates } from "@/lib/location";
@@ -14,8 +15,9 @@ interface LocationCoverBannerProps {
 }
 
 /**
- * Profile header cover banner: shows a live OpenStreetMap cover pinned to the
- * member's selected location, or falls back to a default club cover photo.
+ * Profile header cover banner: shows a green-themed live Leaflet map cover
+ * pinned to the member's location with their country border highlighted,
+ * or falls back to a default club cover photo.
  */
 export default function LocationCoverBanner({
   latitude,
@@ -25,6 +27,11 @@ export default function LocationCoverBanner({
   heightClassName = "h-60 sm:h-72",
 }: LocationCoverBannerProps) {
   const showMap = hasCoordinates(latitude, longitude);
+  const [detectedCountry, setDetectedCountry] = useState<string | null>(null);
+
+  const showCountryPill =
+    Boolean(detectedCountry) &&
+    !locationLabel?.toLowerCase().includes(detectedCountry!.toLowerCase());
 
   return (
     <div
@@ -39,6 +46,8 @@ export default function LocationCoverBanner({
           zoom={7}
           interactive={false}
           pinOffsetY={24}
+          highlightCountry
+          onCountryDetected={setDetectedCountry}
           className="absolute inset-0 w-full h-full z-0"
         />
       ) : (
@@ -59,10 +68,20 @@ export default function LocationCoverBanner({
         />
       )}
 
-      {showMap && locationLabel && (
-        <div className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-sm text-[11px] font-bold text-slate-800 max-w-[65%]">
+      {showMap && (locationLabel || detectedCountry) && (
+        <div className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-brand-200/90 shadow-sm text-[11px] font-bold text-slate-800 max-w-[60%] sm:max-w-[68%]">
           <MapPin className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-          <span className="truncate">{locationLabel}</span>
+          {locationLabel ? (
+            <span className="truncate">{locationLabel}</span>
+          ) : (
+            <span className="truncate">{detectedCountry}</span>
+          )}
+          {locationLabel && showCountryPill && (
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-brand-700/10 text-brand-800 text-[10px] font-extrabold shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-700" aria-hidden="true" />
+              {detectedCountry}
+            </span>
+          )}
         </div>
       )}
     </div>
