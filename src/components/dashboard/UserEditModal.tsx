@@ -443,10 +443,7 @@ export default function UserEditModal({
                         ...prev,
                         latitude: lat,
                         longitude: lng,
-                        currentLocation:
-                          !prev.currentLocation.trim() && label
-                            ? label
-                            : prev.currentLocation,
+                        currentLocation: label ? label : prev.currentLocation,
                       }
                     : prev
                 )

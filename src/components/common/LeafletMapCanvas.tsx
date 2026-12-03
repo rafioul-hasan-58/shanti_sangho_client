@@ -29,7 +29,7 @@ const PIN_HTML = `
 export default function LeafletMapCanvas({
   lat,
   lng,
-  zoom = 8,
+  zoom = 7,
   interactive = false,
   pinOffsetY = 0,
   onPick,
@@ -67,10 +67,27 @@ export default function LeafletMapCanvas({
         touchZoom: interactive,
       });
 
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 18,
-        attribution: "&copy; OpenStreetMap",
-      }).addTo(map);
+      const cartoKey = process.env.NEXT_PUBLIC_CARTO_API_KEY?.trim();
+
+      if (cartoKey) {
+        L.tileLayer(
+          `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`,
+          {
+            subdomains: "abcd",
+            maxZoom: 19,
+            detectRetina: true,
+            attribution: "&copy; OpenStreetMap &copy; CARTO",
+          }
+        ).addTo(map);
+      } else {
+        L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+          {
+            maxZoom: 18,
+            attribution: "Tiles &copy; Esri",
+          }
+        ).addTo(map);
+      }
 
       const pinIcon = L.divIcon({
         html: PIN_HTML,
@@ -139,7 +156,9 @@ export default function LeafletMapCanvas({
   return (
     <div
       ref={containerRef}
-      className={`${className} bg-brand-50 ${interactive ? "cursor-crosshair" : "pointer-events-none"}`}
+      className={`${className} bg-brand-50 [&_.leaflet-tile-pane]:saturate-[1.15] [&_.leaflet-tile-pane]:contrast-[1.03] ${
+        interactive ? "cursor-crosshair" : "pointer-events-none"
+      }`}
     />
   );
 }

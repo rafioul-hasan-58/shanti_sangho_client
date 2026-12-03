@@ -148,6 +148,8 @@
     "selectBirthdayPlaceholder": "Select date of birth",
     "submitBirthday": "Submit",
     "clearBirthday": "Clear Birthday",
-    "mapCoverLocation": "Map Cover Location"
+    "mapCoverLocation": "Map Cover Location",
+    "addLocation": "Add Location",
+    "locationDetected": "Your location is detected"
   }
 }

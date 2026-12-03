@@ -36,7 +36,7 @@ export default function LocationCoverBanner({
         <LeafletMapCanvas
           lat={latitude}
           lng={longitude as number}
-          zoom={8}
+          zoom={7}
           interactive={false}
           pinOffsetY={24}
           className="absolute inset-0 w-full h-full z-0"
@@ -52,11 +52,12 @@ export default function LocationCoverBanner({
         />
       )}
 
-      {/* Subtle bottom fade so overlapping avatar stands out cleanly */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/25 to-transparent z-10"
-      />
+      {!showMap && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/25 to-transparent z-10"
+        />
+      )}
 
       {showMap && locationLabel && (
         <div className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-sm text-[11px] font-bold text-slate-800 max-w-[65%]">

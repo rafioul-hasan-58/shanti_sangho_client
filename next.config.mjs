@@ -12,6 +12,19 @@ const apiBaseUrl = (
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ['recharts'],
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'Permissions-Policy',
+            value: 'geolocation=(self)',
+          },
+        ],
+      },
+    ];
+  },
   env: {
     OAUTH_CLIENT_ID: googleClientId,
     NEXT_PUBLIC_GOOGLE_CLIENT_ID: googleClientId,

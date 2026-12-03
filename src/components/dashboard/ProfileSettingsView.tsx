@@ -50,6 +50,8 @@ import VerifiedTick from "@/components/common/VerifiedTick";
 import ThemedSelect from "@/components/common/ThemedSelect";
 import BirthdayPickerField from "@/components/common/BirthdayPickerField";
 import LocationPickerField from "@/components/common/LocationPickerField";
+import LocationPickerModal from "@/components/common/LocationPickerModal";
+import { hasCoordinates } from "@/lib/location";
 import type { BloodGroup, MembershipType } from "@/types";
 import type { Locale } from "@/i18n/config";
 import { BLOOD_GROUP_OPTIONS, formatBloodGroupDisplay } from "@/lib/bloodGroup";
@@ -111,6 +113,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [profileSaveSuccess, setProfileSaveSuccess] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [headerLocationModalOpen, setHeaderLocationModalOpen] = useState(false);
 
   // 3-tab segmented navigation
   const [profileSectionTab, setProfileSectionTab] = useState<
@@ -346,6 +349,23 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
     setProfileForm(savedProfileForm);
   };
 
+  const handleLocationPicked = ({
+    lat,
+    lng,
+    label,
+  }: {
+    lat: number | null;
+    lng: number | null;
+    label?: string | null;
+  }) => {
+    setProfileForm((prev) => ({
+      ...prev,
+      latitude: lat,
+      longitude: lng,
+      currentLocation: label ? label : prev.currentLocation,
+    }));
+  };
+
   const displayName = profileForm.name || user?.name || (isBn ? "শান্তি সংঘ সদস্য" : "Club Member");
   const displayEmail = user?.email || "member@shantisangha.org";
   const currentPhoto = localProfilePicture || user?.profileImage || user?.picture || null;
@@ -497,6 +517,23 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                       : `${isBn ? "গ্রুপ" : "Blood"}: ${formattedBlood}`}
                   </span>
                 </span>
+
+                {/* Map Location Button */}
+                <button
+                  type="button"
+                  onClick={() => setHeaderLocationModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-black shadow-2xs transition-colors cursor-pointer"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-brand-700 stroke-[2.4] shrink-0" />
+                  <span className="truncate max-w-[180px] sm:max-w-[240px]">
+                    {hasCoordinates(profileForm.latitude, profileForm.longitude)
+                      ? profileForm.currentLocation?.trim() ||
+                        (isBn ? "লোকেশন আপডেট" : "Update Location")
+                      : isBn
+                        ? "লোকেশন যোগ করুন"
+                        : "Add Location"}
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -1003,17 +1040,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                   longitude={profileForm.longitude}
                   isBn={isBn}
                   size="lg"
-                  onChange={({ lat, lng, label }) =>
-                    setProfileForm((prev) => ({
-                      ...prev,
-                      latitude: lat,
-                      longitude: lng,
-                      currentLocation:
-                        !prev.currentLocation.trim() && label
-                          ? label
-                          : prev.currentLocation,
-                    }))
-                  }
+                  onChange={handleLocationPicked}
                 />
               </div>
 
@@ -1190,6 +1217,18 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
         onClose={handleCloseCropModal}
         onConfirm={handleCropConfirm}
         isProcessing={isPhotoProcessing}
+      />
+
+      {/* ========================================================= */}
+      {/* 6. MAP LOCATION PICKER MODAL                              */}
+      {/* ========================================================= */}
+      <LocationPickerModal
+        isOpen={headerLocationModalOpen}
+        latitude={profileForm.latitude}
+        longitude={profileForm.longitude}
+        isBn={isBn}
+        onClose={() => setHeaderLocationModalOpen(false)}
+        onConfirm={handleLocationPicked}
       />
     </div>
   );

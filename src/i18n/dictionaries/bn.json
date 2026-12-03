@@ -148,6 +148,8 @@
     "selectBirthdayPlaceholder": "জন্ম তারিখ নির্বাচন করুন",
     "submitBirthday": "সাবমিট",
     "clearBirthday": "তারিখ মুছে ফেলুন",
-    "mapCoverLocation": "ম্যাপ কভার লোকেশন"
+    "mapCoverLocation": "ম্যাপ কভার লোকেশন",
+    "addLocation": "লোকেশন যোগ করুন",
+    "locationDetected": "আপনার লোকেশন শনাক্ত করা হয়েছে"
   }
 }
