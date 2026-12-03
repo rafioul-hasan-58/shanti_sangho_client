@@ -9,15 +9,16 @@ interface LeafletMapCanvasProps {
   lng: number;
   zoom?: number;
   interactive?: boolean;
+  pinOffsetY?: number;
   onPick?: (lat: number, lng: number) => void;
   className?: string;
 }
 
 const PIN_HTML = `
-  <div style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;">
-    <svg viewBox="0 0 24 24" width="30" height="30" style="filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35));">
+  <div style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;">
+    <svg viewBox="0 0 24 24" width="32" height="32" style="filter:drop-shadow(0 3px 6px rgba(0,0,0,0.4));">
       <path fill="#e11d48" stroke="#ffffff" stroke-width="1.6" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-      <circle cx="12" cy="9" r="2.6" fill="#ffffff"/>
+      <circle cx="12" cy="9" r="2.7" fill="#ffffff"/>
     </svg>
   </div>
 `;
@@ -28,8 +29,9 @@ const PIN_HTML = `
 export default function LeafletMapCanvas({
   lat,
   lng,
-  zoom = 11,
+  zoom = 8,
   interactive = false,
+  pinOffsetY = 0,
   onPick,
   className = "w-full h-full",
 }: LeafletMapCanvasProps) {
@@ -44,8 +46,13 @@ export default function LeafletMapCanvas({
     const container = containerRef.current;
     if (!container) return;
 
-    import("leaflet").then((L) => {
+    let observer: ResizeObserver | undefined;
+
+    import("leaflet").then((mod) => {
       if (!active || !containerRef.current || mapRef.current) return;
+
+      const L = (mod as unknown as { default?: typeof LeafletTypes }).default ?? mod;
+      if (typeof L?.map !== "function") return;
 
       const map = L.map(containerRef.current, {
         center: [lat, lng],
@@ -68,14 +75,18 @@ export default function LeafletMapCanvas({
       const pinIcon = L.divIcon({
         html: PIN_HTML,
         className: "",
-        iconSize: [32, 32],
-        iconAnchor: [16, 30],
+        iconSize: [34, 34],
+        iconAnchor: [17, 32],
       });
 
       const marker = L.marker([lat, lng], {
         icon: pinIcon,
         draggable: interactive,
       }).addTo(map);
+
+      if (pinOffsetY !== 0) {
+        map.panBy([0, pinOffsetY], { animate: false });
+      }
 
       if (interactive) {
         map.on("click", (e: LeafletTypes.LeafletMouseEvent) => {
@@ -91,13 +102,21 @@ export default function LeafletMapCanvas({
       mapRef.current = map;
       markerRef.current = marker;
 
+      if (typeof ResizeObserver !== "undefined") {
+        observer = new ResizeObserver(() => {
+          if (active) map.invalidateSize({ animate: false });
+        });
+        observer.observe(containerRef.current);
+      }
+
       setTimeout(() => {
-        if (active) map.invalidateSize();
-      }, 60);
+        if (active) map.invalidateSize({ animate: false });
+      }, 80);
     });
 
     return () => {
       active = false;
+      observer?.disconnect();
       mapRef.current?.remove();
       mapRef.current = null;
       markerRef.current = null;
@@ -112,12 +131,15 @@ export default function LeafletMapCanvas({
     if (!map || !marker) return;
     marker.setLatLng([lat, lng]);
     map.setView([lat, lng], zoom, { animate: interactive });
-  }, [lat, lng, zoom, interactive]);
+    if (pinOffsetY !== 0) {
+      map.panBy([0, pinOffsetY], { animate: false });
+    }
+  }, [lat, lng, zoom, interactive, pinOffsetY]);
 
   return (
     <div
       ref={containerRef}
-      className={`${className} ${interactive ? "cursor-crosshair" : "pointer-events-none"}`}
+      className={`${className} bg-brand-50 ${interactive ? "cursor-crosshair" : "pointer-events-none"}`}
     />
   );
 }

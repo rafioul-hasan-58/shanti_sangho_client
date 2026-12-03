@@ -90,8 +90,8 @@ export default function MemberFullPageView({
         }
       `}} />
 
-      {/* 1. TOP SUB-NAVBAR & BREADCRUMB */}
-      <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
+      {/* 1. TOP SUB-NAVBAR & BREADCRUMB (Desktop) */}
+      <div className="hidden sm:block sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             {onBack ? (
@@ -135,18 +135,42 @@ export default function MemberFullPageView({
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-7">
-        {/* 2. MEMBER PROFILE HERO SECTION (Location Map / Default Cover + Overlapping Avatar) */}
+      <div className="mx-auto max-w-6xl px-0 sm:px-6 pt-0 pb-6 sm:py-8 space-y-5 sm:space-y-7">
+        {/* 2. MEMBER PROFILE HERO SECTION (Edge-to-edge mobile cover + Overlapping Avatar) */}
         <section
           aria-label="Member Profile Header"
-          className="rounded-3xl bg-white border border-slate-200/80 shadow-xs overflow-hidden"
+          className="relative rounded-none sm:rounded-3xl bg-white border-b sm:border border-slate-200/80 shadow-xs overflow-hidden"
         >
+          {/* Mobile Floating Back Button over Cover */}
+          <div className="sm:hidden absolute top-3 left-3 z-20">
+            {onBack ? (
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label={isBn ? "ফিরুন" : "Back"}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-xs text-brand-700 border border-slate-200/90 text-xs font-extrabold shadow-sm cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>{isBn ? "ফিরুন" : "Back"}</span>
+              </button>
+            ) : (
+              <Link
+                href={`/${locale}/members`}
+                aria-label={isBn ? "ফিরুন" : "Back"}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-xs text-brand-700 border border-slate-200/90 text-xs font-extrabold shadow-sm"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>{isBn ? "ফিরুন" : "Back"}</span>
+              </Link>
+            )}
+          </div>
+
           <LocationCoverBanner
             latitude={member.latitude}
             longitude={member.longitude}
             locationLabel={member.currentLocation || member.village}
             isBn={isBn}
-            heightClassName="h-44 sm:h-56"
+            heightClassName="h-60 sm:h-72"
           />
 
           <div className="px-5 sm:px-8 pb-6 sm:pb-8 flex flex-col items-center text-center">
@@ -217,7 +241,7 @@ export default function MemberFullPageView({
         </section>
 
         {/* 3. ORGANIZED DETAILS SECTION (2-Column Desktop Grid) */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 items-start">
+        <div className="px-4 sm:px-0 grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 items-start">
           {/* LEFT 2 COLUMNS: Personal, Membership & Location Information */}
           <div className="lg:col-span-2 space-y-6 sm:space-y-7">
             {/* Bio / Summary (if available) */}

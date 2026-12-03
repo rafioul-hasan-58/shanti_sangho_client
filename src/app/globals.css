@@ -24,6 +24,18 @@
   }
 }
 
+/* Ensure Tailwind base img reset never squishes Leaflet map tiles */
+.leaflet-container img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  padding: 1px 5px !important;
+}
+
 /* 3D Logo Flip Animation (Matching BCB signature 360 flip) */
 @keyframes logoFlip360 {
   0% {
