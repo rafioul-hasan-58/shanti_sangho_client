@@ -5,3 +5,4 @@
 - Added `preferredLanguage` (`"bn"` | `"en"`) persistence in Profile & Settings, `LanguageSwitcher`, login/register redirects, and zero-latency cookie-backed `middleware.ts` routing.
 - Added free OpenStreetMap/Leaflet location-based profile cover banner (with default club cover SVG fallback) in `MemberFullPageView` and interactive map location picker (`LocationPickerModal`) in Profile & Settings and Admin Member Edit.
 - Added an **Add Location** button in the Profile & Settings header, 3-part local reverse geocoding (`zoom=14`), and a **Your location is detected** confirmation step (`DetectedLocationConfirm`) that populates `currentLocation`.
+- Added live `LocationCoverBanner` (map cover or default cover SVG) with overlapping avatar to the Profile & Settings header card.

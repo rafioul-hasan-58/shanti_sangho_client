@@ -51,6 +51,7 @@ import ThemedSelect from "@/components/common/ThemedSelect";
 import BirthdayPickerField from "@/components/common/BirthdayPickerField";
 import LocationPickerField from "@/components/common/LocationPickerField";
 import LocationPickerModal from "@/components/common/LocationPickerModal";
+import LocationCoverBanner from "@/components/common/LocationCoverBanner";
 import { hasCoordinates } from "@/lib/location";
 import type { BloodGroup, MembershipType } from "@/types";
 import type { Locale } from "@/i18n/config";
@@ -388,181 +389,207 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-16">
       {/* ========================================================= */}
-      {/* 1. PROFILE HEADER CARD                                    */}
+      {/* 1. PROFILE HEADER CARD (Map/Default Cover + Avatar)       */}
       {/* ========================================================= */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs transition-all duration-200">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          {/* Left: Avatar + User Details */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6 min-w-0">
-            {/* Avatar & Camera Button */}
-            <div className="relative shrink-0 mx-auto sm:mx-0 group">
-              {/* Hidden file input */}
-              <input
-                ref={profilePhotoInputRef}
-                id="profile-settings-photo-input"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                className="sr-only"
-                onChange={handleProfilePhotoSelected}
-                disabled={isPhotoProcessing}
-              />
+      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden transition-all duration-200">
+        {/* Top Map / Default Cover Banner */}
+        <div className="relative">
+          <LocationCoverBanner
+            latitude={profileForm.latitude}
+            longitude={profileForm.longitude}
+            locationLabel={profileForm.currentLocation || profileForm.village}
+            isBn={isBn}
+            heightClassName="h-44 sm:h-56"
+          />
+          <button
+            type="button"
+            onClick={() => setHeaderLocationModalOpen(true)}
+            aria-label={isBn ? "ম্যাপ কভার পরিবর্তন করুন" : "Change map cover location"}
+            title={isBn ? "ম্যাপ কভার পরিবর্তন করুন" : "Change map cover location"}
+            className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-brand-700 border border-slate-200/90 text-xs font-extrabold shadow-sm transition-all cursor-pointer"
+          >
+            <MapPin className="w-3.5 h-3.5 text-brand-700 shrink-0" />
+            <span>
+              {hasCoordinates(profileForm.latitude, profileForm.longitude)
+                ? isBn ? "কভার ম্যাপ পরিবর্তন" : "Change Map"
+                : isBn ? "লোকেশন যোগ করুন" : "Add Location"}
+            </span>
+          </button>
+        </div>
 
-              {/* 96px circular avatar */}
-              <button
-                type="button"
-                onClick={() => profilePhotoInputRef.current?.click()}
-                disabled={isPhotoProcessing}
-                aria-label={isBn ? "প্রোফাইল ছবি পরিবর্তন করুন" : "Change profile photo"}
-                title={isBn ? "ছবি পরিবর্তন করতে ক্লিক করুন" : "Click to change photo"}
-                className="relative block h-24 w-24 sm:h-28 sm:w-28 rounded-full overflow-hidden ring-4 ring-emerald-500/20 hover:ring-[#006a4e] shadow-lg bg-[#006a4e] transition-all duration-200 cursor-pointer hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#006a4e]/40"
-              >
-                {currentPhoto ? (
-                  <Image
-                    src={currentPhoto}
-                    alt={displayName}
-                    fill
-                    unoptimized
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="h-full w-full flex items-center justify-center text-white font-black text-3xl sm:text-4xl bg-gradient-to-br from-[#006a4e] to-teal-800">
-                    {displayName.charAt(0).toUpperCase()}
-                  </div>
-                )}
+        <div className="px-5 pb-6 sm:px-8 sm:pb-8 pt-0">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            {/* Left: Overlapping Avatar + User Details */}
+            <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-6 min-w-0">
+              {/* Avatar & Camera Button */}
+              <div className="relative z-20 -mt-12 sm:-mt-14 shrink-0 mx-auto sm:mx-0 group">
+                {/* Hidden file input */}
+                <input
+                  ref={profilePhotoInputRef}
+                  id="profile-settings-photo-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  onChange={handleProfilePhotoSelected}
+                  disabled={isPhotoProcessing}
+                />
 
-                {/* Processing overlay */}
-                {isPhotoProcessing && (
-                  <div className="absolute inset-0 bg-neutral-900/80 backdrop-blur-xs flex flex-col items-center justify-center text-white z-20">
-                    <div className="w-7 h-7 rounded-full border-2 border-emerald-400 border-t-transparent animate-spin mb-1" />
-                    <span className="text-[10px] font-bold text-emerald-300">
-                      {isBn ? "আপলোড হচ্ছে..." : "Uploading..."}
-                    </span>
-                  </div>
-                )}
-              </button>
-
-              {/* Small Green Camera Action Button (Bottom-Right Badge) */}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  profilePhotoInputRef.current?.click();
-                }}
-                disabled={isPhotoProcessing}
-                aria-label={isBn ? "ছবি আপলোড বা পরিবর্তন করুন" : "Upload or change photo"}
-                title={isBn ? "ছবি আপলোড করতে ক্লিক করুন" : "Click to upload photo"}
-                className="absolute bottom-0 right-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#006a4e] hover:bg-emerald-700 active:scale-90 text-white ring-3 ring-white shadow-md transition-all duration-150 flex items-center justify-center cursor-pointer z-20 hover:scale-105"
-              >
-                <Camera className="w-4 h-4 stroke-[2.2]" />
-              </button>
-            </div>
-
-            {/* User Details: Name, Verified, Email, Badges */}
-            <div className="space-y-2.5 text-center sm:text-left min-w-0">
-              {/* Name + Verified */}
-              <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-tight">
-                  {displayName}
-                </h1>
-                {isAdminVerified(user?.adminVerified ?? (user as any)?.adminApproved) && (
-                  <VerifiedTick isBn={isBn} className="w-5 h-5" />
-                )}
-              </div>
-
-              {/* Email with Copy Button */}
-              <div className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-slate-500 font-medium">
-                <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <span className="truncate max-w-[260px] sm:max-w-none">{displayEmail}</span>
+                {/* Circular avatar */}
                 <button
                   type="button"
-                  onClick={handleCopyEmail}
-                  className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer inline-flex items-center gap-1 text-[11px]"
-                  title={isBn ? "ইমেইল কপি করুন" : "Copy email address"}
+                  onClick={() => profilePhotoInputRef.current?.click()}
+                  disabled={isPhotoProcessing}
+                  aria-label={isBn ? "প্রোফাইল ছবি পরিবর্তন করুন" : "Change profile photo"}
+                  title={isBn ? "ছবি পরিবর্তন করতে ক্লিক করুন" : "Click to change photo"}
+                  className="relative block h-24 w-24 sm:h-28 sm:w-28 rounded-full overflow-hidden ring-4 ring-white hover:ring-brand-200 shadow-lg bg-[#006a4e] transition-all duration-200 cursor-pointer hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#006a4e]/40"
                 >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700 font-bold">{isBn ? "কপি হয়েছে!" : "Copied!"}</span>
-                    </>
+                  {currentPhoto ? (
+                    <Image
+                      src={currentPhoto}
+                      alt={displayName}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <div className="h-full w-full flex items-center justify-center text-white font-black text-3xl sm:text-4xl bg-gradient-to-br from-[#006a4e] to-teal-800">
+                      {displayName.charAt(0).toUpperCase()}
+                    </div>
+                  )}
+
+                  {/* Processing overlay */}
+                  {isPhotoProcessing && (
+                    <div className="absolute inset-0 bg-neutral-900/80 backdrop-blur-xs flex flex-col items-center justify-center text-white z-20">
+                      <div className="w-7 h-7 rounded-full border-2 border-emerald-400 border-t-transparent animate-spin mb-1" />
+                      <span className="text-[10px] font-bold text-emerald-300">
+                        {isBn ? "আপলোড হচ্ছে..." : "Uploading..."}
+                      </span>
+                    </div>
                   )}
                 </button>
-              </div>
 
-              {/* Badges Row: Role + Blood Group */}
-              <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap pt-0.5">
-                {/* Role Pill: Amber with Crown */}
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200/90 text-xs font-black shadow-2xs">
-                  <Crown className="w-3.5 h-3.5 text-amber-600 stroke-[2.4]" />
-                  <span>
-                    {isAdmin
-                      ? isBn
-                        ? roleMeta.labelBn
-                        : roleMeta.labelEn
-                      : isBn
-                      ? "রেজিস্টার্ড সদস্য"
-                      : "Club Member"}
-                  </span>
-                </span>
-
-                {/* Blood Group Pill: Red with Droplet */}
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200/90 text-xs font-black shadow-2xs">
-                  <Droplet className="w-3.5 h-3.5 text-rose-600 fill-rose-600" />
-                  <span>
-                    {!formattedBlood || formattedBlood.trim().toUpperCase() === "UNKNOWN"
-                      ? isBn
-                        ? "রক্তের গ্রুপ দেওয়া হয়নি"
-                        : "Blood: N/A"
-                      : `${isBn ? "গ্রুপ" : "Blood"}: ${formattedBlood}`}
-                  </span>
-                </span>
-
-                {/* Map Location Button */}
+                {/* Small Green Camera Action Button (Bottom-Right Badge) */}
                 <button
                   type="button"
-                  onClick={() => setHeaderLocationModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-black shadow-2xs transition-colors cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    profilePhotoInputRef.current?.click();
+                  }}
+                  disabled={isPhotoProcessing}
+                  aria-label={isBn ? "ছবি আপলোড বা পরিবর্তন করুন" : "Upload or change photo"}
+                  title={isBn ? "ছবি আপলোড করতে ক্লিক করুন" : "Click to upload photo"}
+                  className="absolute bottom-0 right-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#006a4e] hover:bg-emerald-700 active:scale-90 text-white ring-3 ring-white shadow-md transition-all duration-150 flex items-center justify-center cursor-pointer z-20 hover:scale-105"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-brand-700 stroke-[2.4] shrink-0" />
-                  <span className="truncate max-w-[180px] sm:max-w-[240px]">
-                    {hasCoordinates(profileForm.latitude, profileForm.longitude)
-                      ? profileForm.currentLocation?.trim() ||
-                        (isBn ? "লোকেশন আপডেট" : "Update Location")
-                      : isBn
-                        ? "লোকেশন যোগ করুন"
-                        : "Add Location"}
-                  </span>
+                  <Camera className="w-4 h-4 stroke-[2.2]" />
                 </button>
               </div>
-            </div>
-          </div>
 
-          {/* Right: Profile Completion Progress Bar */}
-          <div className="w-full md:w-64 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 shadow-2xs shrink-0 self-center md:self-auto">
-            <div className="flex items-center justify-between text-xs font-bold mb-1.5">
-              <span className="text-slate-700 flex items-center gap-1.5">
-                <Sparkle className="w-3.5 h-3.5 text-[#006a4e]" />
-                <span>{isBn ? "প্রোফাইল সম্পন্নতা" : "Profile Completeness"}</span>
-              </span>
-              <span className="text-[#006a4e] font-black">{completionStats.percentage}%</span>
+              {/* User Details: Name, Verified, Email, Badges */}
+              <div className="space-y-2 text-center sm:text-left min-w-0 sm:pt-3">
+                {/* Name + Verified */}
+                <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+                  <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-tight">
+                    {displayName}
+                  </h1>
+                  {isAdminVerified(user?.adminVerified ?? (user as any)?.adminApproved) && (
+                    <VerifiedTick isBn={isBn} className="w-5 h-5" />
+                  )}
+                </div>
+
+                {/* Email with Copy Button */}
+                <div className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-slate-500 font-medium">
+                  <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span className="truncate max-w-[260px] sm:max-w-none">{displayEmail}</span>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer inline-flex items-center gap-1 text-[11px]"
+                    title={isBn ? "ইমেইল কপি করুন" : "Copy email address"}
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <span className="text-emerald-700 font-bold">{isBn ? "কপি হয়েছে!" : "Copied!"}</span>
+                      </>
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+
+                {/* Badges Row: Role + Blood Group + Location */}
+                <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap pt-0.5">
+                  {/* Role Pill: Amber with Crown */}
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200/90 text-xs font-black shadow-2xs">
+                    <Crown className="w-3.5 h-3.5 text-amber-600 stroke-[2.4]" />
+                    <span>
+                      {isAdmin
+                        ? isBn
+                          ? roleMeta.labelBn
+                          : roleMeta.labelEn
+                        : isBn
+                        ? "রেজিস্টার্ড সদস্য"
+                        : "Club Member"}
+                    </span>
+                  </span>
+
+                  {/* Blood Group Pill: Red with Droplet */}
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200/90 text-xs font-black shadow-2xs">
+                    <Droplet className="w-3.5 h-3.5 text-rose-600 fill-rose-600" />
+                    <span>
+                      {!formattedBlood || formattedBlood.trim().toUpperCase() === "UNKNOWN"
+                        ? isBn
+                          ? "রক্তের গ্রুপ দেওয়া হয়নি"
+                          : "Blood: N/A"
+                        : `${isBn ? "গ্রুপ" : "Blood"}: ${formattedBlood}`}
+                    </span>
+                  </span>
+
+                  {/* Map Location Button */}
+                  <button
+                    type="button"
+                    onClick={() => setHeaderLocationModalOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-black shadow-2xs transition-colors cursor-pointer"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-brand-700 stroke-[2.4] shrink-0" />
+                    <span className="truncate max-w-[180px] sm:max-w-[240px]">
+                      {hasCoordinates(profileForm.latitude, profileForm.longitude)
+                        ? profileForm.currentLocation?.trim() ||
+                          (isBn ? "লোকেশন আপডেট" : "Update Location")
+                        : isBn
+                          ? "লোকেশন যোগ করুন"
+                          : "Add Location"}
+                    </span>
+                  </button>
+                </div>
+              </div>
             </div>
-            <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-emerald-500 to-[#006a4e] rounded-full transition-all duration-500"
-                style={{ width: `${completionStats.percentage}%` }}
-              />
-            </div>
-            {completionStats.missing.length > 0 && (
-              <p className="text-[10px] text-slate-400 mt-1.5 truncate">
-                {isBn ? "বাকি আছে:" : "Next to add:"}{" "}
-                <span className="text-slate-600 font-semibold">
-                  {completionStats.missing.slice(0, 2).map((m) => m.label).join(", ")}
+
+            {/* Right: Profile Completion Progress Bar */}
+            <div className="w-full md:w-64 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 shadow-2xs shrink-0 self-center md:self-end">
+              <div className="flex items-center justify-between text-xs font-bold mb-1.5">
+                <span className="text-slate-700 flex items-center gap-1.5">
+                  <Sparkle className="w-3.5 h-3.5 text-[#006a4e]" />
+                  <span>{isBn ? "প্রোফাইল সম্পন্নতা" : "Profile Completeness"}</span>
                 </span>
-              </p>
-            )}
+                <span className="text-[#006a4e] font-black">{completionStats.percentage}%</span>
+              </div>
+              <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-emerald-500 to-[#006a4e] rounded-full transition-all duration-500"
+                  style={{ width: `${completionStats.percentage}%` }}
+                />
+              </div>
+              {completionStats.missing.length > 0 && (
+                <p className="text-[10px] text-slate-400 mt-1.5 truncate">
+                  {isBn ? "বাকি আছে:" : "Next to add:"}{" "}
+                  <span className="text-slate-600 font-semibold">
+                    {completionStats.missing.slice(0, 2).map((m) => m.label).join(", ")}
+                  </span>
+                </p>
+              )}
+            </div>
           </div>
-        </div>
 
         {/* Photo Notification / Error Alerts */}
         {photoOptimizationNote && (
@@ -592,6 +619,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
             </button>
           </div>
         )}
+        </div>
       </div>
 
       {/* ========================================================= */}
