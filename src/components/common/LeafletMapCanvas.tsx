@@ -104,8 +104,10 @@ export default function LeafletMapCanvas({
   const activeCountryIsoRef = useRef<string | null>(null);
   const onPickRef = useRef(onPick);
   const onCountryDetectedRef = useRef(onCountryDetected);
+  const latestViewRef = useRef({ lat, lng, zoom, pinOffsetY });
   onPickRef.current = onPick;
   onCountryDetectedRef.current = onCountryDetected;
+  latestViewRef.current = { lat, lng, zoom, pinOffsetY };
 
   useEffect(() => {
     let active = true;
@@ -120,9 +122,11 @@ export default function LeafletMapCanvas({
       const L = (mod as unknown as { default?: LeafletModule }).default ?? mod;
       if (typeof L?.map !== "function") return;
 
+      const view = latestViewRef.current;
       const map = L.map(containerRef.current, {
-        center: [lat, lng],
-        zoom,
+        center: [view.lat, view.lng],
+        zoom: view.zoom,
+        zoomSnap: 0.5,
         zoomControl: interactive,
         attributionControl: true,
         dragging: interactive,
@@ -172,13 +176,13 @@ export default function LeafletMapCanvas({
         iconAnchor: [20, 35],
       });
 
-      const marker = L.marker([lat, lng], {
+      const marker = L.marker([view.lat, view.lng], {
         icon: pinIcon,
         draggable: interactive,
       }).addTo(map);
 
-      if (pinOffsetY !== 0) {
-        map.panBy([0, pinOffsetY], { animate: false });
+      if (view.pinOffsetY !== 0) {
+        map.panBy([0, view.pinOffsetY], { animate: false });
       }
 
       if (interactive) {
@@ -199,7 +203,7 @@ export default function LeafletMapCanvas({
       activeCountryIsoRef.current = null;
 
       if (highlightCountry) {
-        detectCountryForCoordinates(lat, lng).then((country) => {
+        detectCountryForCoordinates(view.lat, view.lng).then((country) => {
           if (!active || countryLayerRef.current !== countryLayerGroup) return;
           onCountryDetectedRef.current?.(country?.properties.name ?? null);
           const nextIso = country?.properties.iso ?? null;

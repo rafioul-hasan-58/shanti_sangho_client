@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { hasCoordinates } from "@/lib/location";
@@ -28,6 +28,16 @@ export default function LocationCoverBanner({
 }: LocationCoverBannerProps) {
   const showMap = hasCoordinates(latitude, longitude);
   const [detectedCountry, setDetectedCountry] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const showCountryPill =
     Boolean(detectedCountry) &&
@@ -43,9 +53,9 @@ export default function LocationCoverBanner({
         <LeafletMapCanvas
           lat={latitude}
           lng={longitude as number}
-          zoom={7}
+          zoom={isMobile ? 5.5 : 7}
           interactive={false}
-          pinOffsetY={10}
+          pinOffsetY={isMobile ? 8 : 10}
           highlightCountry
           onCountryDetected={setDetectedCountry}
           className="absolute inset-0 w-full h-full z-0"
