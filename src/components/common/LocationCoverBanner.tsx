@@ -45,7 +45,7 @@ export default function LocationCoverBanner({
           lng={longitude as number}
           zoom={7}
           interactive={false}
-          pinOffsetY={24}
+          pinOffsetY={10}
           highlightCountry
           onCountryDetected={setDetectedCountry}
           className="absolute inset-0 w-full h-full z-0"
@@ -69,7 +69,7 @@ export default function LocationCoverBanner({
       )}
 
       {showMap && (locationLabel || detectedCountry) && (
-        <div className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-brand-200/90 shadow-sm text-[11px] font-bold text-slate-800 max-w-[60%] sm:max-w-[68%]">
+        <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-brand-200/90 shadow-sm text-[11px] font-bold text-slate-800 max-w-[54%] sm:max-w-[65%]">
           <MapPin className="w-3.5 h-3.5 text-rose-600 shrink-0" />
           {locationLabel ? (
             <span className="truncate">{locationLabel}</span>
@@ -77,7 +77,7 @@ export default function LocationCoverBanner({
             <span className="truncate">{detectedCountry}</span>
           )}
           {locationLabel && showCountryPill && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-brand-700/10 text-brand-800 text-[10px] font-extrabold shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-brand-700/10 text-brand-800 text-[10px] font-extrabold shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-700" aria-hidden="true" />
               {detectedCountry}
             </span>

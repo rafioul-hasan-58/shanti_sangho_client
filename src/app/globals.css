@@ -32,16 +32,28 @@
 
 /* Shanti Sangho lush botanical green map theme */
 .ss-green-map .leaflet-tile-pane {
-  filter: sepia(0.22) hue-rotate(55deg) saturate(1.42) brightness(0.97) contrast(1.04);
+  filter: sepia(0.2) hue-rotate(32deg) saturate(1.22) brightness(0.94) contrast(1.05);
 }
 
 .leaflet-control-attribution {
-  font-size: 9px !important;
+  font-size: 8px !important;
+  max-width: 38vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   background: rgba(247, 252, 249, 0.86) !important;
   backdrop-filter: blur(4px);
   border-top-left-radius: 8px;
-  padding: 2px 6px !important;
+  padding: 1px 5px !important;
   color: #1e4d3b !important;
+}
+
+@media (min-width: 640px) {
+  .leaflet-control-attribution {
+    font-size: 9px !important;
+    max-width: none;
+    padding: 2px 6px !important;
+  }
 }
 
 /* 3D Logo Flip Animation (Matching BCB signature 360 flip) */

@@ -399,14 +399,14 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
             longitude={profileForm.longitude}
             locationLabel={profileForm.currentLocation || profileForm.village}
             isBn={isBn}
-            heightClassName="h-44 sm:h-56"
+            heightClassName="h-48 sm:h-60"
           />
           <button
             type="button"
             onClick={() => setHeaderLocationModalOpen(true)}
             aria-label={isBn ? "ম্যাপ কভার পরিবর্তন করুন" : "Change map cover location"}
             title={isBn ? "ম্যাপ কভার পরিবর্তন করুন" : "Change map cover location"}
-            className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-brand-700 border border-slate-200/90 text-xs font-extrabold shadow-sm transition-all cursor-pointer"
+            className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white/95 hover:bg-white text-brand-700 border border-slate-200/90 text-[11px] sm:text-xs font-extrabold shadow-sm transition-all cursor-pointer backdrop-blur-xs"
           >
             <MapPin className="w-3.5 h-3.5 text-brand-700 shrink-0" />
             <span>

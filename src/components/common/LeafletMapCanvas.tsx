@@ -47,8 +47,8 @@ function renderCountryHighlight(
     interactive: false,
     style: {
       stroke: false,
-      fillColor: "#f3faf5",
-      fillOpacity: interactive ? 0.24 : 0.4,
+      fillColor: "#f8fafc",
+      fillOpacity: interactive ? 0.16 : 0.28,
       fillRule: "evenodd",
     },
   }).addTo(layerGroup);
@@ -58,8 +58,8 @@ function renderCountryHighlight(
     interactive: false,
     style: {
       color: "#16a34a",
-      weight: 7,
-      opacity: 0.24,
+      weight: 4.5,
+      opacity: 0.14,
       fill: false,
       lineJoin: "round",
       lineCap: "round",
@@ -70,11 +70,11 @@ function renderCountryHighlight(
     pane: "countryBorderPane",
     interactive: false,
     style: {
-      color: "#006a4e",
-      weight: interactive ? 2 : 2.3,
-      opacity: 0.94,
+      color: "#047857",
+      weight: interactive ? 1.25 : 1.4,
+      opacity: 0.58,
       fillColor: "#16a34a",
-      fillOpacity: interactive ? 0.06 : 0.13,
+      fillOpacity: interactive ? 0.05 : 0.11,
       lineJoin: "round",
       lineCap: "round",
     },
