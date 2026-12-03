@@ -15,6 +15,7 @@ import { apiRequest, type ApiResponse } from "@/lib/api";
 import { normalizeRole, normalizeUserStatus } from "@/lib/authRole";
 import { toPrismaBloodGroup } from "@/lib/bloodGroup";
 import { toIsoDateTimeOrNull } from "@/lib/format";
+import { hasCoordinates, parseCoordinate } from "@/lib/location";
 import { normalizePreferredLanguage } from "@/lib/localePreference";
 import type { Locale } from "@/i18n/config";
 import type {
@@ -130,6 +131,8 @@ export function mapApiMember(raw: Record<string, unknown>, idx = 0): ManagedUser
       asNullableString(raw.currentLocation) ||
       asNullableString(raw.villageBn) ||
       asNullableString(raw.villageEn),
+    latitude: parseCoordinate(raw.latitude),
+    longitude: parseCoordinate(raw.longitude),
     whatsappNumber: asNullableString(raw.whatsappNumber) || phoneNumber,
     membershipType,
     facebookProfile: asNullableString(raw.facebookProfile),
@@ -392,6 +395,17 @@ export function sanitizeUpdateMemberPayload(
   if (payload.profession !== undefined) clean.profession = asNullableString(payload.profession);
   if (payload.village !== undefined) clean.village = asNullableString(payload.village);
   if (payload.currentLocation !== undefined) clean.currentLocation = asNullableString(payload.currentLocation);
+  if (payload.latitude !== undefined && payload.longitude !== undefined) {
+    const lat = parseCoordinate(payload.latitude);
+    const lng = parseCoordinate(payload.longitude);
+    if (hasCoordinates(lat, lng)) {
+      clean.latitude = lat;
+      clean.longitude = lng;
+    } else if (payload.latitude === null && payload.longitude === null) {
+      clean.latitude = null;
+      clean.longitude = null;
+    }
+  }
   if (payload.facebookProfile !== undefined) clean.facebookProfile = asNullableString(payload.facebookProfile);
 
   if (payload.role !== undefined) clean.role = normalizeRole(payload.role);
@@ -553,6 +567,8 @@ export interface UpdateProfilePayload {
   profession?: string | null;
   village?: string | null;
   currentLocation?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   facebookProfile?: string | null;
 }
 
@@ -601,6 +617,17 @@ export function sanitizeUpdateProfilePayload(
   if (payload.profession !== undefined) clean.profession = sanitizeOptional(payload.profession);
   if (payload.village !== undefined) clean.village = sanitizeOptional(payload.village);
   if (payload.currentLocation !== undefined) clean.currentLocation = sanitizeOptional(payload.currentLocation);
+  if (payload.latitude !== undefined && payload.longitude !== undefined) {
+    const lat = parseCoordinate(payload.latitude);
+    const lng = parseCoordinate(payload.longitude);
+    if (hasCoordinates(lat, lng)) {
+      clean.latitude = lat;
+      clean.longitude = lng;
+    } else if (payload.latitude === null && payload.longitude === null) {
+      clean.latitude = null;
+      clean.longitude = null;
+    }
+  }
   if (payload.facebookProfile !== undefined) clean.facebookProfile = sanitizeOptional(payload.facebookProfile);
 
   return clean;

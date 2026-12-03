@@ -147,6 +147,7 @@
     "setBirthdayTitle": "Set Birthday",
     "selectBirthdayPlaceholder": "Select date of birth",
     "submitBirthday": "Submit",
-    "clearBirthday": "Clear Birthday"
+    "clearBirthday": "Clear Birthday",
+    "mapCoverLocation": "Map Cover Location"
   }
 }

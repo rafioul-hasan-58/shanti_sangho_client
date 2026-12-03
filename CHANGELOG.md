@@ -3,3 +3,4 @@
 - Added nullable `dateOfBirth` (`DateTime?`) support across user/member types, `memberService` and `AuthContext`, Profile & Settings form, Admin User Edit modal, and User/Member Details views, with a wheel-style birthday picker modal (`BirthdayPickerModal` / `WheelPickerColumn`).
 - Replaced remaining UI-facing "User"/"Users"/"ইউজার" terminology with "Member"/"Members"/"সদস্য" across navigation, overview, member management, modals, details views, FAQ, and auth error messages.
 - Added `preferredLanguage` (`"bn"` | `"en"`) persistence in Profile & Settings, `LanguageSwitcher`, login/register redirects, and zero-latency cookie-backed `middleware.ts` routing.
+- Added free OpenStreetMap/Leaflet location-based profile cover banner (with default club cover SVG fallback) in `MemberFullPageView` and interactive map location picker (`LocationPickerModal`) in Profile & Settings and Admin Member Edit.

@@ -154,6 +154,8 @@ export interface UpdateManagedUserPayload {
   profession?: string | null;
   village?: string | null;
   currentLocation?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   whatsappNumber?: string | null;
   membershipType?: MembershipType;
   facebookProfile?: string | null;

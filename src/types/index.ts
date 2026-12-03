@@ -51,6 +51,8 @@ export interface Member {
   profession?: string | null;
   village?: string | null;
   currentLocation?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   whatsappNumber?: string | null;
   membershipType: MembershipType;
   facebookProfile?: string | null;
@@ -157,6 +159,8 @@ export interface AuthUser {
   profession?: string | null;
   village?: string | null;
   currentLocation?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   whatsappNumber?: string | null;
   facebookProfile?: string | null;
 }

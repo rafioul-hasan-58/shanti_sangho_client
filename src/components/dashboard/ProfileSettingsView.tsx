@@ -49,6 +49,7 @@ import { useRole } from "@/context/RoleContext";
 import VerifiedTick from "@/components/common/VerifiedTick";
 import ThemedSelect from "@/components/common/ThemedSelect";
 import BirthdayPickerField from "@/components/common/BirthdayPickerField";
+import LocationPickerField from "@/components/common/LocationPickerField";
 import type { BloodGroup, MembershipType } from "@/types";
 import type { Locale } from "@/i18n/config";
 import { BLOOD_GROUP_OPTIONS, formatBloodGroupDisplay } from "@/lib/bloodGroup";
@@ -97,6 +98,8 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
       profession: u?.profession || "",
       village: u?.village || "",
       currentLocation: u?.currentLocation || "",
+      latitude: u?.latitude ?? null,
+      longitude: u?.longitude ?? null,
       whatsappNumber: u?.whatsappNumber || "",
       facebookProfile: u?.facebookProfile || "",
     }),
@@ -311,6 +314,8 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
         profession: profileForm.profession.trim() || null,
         village: profileForm.village.trim() || null,
         currentLocation: profileForm.currentLocation.trim() || null,
+        latitude: profileForm.latitude,
+        longitude: profileForm.longitude,
         whatsappNumber: profileForm.whatsappNumber.trim() || null,
         facebookProfile: profileForm.facebookProfile.trim() || null,
       });
@@ -986,6 +991,30 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                     className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs"
                   />
                 </div>
+              </div>
+
+              {/* Map Cover Location Pin */}
+              <div className="sm:col-span-2">
+                <label className="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
+                  {isBn ? "ম্যাপ কভার লোকেশন (ঐচ্ছিক)" : "Map Cover Location (Optional)"}
+                </label>
+                <LocationPickerField
+                  latitude={profileForm.latitude}
+                  longitude={profileForm.longitude}
+                  isBn={isBn}
+                  size="lg"
+                  onChange={({ lat, lng, label }) =>
+                    setProfileForm((prev) => ({
+                      ...prev,
+                      latitude: lat,
+                      longitude: lng,
+                      currentLocation:
+                        !prev.currentLocation.trim() && label
+                          ? label
+                          : prev.currentLocation,
+                    }))
+                  }
+                />
               </div>
 
               {/* Phone Number */}

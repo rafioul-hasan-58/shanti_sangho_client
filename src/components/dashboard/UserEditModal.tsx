@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import ThemedSelect from "@/components/common/ThemedSelect";
 import BirthdayPickerField from "@/components/common/BirthdayPickerField";
+import LocationPickerField from "@/components/common/LocationPickerField";
 import MemberImageUploader from "@/components/members/MemberImageUploader";
 import { BLOOD_GROUP_OPTIONS, toPrismaBloodGroup } from "@/lib/bloodGroup";
 import { toDateInputValue, toIsoDateTimeOrNull } from "@/lib/format";
@@ -41,6 +42,8 @@ interface EditFormState {
   profession: string;
   village: string;
   currentLocation: string;
+  latitude: number | null;
+  longitude: number | null;
   profileImage: string;
   imagePublicId: string;
   facebookProfile: string;
@@ -66,6 +69,8 @@ function buildInitialState(u: ManagedUser): EditFormState {
     profession: u.profession || "",
     village: u.village || "",
     currentLocation: u.currentLocation || "",
+    latitude: u.latitude ?? null,
+    longitude: u.longitude ?? null,
     profileImage: u.profileImage || u.picture || "",
     imagePublicId: u.imagePublicId || "",
     facebookProfile: u.facebookProfile || "",
@@ -144,6 +149,8 @@ export default function UserEditModal({
         profession: form.profession,
         village: form.village,
         currentLocation: form.currentLocation,
+        latitude: form.latitude,
+        longitude: form.longitude,
         profileImage: form.profileImage,
         imagePublicId: form.imagePublicId?.trim() || undefined,
         facebookProfile: form.facebookProfile,
@@ -416,6 +423,34 @@ export default function UserEditModal({
               value={form.currentLocation}
               onChange={(e) => setField("currentLocation", e.target.value)}
               className={INPUT_CLASS}
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className={LABEL_CLASS}>
+              {isBn ? "ম্যাপ কভার লোকেশন" : "Map Cover Location"}
+            </label>
+            <LocationPickerField
+              latitude={form.latitude}
+              longitude={form.longitude}
+              isBn={isBn}
+              size="md"
+              disabled={submitting}
+              onChange={({ lat, lng, label }) =>
+                setForm((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        latitude: lat,
+                        longitude: lng,
+                        currentLocation:
+                          !prev.currentLocation.trim() && label
+                            ? label
+                            : prev.currentLocation,
+                      }
+                    : prev
+                )
+              }
             />
           </div>
 

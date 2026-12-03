@@ -15,6 +15,7 @@ import {
   normalizePreferredLanguage,
   setPreferredLocaleCookie,
 } from "@/lib/localePreference";
+import { parseCoordinate } from "@/lib/location";
 import { useRole } from "./RoleContext";
 import {
   API_BASE_URL,
@@ -235,6 +236,8 @@ function buildAuthUser(params: {
     profession: asString(backendUser?.profession) || asString(data?.profession),
     village: asString(backendUser?.village) || asString(data?.village),
     currentLocation: asString(backendUser?.currentLocation) || asString(data?.currentLocation),
+    latitude: parseCoordinate(backendUser?.latitude ?? data?.latitude),
+    longitude: parseCoordinate(backendUser?.longitude ?? data?.longitude),
     whatsappNumber: asString(backendUser?.whatsappNumber) || asString(data?.whatsappNumber),
     facebookProfile: asString(backendUser?.facebookProfile) || asString(data?.facebookProfile),
   };
@@ -278,6 +281,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             profession: fresh.profession ?? prev.profession,
             village: fresh.village ?? prev.village,
             currentLocation: fresh.currentLocation ?? prev.currentLocation,
+            latitude: fresh.latitude ?? prev.latitude,
+            longitude: fresh.longitude ?? prev.longitude,
             whatsappNumber: fresh.whatsappNumber ?? prev.whatsappNumber,
             facebookProfile: fresh.facebookProfile ?? prev.facebookProfile,
             adminVerified: fresh.adminVerified ?? prev.adminVerified,
@@ -609,6 +614,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         profession: profileData.profession,
         village: profileData.village,
         currentLocation: profileData.currentLocation,
+        latitude: profileData.latitude,
+        longitude: profileData.longitude,
         facebookProfile: profileData.facebookProfile,
       };
 
@@ -667,6 +674,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           }
           if (backendUser.currentLocation !== undefined) {
             updatedUser.currentLocation = (backendUser.currentLocation as string) || null;
+          }
+          if (backendUser.latitude !== undefined) {
+            updatedUser.latitude = parseCoordinate(backendUser.latitude);
+          }
+          if (backendUser.longitude !== undefined) {
+            updatedUser.longitude = parseCoordinate(backendUser.longitude);
           }
           if (backendUser.whatsappNumber !== undefined) {
             updatedUser.whatsappNumber = (backendUser.whatsappNumber as string) || null;
@@ -787,6 +800,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           village: baseUser.village ?? target.village ?? null,
           currentLocation:
             baseUser.currentLocation ?? target.currentLocation ?? null,
+          latitude: baseUser.latitude ?? target.latitude ?? null,
+          longitude: baseUser.longitude ?? target.longitude ?? null,
           whatsappNumber:
             baseUser.whatsappNumber ?? target.whatsappNumber ?? null,
           facebookProfile:
@@ -830,6 +845,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               village: freshProfile.village ?? mergedUser.village,
               currentLocation:
                 freshProfile.currentLocation ?? mergedUser.currentLocation,
+              latitude: freshProfile.latitude ?? mergedUser.latitude,
+              longitude: freshProfile.longitude ?? mergedUser.longitude,
               whatsappNumber:
                 freshProfile.whatsappNumber ?? mergedUser.whatsappNumber,
               facebookProfile:

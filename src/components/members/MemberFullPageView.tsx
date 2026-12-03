@@ -22,6 +22,7 @@ import {
 import UserAvatar from "@/components/layout/UserAvatar";
 import RoleBadge from "@/components/layout/RoleBadge";
 import VerifiedTick from "@/components/common/VerifiedTick";
+import LocationCoverBanner from "@/components/common/LocationCoverBanner";
 import { isAdminVerified } from "@/lib/authRole";
 import type { ManagedUser } from "@/lib/types/dashboard";
 import {
@@ -135,72 +136,82 @@ export default function MemberFullPageView({
       </div>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-7">
-        {/* 2. MEMBER PROFILE HERO SECTION (Centered, Clean, No Green Cover) */}
+        {/* 2. MEMBER PROFILE HERO SECTION (Location Map / Default Cover + Overlapping Avatar) */}
         <section
           aria-label="Member Profile Header"
-          className="rounded-3xl bg-white border border-slate-200/80 shadow-xs p-6 sm:p-8 flex flex-col items-center text-center space-y-3"
+          className="rounded-3xl bg-white border border-slate-200/80 shadow-xs overflow-hidden"
         >
-          {/* Centered Avatar with Blue Verified Tick in Profile Frame */}
-          <div className="relative inline-block">
-            <UserAvatar
-              src={member.profileImage || member.picture}
-              name={member.fullName}
-              className="h-28 w-28 sm:h-32 sm:w-32 rounded-full ring-4 ring-slate-100 shadow-md bg-white object-cover"
-            />
-            {isAdminVerified(member.adminVerified) && (
-              <div
-                title={isBn ? "যাচাইকৃত সদস্য" : "Verified Member"}
-                className="absolute bottom-0 right-0 rounded-full bg-white p-0.5 shadow-sm ring-2 ring-white flex items-center justify-center"
-              >
-                <VerifiedTick isBn={isBn} className="w-6 h-6 sm:w-7 sm:h-7" />
-              </div>
-            )}
-          </div>
+          <LocationCoverBanner
+            latitude={member.latitude}
+            longitude={member.longitude}
+            locationLabel={member.currentLocation || member.village}
+            isBn={isBn}
+            heightClassName="h-44 sm:h-56"
+          />
 
-          {/* Centered Details */}
-          <div className="space-y-2 max-w-lg">
-            {/* 1st Line: Name */}
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                {member.fullName}
-              </h1>
-              {member.name && member.name !== member.fullName && (
-                <p className="text-xs sm:text-sm font-semibold text-slate-500 mt-0.5">
-                  ({member.name})
-                </p>
+          <div className="px-5 sm:px-8 pb-6 sm:pb-8 flex flex-col items-center text-center">
+            {/* Overlapping Avatar with Blue Verified Tick */}
+            <div className="relative z-20 -mt-14 sm:-mt-16 inline-block">
+              <UserAvatar
+                src={member.profileImage || member.picture}
+                name={member.fullName}
+                className="h-28 w-28 sm:h-32 sm:w-32 rounded-full ring-4 ring-white shadow-lg bg-white object-cover"
+              />
+              {isAdminVerified(member.adminVerified) && (
+                <div
+                  title={isBn ? "যাচাইকৃত সদস্য" : "Verified Member"}
+                  className="absolute bottom-0 right-0 rounded-full bg-white p-0.5 shadow-sm ring-2 ring-white flex items-center justify-center"
+                >
+                  <VerifiedTick isBn={isBn} className="w-6 h-6 sm:w-7 sm:h-7" />
+                </div>
               )}
             </div>
 
-            {/* 2nd Line: Email */}
-            {member.email && (
+            {/* Centered Details */}
+            <div className="mt-3 space-y-2 max-w-lg">
+              {/* 1st Line: Name */}
               <div>
-                <a
-                  href={`mailto:${member.email}`}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#006a4e] transition-colors"
-                >
-                  <Mail className="w-3.5 h-3.5 text-slate-400" />
-                  <span>{member.email}</span>
-                </a>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                  {member.fullName}
+                </h1>
+                {member.name && member.name !== member.fullName && (
+                  <p className="text-xs sm:text-sm font-semibold text-slate-500 mt-0.5">
+                    ({member.name})
+                  </p>
+                )}
               </div>
-            )}
 
-            {/* 3rd Line: Member (Role) and Membership Type two in one line */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5">
-              <RoleBadge role={member.role} isBn={isBn} />
-
-              {isPlayerQuota ? (
-                <PlayerQuotaBadgeIcon isBn={isBn} withLabel />
-              ) : (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-[#006a4e] border border-emerald-200/80 shadow-2xs">
-                  {membershipMeta
-                    ? isBn
-                      ? membershipMeta.labelBn
-                      : membershipMeta.labelEn
-                    : isBn
-                    ? "স্থায়ী সদস্য"
-                    : "Permanent Member"}
-                </span>
+              {/* 2nd Line: Email */}
+              {member.email && (
+                <div>
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#006a4e] transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-slate-400" />
+                    <span>{member.email}</span>
+                  </a>
+                </div>
               )}
+
+              {/* 3rd Line: Member (Role) and Membership Type two in one line */}
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5">
+                <RoleBadge role={member.role} isBn={isBn} />
+
+                {isPlayerQuota ? (
+                  <PlayerQuotaBadgeIcon isBn={isBn} withLabel />
+                ) : (
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-[#006a4e] border border-emerald-200/80 shadow-2xs">
+                    {membershipMeta
+                      ? isBn
+                        ? membershipMeta.labelBn
+                        : membershipMeta.labelEn
+                      : isBn
+                      ? "স্থায়ী সদস্য"
+                      : "Permanent Member"}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
         </section>
