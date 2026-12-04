@@ -87,9 +87,12 @@ export function mapApiExecutive(raw: Record<string, unknown>, idx = 0): Executiv
   const type = normalizeExecutiveType(
     (raw.type as string) || (raw.category as string) || "COMMITTEE"
   );
+  const category = (raw.category as string) || null;
   const image = (raw.image as string) || (raw.picture as string) || null;
   const imagePublicId = (raw.imagePublicId as string) || (raw.publicId as string) || null;
   const joiningYear = String(raw.joiningYear || new Date().getFullYear());
+  const bloodGroup = (raw.bloodGroup as string) || null;
+  const phone = (raw.phone as string) || null;
   const isKeyLeader = Boolean(raw.isKeyLeader);
   const order = Number(raw.order ?? idx);
   const villageEn = String(raw.villageEn || raw.village || "Shavarchala");
@@ -115,9 +118,12 @@ export function mapApiExecutive(raw: Record<string, unknown>, idx = 0): Executiv
     roleEn,
     roleBn,
     type,
+    category,
     image,
     imagePublicId,
     joiningYear,
+    bloodGroup,
+    phone,
     isKeyLeader,
     order,
     villageEn,
@@ -160,25 +166,24 @@ export async function fetchExecutives(params?: {
   const url = queryString ? `${baseUrl}?${queryString}` : baseUrl;
   const token = getStoredAccessToken();
 
-  let res = await fetch(url, {
+  const fetchOptions: RequestInit & { next?: { revalidate?: number } } = {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-  });
+    ...(typeof window === "undefined"
+      ? { next: { revalidate: 15 } }
+      : { cache: "no-store" }),
+  };
+
+  let res = await fetch(url, fetchOptions);
 
   // Fallback to /api/v1/members during backend cutover if /executives returns 404
   if (!res.ok && res.status === 404) {
     const fallbackBase = baseUrl.replace(/\/executives$/, "/members");
     const fallbackUrl = queryString ? `${fallbackBase}?${queryString}` : fallbackBase;
-    res = await fetch(fallbackUrl, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    });
+    res = await fetch(fallbackUrl, fetchOptions);
   }
 
   if (!res.ok) {

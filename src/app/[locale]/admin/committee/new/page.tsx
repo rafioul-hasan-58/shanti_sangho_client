@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import AdminPlaceholderPage from "@/components/admin/AdminPlaceholderPage";
+import AdminMembersView from "@/components/admin/AdminMembersView";
 import { isLocale } from "@/i18n/config";
 
 export default async function CommitteeNewPage({
@@ -9,8 +9,6 @@ export default async function CommitteeNewPage({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return (
-    <AdminPlaceholderPage routeHref="/admin/committee/new" locale={locale} />
-  );
+  return <AdminMembersView locale={locale} mode="committee" initialOpenCreate />;
 }
 

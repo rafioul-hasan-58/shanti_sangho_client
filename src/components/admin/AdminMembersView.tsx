@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Users,
   UserPlus,
@@ -14,28 +15,37 @@ import {
   Building,
   Calendar,
   Phone,
+  ExternalLink,
 } from "lucide-react";
 import {
   fetchExecutives,
   deleteExecutive,
-  type Executive,
+  type ExecutiveType,
   type Member,
 } from "@/lib/api/executiveService";
 import MemberFormModal from "@/components/members/MemberFormModal";
 
 interface AdminMembersViewProps {
   locale: string;
+  mode?: "committee" | "pioneers";
+  initialOpenCreate?: boolean;
 }
 
-export default function AdminMembersView({ locale }: AdminMembersViewProps) {
+export default function AdminMembersView({
+  locale,
+  mode = "committee",
+  initialOpenCreate = false,
+}: AdminMembersViewProps) {
   const isBn = locale === "bn";
+  const isPioneerMode = mode === "pioneers";
+  const defaultType: ExecutiveType = isPioneerMode ? "ADVISORY" : "COMMITTEE";
 
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(initialOpenCreate);
   const [editingMember, setEditingMember] = useState<Member | null>(null);
 
   // Deleting state
@@ -45,7 +55,9 @@ export default function AdminMembersView({ locale }: AdminMembersViewProps) {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchExecutives();
+      const data = await fetchExecutives(
+        isPioneerMode ? { type: "ADVISORY" } : undefined
+      );
       setMembers(data as Member[]);
     } catch (err: unknown) {
       const msg =
@@ -54,7 +66,7 @@ export default function AdminMembersView({ locale }: AdminMembersViewProps) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isPioneerMode]);
 
   useEffect(() => {
     loadMembers();
@@ -123,10 +135,22 @@ export default function AdminMembersView({ locale }: AdminMembersViewProps) {
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-[#12231d] flex items-center gap-2.5">
             <Users className="w-6 h-6 text-[#006a4e]" />
-            <span>{isBn ? "কার্যনির্বাহী পরিষদ ও নেতৃত্ব" : "Executives / Leadership"}</span>
+            <span>
+              {isPioneerMode
+                ? isBn
+                  ? "শান্তির অগ্রদূত ও উপদেষ্টা পরিষদ"
+                  : "Pioneers & Advisory Leaders"
+                : isBn
+                ? "কার্যনির্বাহী পরিষদ ও নেতৃত্ব"
+                : "Executives / Leadership"}
+            </span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            {isBn
+            {isPioneerMode
+              ? isBn
+                ? "সাবেক সভাপতি ও অগ্রদূতদের জীবনী, বাণী, দায়িত্ব এবং প্রোফাইল তথ্য পরিচালনা করুন"
+                : "Manage pioneer biographies, quotes, key roles, and portraits"
+              : isBn
               ? "ক্লাবের কার্যনির্বাহী কমিটি, পদবী এবং প্রোফাইল তথ্য পরিচালনা করুন"
               : "Manage executive leaders, portfolio roles, and Cloudinary photos"}
           </p>
@@ -138,7 +162,15 @@ export default function AdminMembersView({ locale }: AdminMembersViewProps) {
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
         >
           <UserPlus className="w-4 h-4" />
-          <span>{isBn ? "নতুন কার্যনির্বাহী যোগ করুন" : "Add Executive"}</span>
+          <span>
+            {isPioneerMode
+              ? isBn
+                ? "নতুন অগ্রদূত যোগ করুন"
+                : "Add Pioneer"
+              : isBn
+              ? "নতুন কার্যনির্বাহী যোগ করুন"
+              : "Add Executive"}
+          </span>
         </button>
       </div>
 
@@ -282,31 +314,42 @@ export default function AdminMembersView({ locale }: AdminMembersViewProps) {
                 </div>
               </div>
 
-              {/* Action Buttons: Edit and Delete */}
-              <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => handleOpenEdit(member)}
-                  disabled={deletingId === member.id}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+              {/* Action Buttons: View Profile, Edit and Delete */}
+              <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
+                <Link
+                  href={`/${locale}/${member.slug}`}
+                  target="_blank"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#006a4e] hover:underline"
                 >
-                  <Edit2 className="w-3.5 h-3.5" />
-                  <span>{isBn ? "সম্পাদনা" : "Edit"}</span>
-                </button>
+                  <span>{isBn ? "প্রোফাইল" : "View"}</span>
+                  <ExternalLink className="w-3 h-3" />
+                </Link>
 
-                <button
-                  type="button"
-                  onClick={() => handleDelete(member)}
-                  disabled={deletingId === member.id}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#f42a41] border border-red-200 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  {deletingId === member.id ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  ) : (
-                    <Trash2 className="w-3.5 h-3.5" />
-                  )}
-                  <span>{isBn ? "মুছুন" : "Delete"}</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenEdit(member)}
+                    disabled={deletingId === member.id}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <Edit2 className="w-3.5 h-3.5" />
+                    <span>{isBn ? "সম্পাদনা" : "Edit"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(member)}
+                    disabled={deletingId === member.id}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#f42a41] border border-red-200 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {deletingId === member.id ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Trash2 className="w-3.5 h-3.5" />
+                    )}
+                    <span>{isBn ? "মুছুন" : "Delete"}</span>
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -317,6 +360,7 @@ export default function AdminMembersView({ locale }: AdminMembersViewProps) {
       <MemberFormModal
         isOpen={modalOpen}
         member={editingMember}
+        defaultType={defaultType}
         isBn={isBn}
         onClose={() => setModalOpen(false)}
         onSaved={handleSavedMember}

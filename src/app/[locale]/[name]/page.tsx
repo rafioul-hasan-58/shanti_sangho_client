@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/i18n/config";
-import { getPersonBySlug, getAllPersonSlugs } from "@/data/people";
-import { SAVARCHALA_FULL_BRAND_NAME_EN } from "@/lib/constants/site";
+import { getAllPersonSlugs } from "@/data/people";
+import {
+  buildPersonMetadata,
+  resolvePersonWithRelated,
+} from "@/lib/peopleResolver";
 import PersonDetailsView from "@/components/profile/PersonDetailsView";
+
+export const dynamicParams = true;
+export const revalidate = 15;
 
 interface PageProps {
   params: Promise<{ locale: string; name: string }>;
@@ -23,44 +29,27 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, name } = await params;
   if (!isLocale(locale)) return {};
-  const person = getPersonBySlug(name);
-  if (!person) return {};
+  const resolved = await resolvePersonWithRelated(name);
+  if (!resolved) return {};
 
-  const isBn = locale === "bn";
-  const personName = isBn ? person.nameBn : person.nameEn;
-  const personRole = isBn ? person.roleBn : person.roleEn;
-  const title = `${personName} (${personRole}) | ${
-    isBn ? "সাভারচালা শান্তি সংঘ" : SAVARCHALA_FULL_BRAND_NAME_EN
-  }`;
-  const description = isBn ? person.bioBn : person.bioEn;
-
-  return {
-    title,
-    description: description.slice(0, 160),
-    openGraph: {
-      title,
-      description: description.slice(0, 160),
-      images: [
-        {
-          url: person.image,
-          width: 600,
-          height: 600,
-          alt: personName,
-        },
-      ],
-    },
-  };
+  return buildPersonMetadata(resolved.person, locale);
 }
 
 export default async function PersonPage({ params }: PageProps) {
   const { locale, name } = await params;
   if (!isLocale(locale)) notFound();
 
-  const person = getPersonBySlug(name);
-  if (!person) {
+  const resolved = await resolvePersonWithRelated(name);
+  if (!resolved) {
     notFound();
   }
 
-  return <PersonDetailsView person={person} locale={locale} />;
+  return (
+    <PersonDetailsView
+      person={resolved.person}
+      relatedPeople={resolved.relatedPeople}
+      locale={locale}
+    />
+  );
 }
 

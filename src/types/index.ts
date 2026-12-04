@@ -92,9 +92,12 @@ export interface Executive {
   roleEn: string;
   roleBn: string;
   type: ExecutiveType;
+  category?: string | null;
   image?: string | null;
   imagePublicId?: string | null;
   joiningYear: string;
+  bloodGroup?: string | null;
+  phone?: string | null;
   isKeyLeader: boolean;
   order: number;
   villageEn: string;

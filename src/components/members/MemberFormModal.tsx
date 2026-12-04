@@ -15,12 +15,14 @@ import { BLOOD_GROUP_OPTIONS } from "@/lib/bloodGroup";
 export interface MemberFormModalProps {
   isOpen: boolean;
   member?: Member | null;
+  defaultType?: ExecutiveType;
   isBn?: boolean;
   onClose: () => void;
   onSaved: (saved: Member) => void;
 }
 
 interface MemberFormData {
+  slug: string;
   nameEn: string;
   nameBn: string;
   roleEn: string;
@@ -30,12 +32,19 @@ interface MemberFormData {
   joiningYear: string;
   phone: string;
   bloodGroup: string;
-  category: string;
+  category: ExecutiveType;
   image: string;
   imagePublicId: string;
+  mottoEn: string;
+  mottoBn: string;
+  summaryEn: string;
+  summaryBn: string;
+  keyContributionEnText: string;
+  keyContributionBnText: string;
 }
 
 const DEFAULT_FORM: MemberFormData = {
+  slug: "",
   nameEn: "",
   nameBn: "",
   roleEn: "",
@@ -45,21 +54,31 @@ const DEFAULT_FORM: MemberFormData = {
   joiningYear: String(new Date().getFullYear()),
   phone: "",
   bloodGroup: "",
-  category: "general",
+  category: "COMMITTEE",
   image: "",
   imagePublicId: "",
+  mottoEn: "",
+  mottoBn: "",
+  summaryEn: "",
+  summaryBn: "",
+  keyContributionEnText: "",
+  keyContributionBnText: "",
 };
 
 export default function MemberFormModal({
   isOpen,
   member,
+  defaultType = "COMMITTEE",
   isBn = false,
   onClose,
   onSaved,
 }: MemberFormModalProps) {
   const isEditing = Boolean(member?.id);
 
-  const [formData, setFormData] = useState<MemberFormData>(DEFAULT_FORM);
+  const [formData, setFormData] = useState<MemberFormData>({
+    ...DEFAULT_FORM,
+    category: defaultType,
+  });
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -70,6 +89,7 @@ export default function MemberFormModal({
       setFormError(null);
       if (member) {
         setFormData({
+          slug: member.slug || "",
           nameEn: member.nameEn || "",
           nameBn: member.nameBn || "",
           roleEn: member.roleEn || "",
@@ -79,15 +99,21 @@ export default function MemberFormModal({
           joiningYear: member.joiningYear || String(new Date().getFullYear()),
           phone: member.phone || "",
           bloodGroup: member.bloodGroup || "",
-          category: member.category || "general",
+          category: member.type || defaultType,
           image: member.image || "",
           imagePublicId: member.imagePublicId || "",
+          mottoEn: member.mottoEn || "",
+          mottoBn: member.mottoBn || "",
+          summaryEn: member.summaryEn || "",
+          summaryBn: member.summaryBn || "",
+          keyContributionEnText: (member.keyContributionEn || []).join("\n"),
+          keyContributionBnText: (member.keyContributionBn || []).join("\n"),
         });
       } else {
-        setFormData(DEFAULT_FORM);
+        setFormData({ ...DEFAULT_FORM, category: defaultType });
       }
     }
-  }, [isOpen, member]);
+  }, [isOpen, member, defaultType]);
 
   // Handle ESC key
   useEffect(() => {
@@ -130,7 +156,17 @@ export default function MemberFormModal({
     setIsSubmitting(true);
 
     try {
+      const keyContributionEn = formData.keyContributionEnText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+      const keyContributionBn = formData.keyContributionBnText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
       const payload = {
+        ...(formData.slug.trim() ? { slug: formData.slug.trim() } : {}),
         nameEn: formData.nameEn.trim(),
         nameBn: formData.nameBn.trim(),
         roleEn: formData.roleEn.trim(),
@@ -142,7 +178,14 @@ export default function MemberFormModal({
         imagePublicId: formData.imagePublicId || null,
         phone: formData.phone.trim() || null,
         bloodGroup: formData.bloodGroup.trim() || null,
-        category: formData.category || "general",
+        type: formData.category,
+        category: formData.category,
+        mottoEn: formData.mottoEn.trim() || null,
+        mottoBn: formData.mottoBn.trim() || null,
+        summaryEn: formData.summaryEn.trim(),
+        summaryBn: formData.summaryBn.trim(),
+        keyContributionEn,
+        keyContributionBn,
       };
 
       let result: Member;
@@ -380,15 +423,20 @@ export default function MemberFormModal({
               <select
                 value={formData.category}
                 onChange={(e) =>
-                  setFormData({ ...formData, category: e.target.value })
+                  setFormData({
+                    ...formData,
+                    category: e.target.value as ExecutiveType,
+                  })
                 }
                 className="w-full h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
               >
+                <option value="ADVISORY">
+                  {isBn
+                    ? "অগ্রদূত / উপদেষ্টা (ADVISORY)"
+                    : "Pioneer / Advisory (ADVISORY)"}
+                </option>
                 <option value="COMMITTEE">
                   {isBn ? "কার্যনির্বাহী পরিষদ (COMMITTEE)" : "Committee"}
-                </option>
-                <option value="ADVISORY">
-                  {isBn ? "উপদেষ্টা পরিষদ (ADVISORY)" : "Advisory"}
                 </option>
                 <option value="GENERAL">
                   {isBn ? "সাধারণ পরিষদ (GENERAL)" : "General"}
@@ -417,20 +465,146 @@ export default function MemberFormModal({
             </div>
           </div>
 
-          {/* 6. Phone Number */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              {isBn ? "মোবাইল নম্বর" : "Phone Number"}
-            </label>
-            <input
-              type="text"
-              value={formData.phone}
-              onChange={(e) =>
-                setFormData({ ...formData, phone: e.target.value })
-              }
-              placeholder="+880 1..."
-              className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
-            />
+          {/* 6. Phone Number & URL Slug */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                {isBn ? "মোবাইল নম্বর" : "Phone Number"}
+              </label>
+              <input
+                type="text"
+                value={formData.phone}
+                onChange={(e) =>
+                  setFormData({ ...formData, phone: e.target.value })
+                }
+                placeholder="+880 1..."
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                {isBn ? "প্রোফাইল স্লাগ (Slug)" : "Profile URL Slug"}
+              </label>
+              <input
+                type="text"
+                value={formData.slug}
+                onChange={(e) =>
+                  setFormData({ ...formData, slug: e.target.value })
+                }
+                placeholder="e.g. harun or tk_roman"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          {/* 7. Personal Quote / Motto */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                {isBn ? "উক্তি / বাণী (ইংরেজি)" : "Personal Quote (English)"}
+              </label>
+              <input
+                type="text"
+                value={formData.mottoEn}
+                onChange={(e) =>
+                  setFormData({ ...formData, mottoEn: e.target.value })
+                }
+                placeholder="Leadership motto or personal quote..."
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                {isBn ? "উক্তি / বাণী (বাংলা)" : "Personal Quote (Bengali)"}
+              </label>
+              <input
+                type="text"
+                value={formData.mottoBn}
+                onChange={(e) =>
+                  setFormData({ ...formData, mottoBn: e.target.value })
+                }
+                placeholder="ব্যক্তিগত বাণী বা উক্তি..."
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          {/* 8. Biography & Leadership Journey */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                {isBn ? "জীবনী ও নেতৃত্ব (ইংরেজি)" : "Biography (English)"}
+              </label>
+              <textarea
+                rows={4}
+                value={formData.summaryEn}
+                onChange={(e) =>
+                  setFormData({ ...formData, summaryEn: e.target.value })
+                }
+                placeholder="Separate paragraphs with blank lines..."
+                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                {isBn ? "জীবনী ও নেতৃত্ব (বাংলা)" : "Biography (Bengali)"}
+              </label>
+              <textarea
+                rows={4}
+                value={formData.summaryBn}
+                onChange={(e) =>
+                  setFormData({ ...formData, summaryBn: e.target.value })
+                }
+                placeholder="প্রতিটি অনুচ্ছেদ খালি লাইন দিয়ে আলাদা করুন..."
+                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          {/* 9. Key Roles & Responsibilities (One per line) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                {isBn
+                  ? "প্রধান দায়িত্ব (ইংরেজি, প্রতি লাইনে একটি)"
+                  : "Key Roles & Contributions (EN, 1 per line)"}
+              </label>
+              <textarea
+                rows={4}
+                value={formData.keyContributionEnText}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    keyContributionEnText: e.target.value,
+                  })
+                }
+                placeholder={"Founded the club in 2007\nGuided annual tournaments"}
+                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                {isBn
+                  ? "প্রধান দায়িত্ব (বাংলা, প্রতি লাইনে একটি)"
+                  : "Key Roles & Contributions (BN, 1 per line)"}
+              </label>
+              <textarea
+                rows={4}
+                value={formData.keyContributionBnText}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    keyContributionBnText: e.target.value,
+                  })
+                }
+                placeholder={"২০০৭ সালে ক্লাব প্রতিষ্ঠা\nবার্ষিক ক্রীড়া আসর পরিচালনা"}
+                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+              />
+            </div>
           </div>
 
           {/* Modal Footer Actions */}
