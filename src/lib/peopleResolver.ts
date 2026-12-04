@@ -80,12 +80,12 @@ export function executiveToPersonDetail(
 }
 
 /**
- * Fetches `/api/v1/executives` once per request and merges admin-managed
- * updates cleanly with the static archive fallback.
+ * Resolves the requested pioneer/leader and related leaders using a single
+ * backend `/api/v1/executives` request merged with the static archive fallback.
  */
-export const getResolvedLeaders = cache(async function getResolvedLeaders(): Promise<
-  PersonDetail[]
-> {
+export const resolvePersonWithRelated = cache(async function resolvePersonWithRelated(
+  slug: string
+): Promise<{ person: PersonDetail; relatedPeople: PersonDetail[] } | null> {
   let apiExecutives: Executive[] = [];
 
   try {
@@ -110,17 +110,7 @@ export const getResolvedLeaders = cache(async function getResolvedLeaders(): Pro
     mergedByKey.set(targetKey, mapped);
   }
 
-  return Array.from(mergedByKey.values());
-});
-
-/**
- * Resolves the requested pioneer/leader and related leaders using the cached
- * `/api/v1/executives` + archive list.
- */
-export const resolvePersonWithRelated = cache(async function resolvePersonWithRelated(
-  slug: string
-): Promise<{ person: PersonDetail; relatedPeople: PersonDetail[] } | null> {
-  const combinedPeople = await getResolvedLeaders();
+  const combinedPeople = Array.from(mergedByKey.values());
   const normalizedTarget = normalizeSlugKey(slug);
 
   const person = combinedPeople.find((p) => {

@@ -1,300 +1,154 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Compass, HeartHandshake, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/i18n/config";
-import type { PersonDetail } from "@/data/people";
-import { allPeople } from "@/data/people";
 import { BRAND_NAME_EN, FULL_BRAND_NAME_EN } from "@/lib/constants/site";
-import RevealOnScroll from "@/components/common/RevealOnScroll";
-import ParallaxFrame from "@/components/common/ParallaxFrame";
 
-interface AboutSectionProps {
-  locale: Locale;
-  leaders?: PersonDetail[];
-}
-
-export default function AboutSection({ locale, leaders }: AboutSectionProps) {
+export default function AboutSection({ locale }: { locale: Locale }) {
   const isBn = locale === "bn";
-  const pool = leaders && leaders.length > 0 ? leaders : allPeople;
 
-  const founder =
-    pool.find((p) => p.slug === "harun" || p.id === "harun") ?? pool[0];
-  const stewards = pool
-    .filter(
-      (p) =>
-        p.slug !== founder?.slug &&
-        (p.type === "pioneer" || p.slug === "mahfuz")
-    )
-    .slice(0, 3);
-
-  const values = [
+  const stats = [
     {
-      icon: Compass,
-      title: isBn ? "তারুণ্য ও শৃঙ্খলা" : "Youth & Purpose",
-      desc: isBn
-        ? "যুবসমাজকে ইতিবাচক কাজ ও সুস্থ নেতৃত্বে সম্পৃক্ত রাখা।"
-        : "Guiding local youth toward positive teamwork and civic responsibility.",
+      value: isBn ? "২০০৭" : "2007",
+      label: isBn ? "প্রতিষ্ঠার বছর" : "Foundation Year",
     },
     {
-      icon: ShieldCheck,
-      title: isBn ? "সুস্থ ক্রীড়া সংস্কৃতি" : "Sporting Integrity",
-      desc: isBn
-        ? "মাঠে খেলাধুলার প্রাণবন্ত, শৃঙ্খল ও প্রতিভামুখী পরিবেশ গড়া।"
-        : "Nurturing healthy athletics and local sporting talent year-round.",
+      value: isBn ? "১৯+" : "19+",
+      label: isBn ? "বছরের ঐতিহ্য" : "Years of Heritage",
     },
     {
-      icon: HeartHandshake,
-      title: isBn ? "ভ্রাতৃত্ব ও মানবিকতা" : "Brotherhood & Care",
-      desc: isBn
-        ? "রক্তদান কর্মসূচি, সামাজিক সহায়তা ও মানুষের পাশে দাঁড়ানো।"
-        : "Strengthening community bonds through blood donation and welfare.",
+      value: isBn ? "এসপিএল" : "SPL",
+      label: isBn ? "প্রিমিয়ার লিগ" : "Premier League",
+    },
+    {
+      value: isBn ? "৩টি" : "3",
+      label: isBn ? "প্রধান বার্ষিক আয়োজন" : "Signature Annual Events",
     },
   ];
 
-  const founderName = founder ? (isBn ? founder.nameBn : founder.nameEn) : "";
-  const founderAltName = founder ? (isBn ? founder.nameEn : founder.nameBn) : "";
-  const founderRole = founder ? (isBn ? founder.roleBn : founder.roleEn) : "";
-  const founderQuote = founder ? (isBn ? founder.quoteBn : founder.quoteEn) : "";
-
   return (
-    <section
-      id="about"
-      aria-labelledby="foundation-heading"
-      className="mx-auto max-w-6xl px-4 sm:px-6 pt-16 sm:pt-20 scroll-mt-20 overflow-x-clip"
-    >
-      <div className="relative rounded-[2rem] bg-gradient-to-b from-[#FBFDFB] via-[#F7FAF7] to-[#EFF6F1] border border-[#006B50]/15 p-6 sm:p-10 md:p-14 shadow-[0_20px_50px_-28px_rgba(0,75,55,0.18)]">
-        {/* Subtle antique gold top rule */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#B38B3F]/45 to-transparent"
-        />
-
-        {/* Editorial Founding Vision & Layered Photography */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Photography Composition Column */}
-          <RevealOnScroll className="lg:col-span-5">
-            <div className="relative pb-6 sm:pb-8 pr-0 sm:pr-5">
-              {/* Architectural offset gold frame */}
-              <div
-                aria-hidden="true"
-                className="hidden sm:block absolute top-4 left-4 right-0 bottom-2 rounded-2xl border border-[#B38B3F]/35 pointer-events-none"
+    <section id="about" className="mx-auto max-w-6xl px-4 pt-16 scroll-mt-20">
+      <div className="rounded-3xl bg-white border border-brand-200/80 p-6 sm:p-10 md:p-12 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Picture Column */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative aspect-[4/3] sm:aspect-square lg:aspect-[4/5] rounded-2xl overflow-hidden shadow-md ring-1 ring-black/5 group">
+              <Image
+                src="/images/about/foundation.jpg"
+                alt={`${FULL_BRAND_NAME_EN} Foundation`}
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
+              {/* Subtle gradient vignette */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-              <ParallaxFrame
-                maxShiftPx={9}
-                className="relative aspect-[4/3] lg:aspect-[4/5] rounded-2xl shadow-lg ring-1 ring-[#006B50]/15 bg-[#DCECE0]"
-              >
-                <Image
-                  src="/images/about/foundation.jpg"
-                  alt={`${FULL_BRAND_NAME_EN} Foundation`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#08241B]/70 via-[#08241B]/10 to-transparent"
-                />
-              </ParallaxFrame>
-
-              {/* Founding Year Stamp */}
-              <div className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7FAF7]/95 backdrop-blur-xs border border-[#B38B3F]/45 shadow-sm">
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rotate-45 bg-[#B38B3F]"
-                />
-                <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0E3124]">
-                  {isBn ? "প্রতিষ্ঠা · ২০০৭" : "Est. 2007 · Shavarchala"}
-                </span>
-              </div>
-
-              {/* Companion Layered Detail Photo */}
-              <div className="hidden sm:block absolute -bottom-0 right-0 z-10 w-40 md:w-44 aspect-[4/3] rounded-xl overflow-hidden ring-4 ring-[#F7FAF7] shadow-xl border border-[#006B50]/15 group">
-                <Image
-                  src="/images/hero/slide2.jpg"
-                  alt={isBn ? "সাভারচালা শান্তি সংঘের ক্রীড়া মুহূর্ত" : `${BRAND_NAME_EN} community unity`}
-                  fill
-                  sizes="176px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
-                />
+              {/* Floating Foundation Badge on image */}
+              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-xl p-3.5 shadow-lg border border-white/40 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-[#006a4e] flex items-center justify-center text-white shrink-0 shadow-xs font-black text-sm">
+                  {isBn ? "১৯+" : "19+"}
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-pitch uppercase tracking-wider">
+                    {isBn ? "সাভারচালা শান্তি সংঘ" : FULL_BRAND_NAME_EN}
+                  </h4>
+                  <p className="text-[11px] text-brand-600 font-medium">
+                    {isBn
+                      ? "১৯+ বছরের ঐতিহ্য: এসপিএল, ক্রীড়া ও মাহফিল"
+                      : "19+ Years of SPL, Annual Sports & Waz Mahfil"}
+                  </p>
+                </div>
               </div>
             </div>
-          </RevealOnScroll>
+          </div>
 
-          {/* Founding Narrative & Core Principles Column */}
-          <RevealOnScroll delayMs={90} className="lg:col-span-7 space-y-6">
+          {/* Text & Foundation Story Column */}
+          <div className="lg:col-span-7 space-y-5">
             <div>
-              <div className="inline-flex items-center gap-2 text-[#006B50]">
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rotate-45 bg-[#B38B3F]"
-                />
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.18em]">
-                  {isBn ? "সংগঠনের মূল ভিত্তি ও আদর্শ" : "THE FOUNDATION & VISION"}
-                </span>
-              </div>
-
-              <h2
-                id="foundation-heading"
-                className="mt-3 font-display text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-[#12231D] tracking-tight leading-[1.15]"
-              >
+              <span className="inline-block bg-[#006a4e]/10 text-[#006a4e] text-xs font-extrabold uppercase px-3 py-1 rounded-sm tracking-widest border border-[#006a4e]/20">
+                {isBn ? "আমাদের ইতিহাস ও ঐতিহ্য" : "OUR FOUNDATION & HERITAGE"}
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-pitch mt-3 leading-tight">
                 {isBn
-                  ? "শান্তি, ক্রীড়া ও ভ্রাতৃত্বের এক অবিচল অঙ্গীকার"
-                  : "Uniting Youth Through Sport, Character & Peace Since 2007"}
+                  ? "২০০৭ থেকে শুরু: ১৯+ বছরের গৌরবময় ঐতিহ্য"
+                  : "Founded in 2007: 19+ Years of Community & Sporting Excellence"}
               </h2>
             </div>
 
-            <div className="space-y-4 text-sm sm:text-[16px] text-[#2B3F36] leading-[1.8] font-sans">
-              <p>
-                {isBn
-                  ? "২০০৭ সালে সাভারচালা এলাকার একদল উদ্যমী তরুণ ও ক্রীড়াপ্রেমীদের হাত ধরে সাভারচালা শান্তি সংঘ প্রতিষ্ঠিত হয়। আমাদের প্রধান লক্ষ্য ছিল স্থানীয় যুবসমাজকে ইতিবাচক কাজে সম্পৃক্ত করা, মাঠে খেলাধুলার সুস্থ পরিবেশ নিশ্চিত করা এবং সমাজে ভ্রাতৃত্ববোধ সুদৃঢ় করা।"
-                  : `Established in 2007 by visionary youth and sports enthusiasts in Shavarchala, ${BRAND_NAME_EN} began with a shared dream: creating a healthy sports environment, nurturing athletic talent, and fostering lasting brotherhood in the community.`}
-              </p>
+            <p className="text-sm sm:text-base text-brand-800/90 leading-relaxed font-sans">
+              {isBn
+                ? "২০০৭ সালে সাভারচালা এলাকার একদল উদ্যমী তরুণ ও ক্রীড়াপ্রেমীদের হাত ধরে সাভারচালা শান্তি সংঘ প্রতিষ্ঠিত হয়। আমাদের প্রধান লক্ষ্য ছিল স্থানীয় যুবসমাজকে ইতিবাচক কাজে সম্পৃক্ত করা, মাঠে খেলাধুলার সুস্থ পরিবেশ নিশ্চিত করা এবং সমাজে ভ্রাতৃত্ববোধ সুদৃঢ় করা।"
+                : `Established in 2007 by visionary youth and sports enthusiasts in Shavarchala, ${BRAND_NAME_EN} began with a shared dream: creating a healthy sports environment, nurturing athletic talent, and fostering lasting brotherhood in the community.`}
+            </p>
 
-              <p>
-                {isBn
-                  ? "খেলাধুলার পাশাপাশি রক্তদান কর্মসূচি, সামাজিক সহায়তা ও মানুষের পাশে দাঁড়ানো আমাদের অবিচ্ছেদ্য অঙ্গীকার — যা প্রতিটি প্রজন্মকে শৃঙ্খলা, মানবিকতা ও দায়িত্বশীল নেতৃত্বে গড়ে তুলছে।"
-                  : `Beyond the playing field, ${FULL_BRAND_NAME_EN} carries forward a lasting commitment to blood donation drives, humanitarian aid, and community welfare—building a disciplined, compassionate foundation for every generation.`}
-              </p>
-            </div>
+            <p className="text-sm sm:text-base text-brand-800/90 leading-relaxed font-sans">
+              {isBn
+                ? "বিগত ১৯+ বছর ধরে সাভারচালা শান্তি সংঘ নিয়মিত ও সুনামের সাথে ৩টি প্রধান বাৎসরিক কর্মসূচি আয়োজন করে আসছে — শান্তি সংঘ প্রিমিয়ার লিগ (এসপিএল / SPL), বাৎসরিক ক্রীড়া প্রতিযোগিতা এবং বাৎসরিক ওয়াজ মাহফিল। খেলাধুলার পাশাপাশি রক্তদান কর্মসূচি, সামাজিক সহায়তা ও মানুষের পাশে দাঁড়ানো আমাদের অবিচ্ছেদ্য অঙ্গীকার।"
+                : `For over 19+ years, ${FULL_BRAND_NAME_EN} has proudly and consistently organized three signature annual events — the SPL (${BRAND_NAME_EN} Premier League), the Annual Sports Program, and the Annual Waz Mahfil. Beyond sports, we lead community service, humanitarian aid, and social welfare programs.`}
+            </p>
 
-            {/* Core Founding Values Hairline Strip */}
-            <div className="pt-5 border-t border-[#006B50]/12 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-0 sm:divide-x divide-[#006B50]/12">
-              {values.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className={`${
-                      idx === 0
-                        ? "sm:pr-5"
-                        : idx === 1
-                        ? "sm:px-5"
-                        : "sm:pl-5"
-                    } space-y-1.5`}
-                  >
-                    <div className="inline-flex items-center gap-2 text-[#006B50]">
-                      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <h3 className="text-xs sm:text-sm font-extrabold text-[#12231D]">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="text-xs text-[#4A6258] leading-relaxed">
-                      {item.desc}
-                    </p>
+            {/* 3 Signature Annual Events Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-50/80 border border-brand-200/60">
+                <span className="w-8 h-8 rounded-lg bg-[#006a4e] text-white flex items-center justify-center font-black text-xs shrink-0 shadow-2xs">
+                  SPL
+                </span>
+                <div className="leading-tight">
+                  <div className="text-xs font-bold text-pitch">
+                    {isBn ? "এসপিএল প্রিমিয়ার লিগ" : "SPL Premier League"}
                   </div>
-                );
-              })}
-            </div>
-          </RevealOnScroll>
-        </div>
-
-        {/* Human-Centered Founder & Stewardship Spotlight */}
-        {founder && (
-          <RevealOnScroll delayMs={140}>
-            <div className="mt-12 pt-10 border-t border-[#006B50]/14">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                {/* Founder Portrait & Identity */}
-                <div className="lg:col-span-7 flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 text-center sm:text-left">
-                  <Link
-                    href={`/${locale}/${founder.slug}`}
-                    className="group relative w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden bg-[#D5EEDD] ring-1 ring-[#B38B3F]/45 shadow-md shrink-0"
-                  >
-                    <Image
-                      src={founder.image}
-                      alt={founderName}
-                      fill
-                      unoptimized
-                      sizes="112px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
-                    />
-                  </Link>
-
-                  <div className="min-w-0 space-y-2">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#B38B3F]">
-                      <span>{isBn ? "প্রতিষ্ঠাতা ও অভিভাবক" : "FOUNDING LEADERSHIP SPOTLIGHT"}</span>
-                    </span>
-
-                    <div>
-                      <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#12231D] leading-tight">
-                        {founderName}
-                      </h3>
-                      <p className="text-xs sm:text-sm font-semibold text-[#006B50] mt-0.5">
-                        {founderRole} · {founderAltName}
-                      </p>
-                    </div>
-
-                    {founderQuote && (
-                      <blockquote className="border-l-2 border-[#B38B3F]/70 pl-3.5 py-0.5 text-xs sm:text-sm italic text-[#364D44] leading-relaxed text-left">
-                        &ldquo;{founderQuote}&rdquo;
-                      </blockquote>
-                    )}
-
-                    <div className="pt-1">
-                      <Link
-                        href={`/${locale}/${founder.slug}`}
-                        className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#006B50] hover:text-[#004d38]"
-                      >
-                        <span className="underline underline-offset-4 decoration-[#006B50]/35 group-hover:decoration-[#B38B3F]">
-                          {isBn
-                            ? "প্রতিষ্ঠাতার সম্পূর্ণ জীবনী পড়ুন"
-                            : "Read Founder's Story"}
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none" />
-                      </Link>
-                    </div>
+                  <div className="text-[11px] text-brand-600 font-medium">
+                    {isBn ? "ফুটবল ও ক্রিকেট টুর্নামেন্ট" : "Football & Cricket"}
                   </div>
                 </div>
+              </div>
 
-                {/* Fellow Pioneers & Stewardship Links */}
-                {stewards.length > 0 && (
-                  <div className="lg:col-span-5 lg:border-l lg:border-[#006B50]/12 lg:pl-8 space-y-3">
-                    <p className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#557065] text-center lg:text-left">
-                      {isBn
-                        ? "অগ্রদূত ও ধারাবাহিক নেতৃত্ব"
-                        : "Stewards of the Vision"}
-                    </p>
-
-                    <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
-                      {stewards.map((leader) => {
-                        const lName = isBn ? leader.nameBn : leader.nameEn;
-                        const lRole = isBn ? leader.roleBn : leader.roleEn;
-                        return (
-                          <Link
-                            key={leader.slug}
-                            href={`/${locale}/${leader.slug}`}
-                            className="group flex items-center gap-3 p-2 rounded-xl hover:bg-white/80 border border-transparent hover:border-[#006B50]/15 transition-all duration-200"
-                          >
-                            <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-[#D5EEDD] ring-1 ring-[#006B50]/15 shrink-0">
-                              <Image
-                                src={leader.image}
-                                alt={lName}
-                                fill
-                                unoptimized
-                                sizes="40px"
-                                className="object-cover object-top transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
-                              />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs sm:text-sm font-bold text-[#12231D] group-hover:text-[#006B50] transition-colors truncate">
-                                {lName}
-                              </p>
-                              <p className="text-[11px] text-[#557065] truncate">
-                                {lRole}
-                              </p>
-                            </div>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#006B50]/50 group-hover:text-[#006B50] group-hover:translate-x-0.5 transition-all shrink-0 motion-reduce:transform-none" />
-                          </Link>
-                        );
-                      })}
-                    </div>
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-50/80 border border-brand-200/60">
+                <span className="w-8 h-8 rounded-lg bg-[#006a4e] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+                  🏆
+                </span>
+                <div className="leading-tight">
+                  <div className="text-xs font-bold text-pitch">
+                    {isBn ? "বার্ষিক ক্রীড়া প্রতিযোগিতা" : "Annual Sports Program"}
                   </div>
-                )}
+                  <div className="text-[11px] text-brand-600 font-medium">
+                    {isBn ? "সব বয়সের ক্রীড়া উৎসব" : "Athletics & Games"}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-50/80 border border-brand-200/60">
+                <span className="w-8 h-8 rounded-lg bg-[#006a4e] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+                  🕌
+                </span>
+                <div className="leading-tight">
+                  <div className="text-xs font-bold text-pitch">
+                    {isBn ? "বাৎসরিক ওয়াজ মাহফিল" : "Annual Waz Mahfil"}
+                  </div>
+                  <div className="text-[11px] text-brand-600 font-medium">
+                    {isBn ? "ধর্মীয় ও নৈতিক সম্মেলন" : "Spiritual Gathering"}
+                  </div>
+                </div>
               </div>
             </div>
-          </RevealOnScroll>
-        )}
+
+            {/* Foundation Stats */}
+            <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {stats.map((s, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-brand-100 bg-brand-50/50 p-3.5 text-center shadow-2xs"
+                >
+                  <span className="block font-display text-xl sm:text-2xl font-black text-[#006a4e]">
+                    {s.value}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] font-semibold text-brand-700 tracking-wide">
+                    {s.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
+
