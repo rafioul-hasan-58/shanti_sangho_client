@@ -1,4 +1,5 @@
 # Changelog
+- Added a smiling skateboarder built around the club crest. It appears while pages or the first homepage photo load, with English and Bangla loading labels and a still pose for reduced motion. The looping preview is available at `/images/shanti-skater.gif`.
 - Initial scaffold: Next.js 15, Tailwind, en/bn, hero carousel, dashboards, role switcher.
 - Added nullable `dateOfBirth` (`DateTime?`) support across user/member types, `memberService` and `AuthContext`, Profile & Settings form, Admin User Edit modal, and User/Member Details views, with a wheel-style birthday picker modal (`BirthdayPickerModal` / `WheelPickerColumn`).
 - Replaced remaining UI-facing "User"/"Users"/"ইউজার" terminology with "Member"/"Members"/"সদস্য" across navigation, overview, member management, modals, details views, FAQ, and auth error messages.

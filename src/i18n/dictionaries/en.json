@@ -4,6 +4,7 @@
     "description": "Football, cricket, badminton and more. Join our club."
   },
   "brand": "Shavarchala Shanti Sangho",
+  "loading": "Loading…",
   "nav": {
     "home": "Home",
     "about": "About Us",

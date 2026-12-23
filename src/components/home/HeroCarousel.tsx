@@ -1,9 +1,9 @@
 "use client";
 
 /** Hero slider: auto-advances, pauses on hover, smooth crossfade with photography background. */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import SkatingMascot from "@/components/common/skater/SkatingMascot";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { FULL_BRAND_NAME_EN } from "@/lib/constants/site";
 
@@ -16,9 +16,17 @@ const slideImages = [
 export default function HeroCarousel({ dict }: { dict: Dictionary["hero"] }) {
   const slides = dict.slides;
   const [index, setIndex] = useState(0);
+  const firstImage = useRef<HTMLImageElement>(null);
+  const [firstImagePending, setFirstImagePending] = useState(false);
+  const finishLoading = () => setFirstImagePending(false);
   const [paused, setPaused] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [touchEndX, setTouchEndX] = useState<number | null>(null);
+
+  // A cached photo may already be visible before React attaches its event handlers.
+  useEffect(() => {
+    if (firstImage.current && !firstImage.current.complete) setFirstImagePending(true);
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -46,7 +54,7 @@ export default function HeroCarousel({ dict }: { dict: Dictionary["hero"] }) {
 
   return (
     <section
-      className="relative h-[480px] sm:h-[540px] md:h-[620px] overflow-hidden text-white"
+      className="relative h-[480px] sm:h-[540px] md:h-[620px] overflow-hidden bg-pitch text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
@@ -70,10 +78,13 @@ export default function HeroCarousel({ dict }: { dict: Dictionary["hero"] }) {
             {/* Background Image */}
             <div className="absolute inset-0">
               <Image
+                ref={i === 0 ? firstImage : undefined}
                 src={imageSrc}
                 alt={s.title}
                 fill
                 priority={i === 0}
+                onLoad={i === 0 ? finishLoading : undefined}
+                onError={i === 0 ? finishLoading : undefined}
                 className={`object-cover object-center transition-transform duration-[6000ms] ease-out ${
                   isActive ? "scale-105" : "scale-100"
                 }`}
@@ -81,6 +92,11 @@ export default function HeroCarousel({ dict }: { dict: Dictionary["hero"] }) {
               {/* Cinematic Gradient Overlays: Darker at top for text readability, clear in center/bottom so faces are fully visible */}
               <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/30 to-black/20" />
               <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent" />
+              {i === 0 && isActive && firstImagePending && (
+                <div className="absolute inset-x-0 bottom-16 mx-auto w-64 sm:w-80 md:w-96">
+                  <SkatingMascot />
+                </div>
+              )}
             </div>
 
             {/* Slide Content positioned at the TOP so faces remain clearly visible */}
