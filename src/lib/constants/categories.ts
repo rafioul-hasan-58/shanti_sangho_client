@@ -23,21 +23,21 @@ export const CATEGORY_CONFIG: Record<ExpenseCategory, CategoryMeta> = {
     key: "GPL",
     label: "GPL",
     labelBn: "জিপিএল ক্রিকেট",
-    color: "#006a4e", // --primary
+    color: "var(--primary)",
     description: "GPL Cricket Tournament, team gear & match costs",
   },
   SPL: {
     key: "SPL",
     label: "SPL",
     labelBn: "এসপিএল প্রিমিয়ার লিগ",
-    color: "#00a67e", // --primary-light
+    color: "var(--primary-light)",
     description: `${BRAND_NAME_EN} Premier League (Football & Cricket)`,
   },
   SPORTS: {
     key: "SPORTS",
     label: "Sports",
     labelBn: "বাৎসরিক ক্রীড়া",
-    color: "#004d38", // --primary-dark
+    color: "var(--chart-sports)",
     description: "Annual sports day, athletics, badminton & volleyball",
   },
   GPL_FOOTBALL: {
@@ -51,7 +51,7 @@ export const CATEGORY_CONFIG: Record<ExpenseCategory, CategoryMeta> = {
     key: "OWAJ",
     label: "Owaj",
     labelBn: "বাৎসরিক ওয়াজ মাহফিল",
-    color: "#f2b705", // --secondary (gold)
+    color: "var(--secondary)",
     description: "Annual religious waz mahfil, sound, tent & guest logistics",
   },
   OTHERS: {

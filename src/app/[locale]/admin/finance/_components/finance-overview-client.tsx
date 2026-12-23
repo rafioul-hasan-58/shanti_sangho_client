@@ -90,7 +90,7 @@ export function FinanceOverviewClient({ locale }: FinanceOverviewClientProps) {
           <button
             type="button"
             onClick={() => refetch()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#006a4e] text-white text-xs font-bold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pitch text-white text-xs font-bold"
           >
             <RefreshCw className="w-4 h-4" />
             <span>{isBn ? "পুনরায় চেষ্টা করুন" : "Retry"}</span>
@@ -115,7 +115,7 @@ export function FinanceOverviewClient({ locale }: FinanceOverviewClientProps) {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="p-2.5 rounded-2xl bg-[#006a4e] text-white shadow-xs shrink-0">
+            <div className="p-2.5 rounded-2xl bg-pitch text-white shadow-xs shrink-0">
               <Coins className="w-6 h-6 stroke-[2.2]" />
             </div>
             <div>
@@ -137,7 +137,7 @@ export function FinanceOverviewClient({ locale }: FinanceOverviewClientProps) {
           <button
             type="button"
             onClick={() => setFundDialogOpen(true)}
-            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-2 sm:px-4 rounded-xl sm:rounded-2xl bg-emerald-50/80 hover:bg-emerald-100/90 border border-emerald-300/70 active:scale-95 text-[#006a4e] text-xs sm:text-sm font-black shadow-2xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006a4e]"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-2 sm:px-4 rounded-xl sm:rounded-2xl bg-emerald-50/80 hover:bg-emerald-100/90 border border-emerald-300/70 active:scale-95 text-brand-700 text-xs sm:text-sm font-black shadow-2xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pitch"
           >
             <FolderPlus className="w-4 h-4 shrink-0 stroke-[2.2]" />
             <span className="truncate">{isBn ? "নতুন ফান্ড" : "Add Fund"}</span>
@@ -147,7 +147,7 @@ export function FinanceOverviewClient({ locale }: FinanceOverviewClientProps) {
           <button
             type="button"
             onClick={() => setContributionSheetOpen(true)}
-            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-2 sm:px-4 rounded-xl sm:rounded-2xl bg-[#006a4e] hover:bg-[#00543e] active:scale-95 text-white text-xs sm:text-sm font-black shadow-md shadow-[#006a4e]/20 border border-[#006a4e] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-2 sm:px-4 rounded-xl sm:rounded-2xl bg-pitch hover:bg-brand-950 active:scale-95 text-white text-xs sm:text-sm font-black shadow-md shadow-pitch/20 border border-pitch transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <HandCoins className="w-4 h-4 shrink-0 stroke-[2.2]" />
             <span className="truncate">{isBn ? "ডোনেশন জমা" : "Add Contribution"}</span>
@@ -222,7 +222,7 @@ export function FinanceOverviewClient({ locale }: FinanceOverviewClientProps) {
               </div>
               <Link
                 href={withLocaleHref("/admin/finance/funds", locale)}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#006a4e] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:underline cursor-pointer"
               >
                 <span>{isBn ? "সকল ফান্ড দেখুন" : "View All Funds"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

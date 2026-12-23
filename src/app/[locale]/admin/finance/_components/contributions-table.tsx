@@ -208,7 +208,7 @@ export function ContributionsTable({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           {/* Left: Search input */}
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#006a4e]" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-700" />
             <input
               type="text"
               value={search}
@@ -221,7 +221,7 @@ export function ContributionsTable({
                   ? "দাতার নাম, রেফারেন্স বা মন্তব্য লিখে খুঁজুন..."
                   : "Search giver, reference, note..."
               }
-              className="w-full pl-9 pr-8 py-2 rounded-xl border border-emerald-200/80 bg-emerald-50/20 hover:bg-white focus:bg-white text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all shadow-2xs h-[38px]"
+              className="w-full pl-9 pr-8 py-2 rounded-xl border border-emerald-200/80 bg-emerald-50/20 hover:bg-white focus:bg-white text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all shadow-2xs h-[38px]"
             />
             {search && (
               <button
@@ -269,9 +269,9 @@ export function ContributionsTable({
                 <button
                   type="button"
                   onClick={() => setIsMethodDropdownOpen((prev) => !prev)}
-                  className={`w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-black transition-all shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#006a4e]/20 min-w-0 sm:min-w-[130px] h-[38px] ${
+                  className={`w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-black transition-all shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-pitch/20 min-w-0 sm:min-w-[130px] h-[38px] ${
                     method !== "ALL"
-                      ? "border-[#006a4e] bg-[#006a4e]/10 text-[#006a4e]"
+                      ? "border-pitch bg-pitch/10 text-brand-700"
                       : "border-slate-200/90 bg-slate-50/90 hover:bg-white hover:border-slate-300 text-slate-800"
                   }`}
                 >
@@ -288,7 +288,7 @@ export function ContributionsTable({
                 </div>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 shrink-0 ${
-                    isMethodDropdownOpen ? "rotate-180 text-[#006a4e]" : "text-slate-400"
+                    isMethodDropdownOpen ? "rotate-180 text-brand-700" : "text-slate-400"
                   }`}
                 />
               </button>
@@ -312,7 +312,7 @@ export function ContributionsTable({
                           }}
                           className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors cursor-pointer ${
                             isSelected
-                              ? "bg-[#006a4e]/5 text-[#006a4e] font-black"
+                              ? "bg-pitch/5 text-brand-700 font-black"
                               : "text-slate-700 hover:bg-slate-50 font-bold"
                           }`}
                         >
@@ -324,7 +324,7 @@ export function ContributionsTable({
                             <span>{isBn ? opt.labelBn : opt.labelEn}</span>
                           </div>
                           {isSelected && (
-                            <Check className="w-3.5 h-3.5 text-[#006a4e]" />
+                            <Check className="w-3.5 h-3.5 text-brand-700" />
                           )}
                         </button>
                       );
@@ -341,7 +341,7 @@ export function ContributionsTable({
                   onClick={() => handleDatePreset("TODAY")}
                   className={`flex-1 sm:flex-initial px-2.5 py-1.5 rounded-lg transition-all cursor-pointer text-center ${
                     isTodayActive
-                      ? "bg-[#006a4e] text-white shadow-xs font-black"
+                      ? "bg-pitch text-white shadow-xs font-black"
                       : "text-emerald-900/80 hover:text-emerald-950 hover:bg-white/60 font-bold"
                   }`}
                 >
@@ -352,7 +352,7 @@ export function ContributionsTable({
                   onClick={() => handleDatePreset("THIS_MONTH")}
                   className={`flex-1 sm:flex-initial px-2.5 py-1.5 rounded-lg transition-all cursor-pointer text-center ${
                     isMonthActive
-                      ? "bg-[#006a4e] text-white shadow-xs font-black"
+                      ? "bg-pitch text-white shadow-xs font-black"
                       : "text-emerald-900/80 hover:text-emerald-950 hover:bg-white/60 font-bold"
                   }`}
                 >
@@ -427,7 +427,7 @@ export function ContributionsTable({
             <button
               type="button"
               onClick={() => refetch()}
-              className="px-4 py-2 rounded-xl bg-[#006a4e] text-white text-xs font-bold"
+              className="px-4 py-2 rounded-xl bg-pitch text-white text-xs font-bold"
             >
               {isBn ? "আবার চেষ্টা করুন" : "Retry"}
             </button>
@@ -435,7 +435,7 @@ export function ContributionsTable({
         ) : contributions.length === 0 ? (
           /* Empty State with CTA */
           <div className="py-12 px-4 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#006a4e] mx-auto flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-brand-700 mx-auto flex items-center justify-center">
               <FileSpreadsheet className="w-6 h-6" />
             </div>
             <h4 className="font-bold text-sm sm:text-base text-slate-800">
@@ -454,7 +454,7 @@ export function ContributionsTable({
               <button
                 type="button"
                 onClick={onAddClick}
-                className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-pitch hover:bg-brand-950 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>{isBn ? "নতুন ডোনেশন যোগ করুন" : "Add Contribution"}</span>
@@ -494,7 +494,7 @@ export function ContributionsTable({
                       {/* Giver */}
                       <td className="py-3 px-4 font-semibold text-slate-900">
                         <div className="flex items-center gap-2">
-                          <div className="relative w-6 h-6 rounded-full bg-[#006a4e]/10 text-[#006a4e] flex items-center justify-center font-bold text-[10px] shrink-0 overflow-hidden">
+                          <div className="relative w-6 h-6 rounded-full bg-pitch/10 text-brand-700 flex items-center justify-center font-bold text-[10px] shrink-0 overflow-hidden">
                             {c.giverAvatar ? (
                               <Image
                                 src={c.giverAvatar}
@@ -619,7 +619,7 @@ export function ContributionsTable({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#006a4e]/10 text-[#006a4e] flex items-center justify-center font-black text-xs shrink-0 overflow-hidden ring-2 ring-emerald-500/15">
+                      <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-pitch/10 text-brand-700 flex items-center justify-center font-black text-xs shrink-0 overflow-hidden ring-2 ring-emerald-500/15">
                         {c.giverAvatar ? (
                           <Image
                             src={c.giverAvatar}
@@ -792,7 +792,7 @@ export function ContributionsTable({
                 <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider block">
                   {isBn ? "জমা কৃত অর্থ" : "Total Received"}
                 </span>
-                <span className="text-3xl font-black tabular-nums text-[#006a4e] mt-1 block">
+                <span className="text-3xl font-black tabular-nums text-brand-700 mt-1 block">
                   + {formatMoney(selectedContribution.amount)}
                 </span>
                 <div className="mt-2 flex justify-center">

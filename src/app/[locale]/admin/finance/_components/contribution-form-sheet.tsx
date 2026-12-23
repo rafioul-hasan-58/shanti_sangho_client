@@ -189,7 +189,7 @@ export function ContributionFormSheet({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header - Colorful Branded Emerald Gradient */}
-        <header className="px-5 py-4 border-b border-emerald-800/20 flex items-center justify-between bg-gradient-to-r from-emerald-700 via-[#006a4e] to-teal-800 text-white shrink-0 shadow-sm">
+        <header className="px-5 py-4 border-b border-emerald-800/20 flex items-center justify-between bg-gradient-to-r from-brand-950 via-pitch to-brand-800 text-white shrink-0 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-2xl bg-white/15 text-white border border-white/20 shadow-xs">
               {isEditing ? <Edit3 className="w-5 h-5 stroke-[2.5]" /> : <Plus className="w-5 h-5 stroke-[2.5]" />}
@@ -227,7 +227,7 @@ export function ContributionFormSheet({
 
         {/* Success Toast Banner */}
         {successToast && (
-          <div className="mx-5 mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[#006a4e] text-xs font-bold flex items-center gap-2 animate-fadeIn">
+          <div className="mx-5 mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-brand-700 text-xs font-bold flex items-center gap-2 animate-fadeIn">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{successToast}</span>
           </div>
@@ -266,7 +266,7 @@ export function ContributionFormSheet({
                 step="1"
                 placeholder="0"
                 {...register("amount")}
-                className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-emerald-300/80 bg-white text-base font-black text-slate-900 tracking-tight tabular-nums placeholder:text-slate-300 focus:outline-none focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all shadow-xs"
+                className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-emerald-300/80 bg-white text-base font-black text-slate-900 tracking-tight tabular-nums placeholder:text-slate-300 focus:outline-none focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all shadow-xs"
               />
             </div>
             {/* Quick Amount Suggestion Chips */}
@@ -323,7 +323,7 @@ export function ContributionFormSheet({
                     onClick={() => setValue("method", m, { shouldValidate: true, shouldDirty: true })}
                     className={`flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl border transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#006a4e]/10 border-[#006a4e] text-[#006a4e] shadow-xs font-black ring-2 ring-[#006a4e]/20"
+                        ? "bg-pitch/10 border-pitch text-brand-700 shadow-xs font-black ring-2 ring-pitch/20"
                         : "bg-slate-50/80 hover:bg-white border-slate-200 text-slate-600 hover:border-slate-300 font-bold"
                     }`}
                   >
@@ -368,7 +368,7 @@ export function ContributionFormSheet({
                   }}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                     giverType === "MEMBER"
-                      ? "bg-white text-[#006a4e] shadow-xs"
+                      ? "bg-white text-brand-700 shadow-xs"
                       : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
@@ -382,7 +382,7 @@ export function ContributionFormSheet({
                   }}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                     giverType === "OUTSIDER"
-                      ? "bg-white text-[#006a4e] shadow-xs"
+                      ? "bg-white text-brand-700 shadow-xs"
                       : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
@@ -409,7 +409,7 @@ export function ContributionFormSheet({
                       : "Enter giver's name / organization"
                   }
                   {...register("giverName")}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all"
                 />
                 {errors.giverName && (
                   <p className="text-[11px] font-semibold text-[#f42a41] mt-1">
@@ -445,7 +445,7 @@ export function ContributionFormSheet({
               type="text"
               placeholder="e.g. TRX-BK9821 / CHQ-10293"
               {...register("reference")}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all"
             />
           </div>
 
@@ -465,7 +465,7 @@ export function ContributionFormSheet({
                   : "Purpose of contribution or any extra note..."
               }
               {...register("note")}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all resize-none"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all resize-none"
             />
           </div>
         </form>
@@ -489,7 +489,7 @@ export function ContributionFormSheet({
                 ? updateContributionMutation.isPending
                 : addContributionMutation.isPending
             }
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#006a4e] via-emerald-600 to-teal-600 hover:from-[#00523c] hover:to-teal-700 active:scale-95 disabled:opacity-50 text-white text-xs sm:text-sm font-black shadow-lg shadow-emerald-900/20 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-pitch via-brand-800 to-brand-700 hover:from-brand-950 hover:to-brand-800 active:scale-95 disabled:opacity-50 text-white text-xs sm:text-sm font-black shadow-lg shadow-emerald-900/20 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             {(isEditing
               ? updateContributionMutation.isPending

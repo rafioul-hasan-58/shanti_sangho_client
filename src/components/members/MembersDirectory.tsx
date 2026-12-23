@@ -261,18 +261,18 @@ export default function MembersDirectory({
         <div
           style={{
             background:
-              "linear-gradient(135deg, #004d38 0%, #006a4e 50%, #00a67e 100%)",
+              "linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light))",
           }}
           className="relative overflow-hidden rounded-3xl p-5 sm:p-7 md:p-8 text-white shadow-md border border-emerald-900/20 mb-6 sm:mb-8 space-y-5"
         >
           {/* Subtle Ambient Decorative Glows */}
           <div className="absolute -right-8 -bottom-10 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none" />
-          <div className="absolute right-12 top-6 w-32 h-32 rounded-full bg-[#f2b705]/10 blur-xl pointer-events-none" />
+          <div className="absolute right-12 top-6 w-32 h-32 rounded-full bg-gold/10 blur-xl pointer-events-none" />
 
           {/* Top Info Header */}
           <div className="relative z-10 space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 border border-[#f2b705]/40 text-[#f2b705] text-[11px] sm:text-xs font-bold tracking-wide">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#f2b705] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 border border-gold/40 text-gold text-[11px] sm:text-xs font-bold tracking-wide">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
               <span>
                 {isBn
                   ? "সাভারচালা শান্তি সংঘ সদস্য ডিরেক্টরি"
@@ -303,8 +303,8 @@ export default function MembersDirectory({
               }}
               className="p-3 sm:p-4 rounded-2xl bg-white border border-white/40 shadow-xs flex items-center gap-2.5 sm:gap-3 transition-all hover:shadow-md hover:scale-[1.01] active:scale-[0.99] cursor-pointer min-w-0"
             >
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 text-[#006a4e] border border-emerald-100 flex items-center justify-center shrink-0">
-                <Users className="w-4 h-4 sm:w-5 sm:h-5 text-[#006a4e]" />
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 text-brand-700 border border-emerald-100 flex items-center justify-center shrink-0">
+                <Users className="w-4 h-4 sm:w-5 sm:h-5 text-brand-700" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate whitespace-nowrap">
@@ -324,8 +324,8 @@ export default function MembersDirectory({
               }}
               className="p-3 sm:p-4 rounded-2xl bg-white border border-white/40 shadow-xs flex items-center gap-2.5 sm:gap-3 transition-all hover:shadow-md hover:scale-[1.01] active:scale-[0.99] cursor-pointer min-w-0"
             >
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 text-[#006a4e] border border-emerald-100 flex items-center justify-center shrink-0">
-                <Award className="w-4 h-4 sm:w-5 sm:h-5 text-[#006a4e]" />
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 text-brand-700 border border-emerald-100 flex items-center justify-center shrink-0">
+                <Award className="w-4 h-4 sm:w-5 sm:h-5 text-brand-700" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate whitespace-nowrap">
@@ -380,7 +380,7 @@ export default function MembersDirectory({
       ) : (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1 border-b border-slate-200/60">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-black text-[#006a4e] bg-[#006a4e]/10 px-2.5 py-0.5 rounded-full mb-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-black text-brand-700 bg-pitch/10 px-2.5 py-0.5 rounded-full mb-1">
               <span>👥</span>
               <span>{isBn ? "সদস্য ডিরেক্টরি" : "Member Directory"}</span>
             </div>
@@ -388,7 +388,7 @@ export default function MembersDirectory({
               <h1 className="font-display text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 {isBn ? "ক্লাব সদস্যবৃন্দ" : "Club Members"}
               </h1>
-              <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100/90 text-[#006a4e]">
+              <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100/90 text-brand-700">
                 {meta.total}
               </span>
             </div>
@@ -406,7 +406,7 @@ export default function MembersDirectory({
         {/* Row 1: Search Input (left) + Total Member Badge (right) aligned seamlessly */}
         {/* Row 1: Full-Width Search Input */}
         <div className="relative w-full">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#006a4e]/70">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-brand-700/70">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path
                 strokeLinecap="round"
@@ -424,7 +424,7 @@ export default function MembersDirectory({
                 ? "নাম, গ্রাম, ফোন বা পেশা দিয়ে খুঁজুন..."
                 : "Search name, village, profession..."
             }
-            className="w-full h-10 pl-10 pr-9 rounded-xl border border-emerald-200/80 bg-emerald-50/55 text-pitch text-xs sm:text-sm placeholder-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/15 transition-all outline-none"
+            className="w-full h-10 pl-10 pr-9 rounded-xl border border-emerald-200/80 bg-emerald-50/55 text-pitch text-xs sm:text-sm placeholder-slate-400 focus:bg-white focus:border-pitch focus:ring-2 focus:ring-pitch/15 transition-all outline-none"
           />
           {searchQuery && (
             <button
@@ -535,7 +535,7 @@ export default function MembersDirectory({
                 ? "পুরনো থেকে নতুন (যোগদানের তারিখ অনুযায়ী)"
                 : "Oldest First (Sorted by Join Date)"
             }
-            className="w-full min-w-0 sm:w-auto sm:ml-auto h-9 px-3 rounded-xl border border-emerald-200/80 bg-emerald-50/55 hover:bg-emerald-100/60 hover:border-[#006a4e]/40 text-xs font-extrabold text-[#006a4e] inline-flex items-center justify-center sm:justify-start gap-2 transition-colors cursor-pointer"
+            className="w-full min-w-0 sm:w-auto sm:ml-auto h-9 px-3 rounded-xl border border-emerald-200/80 bg-emerald-50/55 hover:bg-emerald-100/60 hover:border-pitch/40 text-xs font-extrabold text-brand-700 inline-flex items-center justify-center sm:justify-start gap-2 transition-colors cursor-pointer"
           >
             <svg className={ICON_CLS} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
@@ -612,7 +612,7 @@ export default function MembersDirectory({
       ) : members.length === 0 ? (
         /* Empty State */
         <div className="rounded-3xl bg-white border border-dashed border-emerald-300 p-12 text-center max-w-md mx-auto my-10">
-          <div className="w-16 h-16 rounded-full bg-emerald-50 text-[#006a4e] flex items-center justify-center mx-auto mb-4 text-2xl">
+          <div className="w-16 h-16 rounded-full bg-emerald-50 text-brand-700 flex items-center justify-center mx-auto mb-4 text-2xl">
             🔍
           </div>
           <h3 className="font-display text-lg font-bold text-pitch">
@@ -626,7 +626,7 @@ export default function MembersDirectory({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-5 px-5 py-2.5 rounded-xl bg-[#006a4e] text-white text-xs font-bold shadow-xs hover:bg-[#005a42] transition-colors cursor-pointer"
+            className="mt-5 px-5 py-2.5 rounded-xl bg-pitch text-white text-xs font-bold shadow-xs hover:bg-brand-950 transition-colors cursor-pointer"
           >
             {isBn ? "ফিল্টার রিসেট করুন" : "Reset Filters"}
           </button>
@@ -694,7 +694,7 @@ export default function MembersDirectory({
                     <div className="mt-2 flex items-center justify-center gap-1 w-full max-w-full min-w-0 px-0.5">
                       <h3
                         title={u.fullName}
-                        className="font-bold text-xs sm:text-sm text-[var(--text)] truncate min-w-0 text-center"
+                        className="font-bold text-xs sm:text-sm text-pitch truncate min-w-0 text-center"
                       >
                         {u.fullName}
                       </h3>
@@ -768,7 +768,7 @@ export default function MembersDirectory({
                         {isPlayerQuota ? (
                           <PlayerQuotaBadgeIcon isBn={isBn} withLabel />
                         ) : (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border bg-white/80 text-[#006a4e] border-emerald-200/80">
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border bg-white/80 text-brand-700 border-emerald-200/80">
                             {isBn ? "স্থায়ী" : "Permanent"}
                           </span>
                         )}
@@ -799,7 +799,7 @@ export default function MembersDirectory({
                         <div className="flex items-center gap-1.5 min-w-0 w-full">
                           <h3
                             title={u.fullName}
-                            className="font-display text-lg font-extrabold text-[var(--text)] group-hover:text-[#006a4e] transition-colors truncate min-w-0"
+                            className="font-display text-lg font-extrabold text-pitch group-hover:text-brand-700 transition-colors truncate min-w-0"
                           >
                             {u.fullName}
                           </h3>
@@ -809,7 +809,7 @@ export default function MembersDirectory({
                         </div>
 
                         {u.profession && (
-                          <p className="mt-0.5 text-xs font-bold text-[#006a4e] truncate">
+                          <p className="mt-0.5 text-xs font-bold text-brand-700 truncate">
                             💼 {u.profession}
                           </p>
                         )}
@@ -919,7 +919,7 @@ export default function MembersDirectory({
                         e.stopPropagation();
                         handleSelectMember(u, idx);
                       }}
-                      className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer group"
+                      className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-pitch hover:bg-brand-950 text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer group"
                     >
                       <span>{isBn ? "বিস্তারিত দেখুন" : "View Details"}</span>
                       <IoIosArrowForward className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -949,7 +949,7 @@ export default function MembersDirectory({
       </div>
 
       {/* Registration CTA banner */}
-      <div className="mt-14 rounded-3xl bg-gradient-to-r from-[#006a4e] to-[#005a42] text-white p-7 sm:p-10 shadow-lg border-b-4 border-white flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="mt-14 rounded-3xl bg-gradient-to-r from-pitch to-brand-950 text-white p-7 sm:p-10 shadow-lg border-b-4 border-white flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
           <h3 className="font-display text-2xl font-bold">
             {isBn
@@ -964,7 +964,7 @@ export default function MembersDirectory({
         </div>
         <Link
           href={`/${locale}/register`}
-          className="shrink-0 px-6 py-3 rounded-xl bg-white text-[#006a4e] font-extrabold text-sm uppercase tracking-wider hover:bg-neutral-100 transition-all shadow-md active:scale-95"
+          className="shrink-0 px-6 py-3 rounded-xl bg-white text-brand-700 font-extrabold text-sm uppercase tracking-wider hover:bg-neutral-100 transition-all shadow-md active:scale-95"
         >
           {isBn ? "সদস্য হিসেবে যোগ দিন" : "Join As Member"}
         </Link>

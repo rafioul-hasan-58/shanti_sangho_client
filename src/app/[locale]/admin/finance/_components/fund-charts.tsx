@@ -51,7 +51,7 @@ function CustomTooltip({ active, payload, label, isBn }: any) {
                   isExpense
                     ? "text-rose-400"
                     : isRemaining
-                    ? "text-[#f2b705]"
+                    ? "text-gold"
                     : isIncome
                     ? "text-emerald-400"
                     : "text-amber-400"
@@ -139,7 +139,7 @@ export function FundCharts({ funds, monthlyFlow, isBn = false }: FundChartsProps
                 <Bar
                   name={isBn ? "অবশিষ্ট" : "Remaining"}
                   dataKey="remaining"
-                  fill="#f2b705"
+                  fill="var(--secondary)"
                   radius={[6, 6, 0, 0]}
                   maxBarSize={36}
                 />
@@ -152,12 +152,12 @@ export function FundCharts({ funds, monthlyFlow, isBn = false }: FundChartsProps
       {/* 2. Last 6 Months In vs Out Area Chart */}
       <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden hover:shadow-md transition-all">
         {/* Top Colorful Accent Bar in Emerald */}
-        <div className="h-1.5 w-full bg-gradient-to-r rounded-t-2xl from-[#004d38] via-[#006a4e] to-emerald-400" />
+        <div className="h-1.5 w-full bg-gradient-to-r rounded-t-2xl from-brand-950 via-pitch to-brand-600" />
 
         <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="p-2.5 rounded-xl bg-emerald-50 text-[#006a4e] ring-1 ring-emerald-200/60">
+              <div className="p-2.5 rounded-xl bg-emerald-50 text-brand-700 ring-1 ring-emerald-200/60">
                 <TrendingUp className="w-4 h-4 stroke-[2.4]" />
               </div>
               <div>
@@ -182,8 +182,8 @@ export function FundCharts({ funds, monthlyFlow, isBn = false }: FundChartsProps
             >
               <defs>
                 <linearGradient id="colorIn" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#006a4e" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#006a4e" stopOpacity={0} />
+                  <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="colorOut" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#f42a41" stopOpacity={0.25} />
@@ -214,7 +214,7 @@ export function FundCharts({ funds, monthlyFlow, isBn = false }: FundChartsProps
                 type="monotone"
                 dataKey="in"
                 name={isBn ? "অর্থ সংগ্রহ (In)" : "Raised (In)"}
-                stroke="#006a4e"
+                stroke="var(--primary)"
                 strokeWidth={2.5}
                 fillOpacity={1}
                 fill="url(#colorIn)"

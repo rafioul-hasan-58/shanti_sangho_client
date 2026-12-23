@@ -49,7 +49,7 @@ export default function VerifyOtpForm({
     }, 380);
   };
 
-  const labelClass = `block text-xs font-bold text-[#12231d] mb-2 leading-relaxed ${
+  const labelClass = `block text-xs font-bold text-pitch mb-2 leading-relaxed ${
     isBn ? "" : "uppercase tracking-wider"
   }`;
 
@@ -145,7 +145,7 @@ export default function VerifyOtpForm({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={dict.auth.emailPlaceholder}
                 required
-                className="w-full h-11 md:h-12 px-4 rounded-xl border border-gray-200 bg-[#f7f4ea]/40 text-[#12231d] text-sm placeholder:text-gray-400 focus:bg-white focus:border-[#00a67e] focus:ring-2 focus:ring-[#00a67e] transition-all outline-none"
+                className="w-full h-11 md:h-12 px-4 rounded-xl border border-gray-200 bg-chalk/40 text-pitch text-sm placeholder:text-gray-400 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500 transition-all outline-none"
               />
             </div>
           )}
@@ -176,7 +176,7 @@ export default function VerifyOtpForm({
           <button
             type="submit"
             disabled={loading}
-            className="h-11 md:h-12 w-full rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white font-semibold text-sm mt-1 px-4 shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.99] disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
+            className="h-11 md:h-12 w-full rounded-xl bg-pitch hover:bg-brand-950 text-white font-semibold text-sm mt-1 px-4 shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.99] disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
           >
             {loading ? (
               <>
@@ -194,14 +194,14 @@ export default function VerifyOtpForm({
             type="button"
             onClick={handleResend}
             disabled={resending}
-            className="font-bold text-[#006a4e] hover:text-[#004d38] hover:underline disabled:opacity-60 cursor-pointer"
+            className="font-bold text-brand-700 hover:text-brand-950 hover:underline disabled:opacity-60 cursor-pointer"
           >
             {resending ? dict.auth.resendingOtp : dict.auth.resendOtpBtn}
           </button>
           <div>
             <Link
               href={`/${locale}/login`}
-              className="font-bold text-[#006a4e] hover:text-[#004d38] hover:underline"
+              className="font-bold text-brand-700 hover:text-brand-950 hover:underline"
             >
               {dict.auth.backToLogin}
             </Link>

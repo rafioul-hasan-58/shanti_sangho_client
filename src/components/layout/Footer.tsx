@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import SpinningLogo from "@/components/layout/SpinningLogo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { APP_VERSION } from "@/lib/version";
 import {
-  BRAND_NAME_EN,
   BRAND_NAME_UPPER_EN,
   FULL_BRAND_NAME_EN,
 } from "@/lib/constants/site";
@@ -22,7 +22,6 @@ export default function Footer({
 }) {
   const pathname = usePathname();
   const isBn = locale === "bn";
-  const isHome = pathname === `/${locale}`;
 
   // Hide footer on dashboard, admin portals, and member details view
   const isDashboardRoute =
@@ -64,8 +63,8 @@ export default function Footer({
   ];
 
   return (
-    <footer className={isHome ? "club-footer" : `${isAuthRoute ? "hidden md:block " : "mt-20 "}border-t-[3px] border-white bg-[#006a4e] text-white font-sans shadow-lg`}>
-      <div className={`py-12 md:py-16 ${isHome ? "club-width" : "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"}`}>
+    <footer className={`club-footer ${isAuthRoute ? "hidden md:block" : ""}`}>
+      <div className="club-width py-12 md:py-16">
         <div className="footer-columns grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Brand & Description */}
           <div className="md:col-span-5 lg:col-span-5 space-y-4">
@@ -73,31 +72,7 @@ export default function Footer({
               href={`/${locale}`}
               className="inline-flex items-center gap-3.5 group outline-none focus:outline-none focus-visible:outline-none ring-0 select-none"
             >
-              {/* 3D Flipping Logo */}
-              <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 flex items-center justify-center perspective-800">
-                <div className="relative w-full h-full transform-style-3d animate-logo-flip">
-                  {/* Front Face */}
-                  <div className="absolute inset-0 backface-hidden flex items-center justify-center">
-                    <Image
-                      src="/logo.png"
-                      alt={`${BRAND_NAME_EN} Logo`}
-                      width={64}
-                      height={64}
-                      className="h-full w-full object-contain drop-shadow-md"
-                    />
-                  </div>
-                  {/* Back Face (rotated 180deg so both sides remain right-side up) */}
-                  <div className="absolute inset-0 backface-hidden rotate-y-180 flex items-center justify-center">
-                    <Image
-                      src="/logo.png"
-                      alt={`${BRAND_NAME_EN} Logo`}
-                      width={64}
-                      height={64}
-                      className="h-full w-full object-contain drop-shadow-md"
-                    />
-                  </div>
-                </div>
-              </div>
+              <SpinningLogo />
               <div className="flex flex-col leading-tight select-none">
                 <span className="font-extrabold text-sm sm:text-base tracking-wider text-white uppercase font-sans">
                   {isBn ? "সাভারচালা" : "SHAVARCHALA"}
@@ -158,10 +133,10 @@ export default function Footer({
 
           {/* Right Column: Lead Engineer & Creator Card */}
           <div className="md:col-span-4 lg:col-span-4">
-            <div className={isHome ? "creator" : "rounded-2xl border border-white/20 bg-white p-5 shadow-xl hover:shadow-2xl transition-all text-gray-900"}>
+            <div className="creator">
               {/* Creator Pill Badge */}
               <div className="mb-3">
-                <span className={isHome ? "creator-title" : "inline-block rounded-full bg-purple-50 border border-purple-200/80 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-700"}>
+                <span className="creator-title">
                   LEAD ENGINEER & CREATOR
                 </span>
               </div>
@@ -170,13 +145,12 @@ export default function Footer({
               <div className="flex items-center gap-3.5">
                 {/* Avatar with status dot */}
                 <div className="relative shrink-0">
-                  <div className={isHome ? "creator-photo" : "h-12 w-12 sm:h-13 sm:w-13 rounded-xl overflow-hidden ring-2 ring-purple-200/90 shadow-xs bg-purple-50"}>
+                  <div className="creator-photo">
                     <Image
                       src="/images/committee/sourav_footer.png"
                       alt="Sourav Prodhan"
                       width={56}
                       height={56}
-                      priority={!isHome}
                       className="h-full w-full object-cover"
                     />
                   </div>

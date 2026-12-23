@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import usePanelDismiss from "@/components/home/usePanelDismiss";
-import Image from "next/image";
+import SpinningLogo from "@/components/layout/SpinningLogo";
 import Link from "next/link";
 import { UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { useAuth } from "@/context/AuthContext";
-import { BRAND_NAME_EN, BRAND_NAME_UPPER_EN } from "@/lib/constants/site";
+import { BRAND_NAME_UPPER_EN } from "@/lib/constants/site";
 import LanguageSwitcher from "./LanguageSwitcher";
 import UserProfileDropdown from "./UserProfileDropdown";
 import UserAvatar from "./UserAvatar";
@@ -27,8 +27,7 @@ export default function Navbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
   const isBn = locale === "bn";
-  const isHome = pathname === `/${locale}`;
-  const menuButton = usePanelDismiss(isHome && mobileMenuOpen, ".club-menu", setMobileMenuOpen);
+  const menuButton = usePanelDismiss(mobileMenuOpen, ".club-menu", setMobileMenuOpen);
 
   // Hide public navbar on dashboard and admin portal to show full-height dashboard layout
   const isDashboardRoute =
@@ -67,40 +66,14 @@ export default function Navbar({
   ];
 
   return (
-    <header className={`sticky top-0 z-50 ${isHome ? "club-header" : "bg-[#006a4e] border-b-[3px] border-white shadow-md"}`}>
-      <div className={`flex items-center justify-between ${isHome ? "club-bar club-width" : "mx-auto h-16 md:h-[68px] max-w-7xl pl-4 pr-0"}`}>
+    <header className="club-header sticky top-0 z-50">
+      <div className="club-bar club-width flex items-center justify-between">
         {/* Brand / Logo */}
         <Link
           href={`/${locale}`}
           className="club-wordmark flex items-center gap-3 sm:gap-3.5 py-1 group outline-none focus:outline-none focus-visible:outline-none ring-0 select-none"
         >
-          {/* 3D Flipping Logo */}
-          <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 flex items-center justify-center perspective-800">
-            <div className="relative w-full h-full transform-style-3d animate-logo-flip">
-              {/* Front Face */}
-              <div className="absolute inset-0 backface-hidden flex items-center justify-center">
-                <Image
-                  src="/logo.png"
-                  alt={`${BRAND_NAME_EN} Logo`}
-                  width={64}
-                  height={64}
-                  priority
-                  className="h-full w-full object-contain drop-shadow-md"
-                />
-              </div>
-              {/* Back Face (rotated 180deg so both sides remain right-side up) */}
-              <div className="absolute inset-0 backface-hidden rotate-y-180 flex items-center justify-center">
-                <Image
-                  src="/logo.png"
-                  alt={`${BRAND_NAME_EN} Logo`}
-                  width={64}
-                  height={64}
-                  priority
-                  className="h-full w-full object-contain drop-shadow-md"
-                />
-              </div>
-            </div>
-          </div>
+          <SpinningLogo priority />
           <div className="flex flex-col justify-center leading-tight select-none">
             <span className="font-extrabold text-xs sm:text-sm md:text-[15px] tracking-wider text-white uppercase font-sans">
               {isBn ? "সাভারচালা" : "SHAVARCHALA"}
@@ -146,9 +119,9 @@ export default function Navbar({
           ) : (
             <Link
               href={`/${locale}/login`}
-              className={isHome ? "club-login" : "self-stretch flex items-center justify-center px-5 sm:px-8 bg-white text-[#006a4e] font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-neutral-100 transition-colors shadow-inner"}
+              className="club-login"
             >
-              {isHome && <UserRound size={17} aria-hidden />}
+              <UserRound size={17} aria-hidden />
               {dict.nav.login || (isBn ? "লগইন" : "LOGIN")}
             </Link>
           )}
@@ -177,7 +150,7 @@ export default function Navbar({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="club-menu md:hidden bg-[#005a42] border-t border-white/20 px-4 py-4 space-y-3 shadow-lg animate-in slide-in-from-top duration-200">
+        <div className="club-menu md:hidden border-t border-white/20 px-4 py-4 space-y-3 shadow-lg animate-in slide-in-from-top duration-200">
           <nav className="flex flex-col space-y-2">
             {navLinks.map((item) => (
               <Link
@@ -223,7 +196,7 @@ export default function Navbar({
                 <Link
                   href={`/${locale}/dashboard`}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center py-2 px-3 bg-white text-[#006a4e] font-extrabold text-xs uppercase tracking-wider rounded text-center shadow-xs"
+                  className="flex items-center justify-center py-2 px-3 bg-white text-brand-700 font-extrabold text-xs uppercase tracking-wider rounded text-center shadow-xs"
                 >
                   {isBn ? "ড্যাশবোর্ড" : "Dashboard"}
                 </Link>
@@ -244,7 +217,7 @@ export default function Navbar({
               <Link
                 href={`/${locale}/login`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center py-2 px-3 bg-white text-[#006a4e] font-extrabold text-xs uppercase tracking-wider rounded text-center shadow-xs"
+                className="flex items-center justify-center py-2 px-3 bg-white text-brand-700 font-extrabold text-xs uppercase tracking-wider rounded text-center shadow-xs"
               >
                 {dict.nav.login || (isBn ? "লগইন" : "Login")}
               </Link>

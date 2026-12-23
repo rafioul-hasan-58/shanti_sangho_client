@@ -40,12 +40,12 @@ export default function PasswordInputField({
           placeholder={placeholder}
           required
           minLength={6}
-          className="w-full h-11 md:h-12 pl-4 pr-16 rounded-xl border border-gray-200 bg-[#f7f4ea]/40 text-[#12231d] text-sm placeholder:text-gray-400 focus:bg-white focus:border-[#00a67e] focus:ring-2 focus:ring-[#00a67e] transition-all outline-none"
+          className="w-full h-11 md:h-12 pl-4 pr-16 rounded-xl border border-gray-200 bg-chalk/40 text-pitch text-sm placeholder:text-gray-400 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500 transition-all outline-none"
         />
         <button
           type="button"
           onClick={() => setVisible((prev) => !prev)}
-          className="absolute inset-y-0 right-3.5 flex items-center text-xs font-semibold text-[#006a4e] hover:text-[#004d38] cursor-pointer"
+          className="absolute inset-y-0 right-3.5 flex items-center text-xs font-semibold text-brand-700 hover:text-brand-950 cursor-pointer"
           aria-label={visible ? hideLabel : showLabel}
         >
           {visible ? hideLabel : showLabel}

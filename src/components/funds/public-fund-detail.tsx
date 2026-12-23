@@ -72,7 +72,7 @@ export default function PublicFundDetail({ fundId, locale }: PublicFundDetailPro
         </p>
         <Link
           href={withLocaleHref("/funds", locale)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#006a4e] text-white text-xs font-black shadow-md"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-pitch text-white text-xs font-black shadow-md"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{isBn ? "সকল তহবিলের তালিকায় ফিরুন" : "Back to All Funds"}</span>
@@ -89,7 +89,7 @@ export default function PublicFundDetail({ fundId, locale }: PublicFundDetailPro
       <div>
         <Link
           href={withLocaleHref("/funds", locale)}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#006a4e] transition-colors group mb-3"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors group mb-3"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
           <span>{isBn ? "সকল তহবিলের তালিকায় ফিরুন" : "Back to Funds Directory"}</span>
@@ -99,10 +99,10 @@ export default function PublicFundDetail({ fundId, locale }: PublicFundDetailPro
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-[#006a4e] text-white">
+              <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-pitch text-white">
                 {fund.category}
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-[#006a4e]">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-brand-700">
                 <CheckCircle className="w-3 h-3" />
                 <span>{isBn ? "উন্মুক্ত খতিয়ান" : "Public Ledger"}</span>
               </span>
@@ -122,7 +122,7 @@ export default function PublicFundDetail({ fundId, locale }: PublicFundDetailPro
             <span className="text-[11px] font-black uppercase tracking-wider text-slate-500">
               {isBn ? "মোট সংগৃহীত অনুদান" : "Total Raised"}
             </span>
-            <div className="p-1.5 rounded-lg bg-emerald-100 text-[#006a4e] shrink-0">
+            <div className="p-1.5 rounded-lg bg-emerald-100 text-brand-700 shrink-0">
               <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
             </div>
           </div>
@@ -153,7 +153,7 @@ export default function PublicFundDetail({ fundId, locale }: PublicFundDetailPro
         </div>
 
         {/* Remaining Net Balance */}
-        <div className="col-span-2 md:col-span-1 bg-gradient-to-br from-[#006a4e] to-[#004d38] text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col justify-between">
+        <div className="col-span-2 md:col-span-1 bg-gradient-to-br from-pitch to-brand-950 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col justify-between">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[11px] font-black uppercase tracking-wider text-emerald-100">
               {isBn ? "বর্তমান স্থিতি" : "Net Balance"}
@@ -168,7 +168,7 @@ export default function PublicFundDetail({ fundId, locale }: PublicFundDetailPro
           <div className="mt-2 space-y-1">
             <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#f2b705]"
+                className="h-full rounded-full bg-gold"
                 style={{ width: `${Math.min(100, spentRatio)}%` }}
               />
             </div>
@@ -187,13 +187,13 @@ export default function PublicFundDetail({ fundId, locale }: PublicFundDetailPro
             onClick={() => setActiveTab("contributions")}
             className={`pb-3 px-2 text-xs sm:text-sm font-black transition-all border-b-2 cursor-pointer flex items-center gap-2 ${
               activeTab === "contributions"
-                ? "border-[#006a4e] text-[#006a4e]"
+                ? "border-pitch text-brand-700"
                 : "border-transparent text-slate-500 hover:text-slate-800"
             }`}
           >
             <ArrowUpRight className="w-4 h-4" />
             <span>{isBn ? "জমাকৃত অনুদানসমূহ" : "Contributions"}</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-emerald-100 text-[#006a4e] text-[10px] font-bold">
+            <span className="px-1.5 py-0.2 rounded-full bg-emerald-100 text-brand-700 text-[10px] font-bold">
               {contributions.length}
             </span>
           </button>

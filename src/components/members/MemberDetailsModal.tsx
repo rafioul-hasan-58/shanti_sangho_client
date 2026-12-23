@@ -146,7 +146,7 @@ export default function MemberDetailsModal({
 
               <div className="min-w-0 sm:pb-1">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <h2 className="font-display text-xl sm:text-2xl font-black text-[var(--text)] truncate">
+                  <h2 className="font-display text-xl sm:text-2xl font-black text-pitch truncate">
                     {member.fullName}
                   </h2>
                   {isAdminVerified(member.adminVerified) && (
@@ -165,7 +165,7 @@ export default function MemberDetailsModal({
                   {isPlayerQuota ? (
                     <PlayerQuotaBadgeIcon isBn={isBn} withLabel />
                   ) : (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border bg-emerald-50 text-[#006a4e] border-emerald-200">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border bg-emerald-50 text-brand-700 border-emerald-200">
                       {isBn ? "স্থায়ী সদস্য" : "Permanent"}
                     </span>
                   )}
@@ -230,7 +230,7 @@ export default function MemberDetailsModal({
               {member.email && (
                 <a
                   href={`mailto:${member.email}`}
-                  className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#006a4e] border border-emerald-200 text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-brand-700 border border-emerald-200 text-xs font-bold transition-colors inline-flex items-center gap-1.5"
                 >
                   <span>✉️</span>
                   <span>{isBn ? "ইমেইল পাঠান" : "Send Email"}</span>

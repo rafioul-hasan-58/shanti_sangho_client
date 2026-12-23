@@ -257,10 +257,10 @@ export default function MemberImageUploader({
                 fileInputRef.current?.click();
               }
             }}
-            className={`relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white shadow-md ring-4 ring-[#006a4e]/20 transition-all duration-200 select-none cursor-pointer flex items-center justify-center ${
+            className={`relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white shadow-md ring-4 ring-pitch/20 transition-all duration-200 select-none cursor-pointer flex items-center justify-center ${
               previewUrl
                 ? "bg-slate-100"
-                : "bg-[#f7f4ea] border-dashed border-[#006a4e]/30 hover:border-[#006a4e]"
+                : "bg-chalk border-dashed border-pitch/30 hover:border-pitch"
             } ${
               disabled || isUploading || isDeleting
                 ? "opacity-80 pointer-events-none"
@@ -276,7 +276,7 @@ export default function MemberImageUploader({
                 className="object-cover"
               />
             ) : (
-              <div className="flex flex-col items-center justify-center p-3 text-center text-[#006a4e]">
+              <div className="flex flex-col items-center justify-center p-3 text-center text-brand-700">
                 <Camera className="w-8 h-8 mb-1 opacity-80" />
                 <span className="text-[11px] font-bold leading-tight">
                   {isBn ? "ছবি দিন" : "Add Photo"}
@@ -287,8 +287,8 @@ export default function MemberImageUploader({
             {/* Loading Spinner & Progress Overlay */}
             {isUploading && (
               <div className="absolute inset-0 bg-neutral-900/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-2 text-white z-20">
-                <Loader2 className="w-7 h-7 text-[#f2b705] animate-spin mb-1.5" />
-                <span className="text-[11px] font-mono font-bold text-[#f2b705]">
+                <Loader2 className="w-7 h-7 text-gold animate-spin mb-1.5" />
+                <span className="text-[11px] font-mono font-bold text-gold">
                   {progressPercent}%
                 </span>
                 <span className="text-[10px] text-neutral-300 font-medium">
@@ -315,7 +315,7 @@ export default function MemberImageUploader({
             disabled={disabled || isUploading || isDeleting}
             aria-label={isBn ? "ছবি নির্বাচন করুন" : "Choose photo"}
             title={isBn ? "ছবি নির্বাচন করুন" : "Choose photo"}
-            className="absolute bottom-0 right-0 p-2 sm:p-2.5 rounded-full bg-[#006a4e] hover:bg-[#004d38] active:scale-95 disabled:opacity-40 text-white ring-3 ring-white shadow-md transition-transform cursor-pointer z-10"
+            className="absolute bottom-0 right-0 p-2 sm:p-2.5 rounded-full bg-pitch hover:bg-brand-950 active:scale-95 disabled:opacity-40 text-white ring-3 ring-white shadow-md transition-transform cursor-pointer z-10"
           >
             <Camera className="w-4 h-4 stroke-[2.2]" />
           </button>
@@ -328,7 +328,7 @@ export default function MemberImageUploader({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={disabled || isUploading || isDeleting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#006a4e] hover:bg-[#004d38] active:scale-95 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <UploadCloud className="w-3.5 h-3.5" />
               <span>
@@ -368,7 +368,7 @@ export default function MemberImageUploader({
         <div className="w-full mt-3">
           <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
             <div
-              className="bg-gradient-to-r from-[#006a4e] to-[#f2b705] h-full transition-all duration-200 ease-out"
+              className="bg-gradient-to-r from-pitch to-gold h-full transition-all duration-200 ease-out"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -378,7 +378,7 @@ export default function MemberImageUploader({
       {/* Success Notification */}
       {successMessage && (
         <div className="mt-3 w-full rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-emerald-800 text-xs font-semibold flex items-center gap-2 animate-fadeIn">
-          <CheckCircle2 className="w-4 h-4 text-[#006a4e] shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-brand-700 shrink-0" />
           <span>{isBn ? successMessage.bn : successMessage.en}</span>
         </div>
       )}

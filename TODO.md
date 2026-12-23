@@ -8,6 +8,7 @@
 - [x] Center sports icons in mobile columns and restore the floating chat button
 - [x] Center sports text, simplify former president profiles and refresh the landing page admin cards
 - [x] Improve Executive Committee cards and frame each portrait for mobile and desktop
+- [x] Share the dark green theme across the app and spin the club crest in navigation and the footer
 - [x] Member + admin dashboard shells, role switcher
 - [x] Login / register pages
 - [x] `dateOfBirth` field in user profile, profile settings, edit modal, and user details views

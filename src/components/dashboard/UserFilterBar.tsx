@@ -77,7 +77,7 @@ export default function UserFilterBar({
       {/* Line 1: Searchbar (Full width, placeholder truncate so it never overflows) */}
       <div className="relative w-full">
         <svg
-          className="w-4 h-4 text-[#006a4e]/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+          className="w-4 h-4 text-brand-700/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -98,7 +98,7 @@ export default function UserFilterBar({
               ? "নাম, ফোন, গ্রাম বা পেশা..."
               : "Search name, phone, village..."
           }
-          className="w-full h-10 pl-10 pr-9 rounded-xl border border-emerald-200/80 bg-emerald-50/55 text-xs sm:text-sm text-[var(--text)] placeholder:text-slate-400 placeholder:truncate focus:bg-white focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/15 outline-none transition-all"
+          className="w-full h-10 pl-10 pr-9 rounded-xl border border-emerald-200/80 bg-emerald-50/55 text-xs sm:text-sm text-pitch placeholder:text-slate-400 placeholder:truncate focus:bg-white focus:border-pitch focus:ring-2 focus:ring-pitch/15 outline-none transition-all"
         />
         {filters.search && (
           <button
@@ -247,7 +247,7 @@ export default function UserFilterBar({
           }
           className={`${
             hideStatusFilter ? "col-span-2" : "col-span-1"
-          } w-full min-w-0 sm:w-auto sm:ml-auto h-9 px-3 rounded-xl border border-emerald-200/80 bg-emerald-50/55 hover:bg-emerald-100/60 hover:border-[#006a4e]/40 text-xs font-extrabold text-[#006a4e] inline-flex items-center justify-center sm:justify-start gap-2 transition-colors cursor-pointer`}
+          } w-full min-w-0 sm:w-auto sm:ml-auto h-9 px-3 rounded-xl border border-emerald-200/80 bg-emerald-50/55 hover:bg-emerald-100/60 hover:border-pitch/40 text-xs font-extrabold text-brand-700 inline-flex items-center justify-center sm:justify-start gap-2 transition-colors cursor-pointer`}
         >
           <svg className={ICON_CLS} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />

@@ -84,7 +84,7 @@ function buildInitialState(u: ManagedUser): EditFormState {
 }
 
 const INPUT_CLASS =
-  "w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-[var(--text)] focus:bg-white focus:border-[#006a4e] outline-none transition-colors";
+  "w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-pitch focus:bg-white focus:border-pitch outline-none transition-colors";
 const LABEL_CLASS =
   "block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1";
 
@@ -194,7 +194,7 @@ export default function UserEditModal({
       >
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
-            <h4 className="text-lg font-black text-[var(--text)]">
+            <h4 className="text-lg font-black text-pitch">
               {isBn ? "সদস্যের তথ্য এডিট করুন" : "Edit Member Profile & Controls"}
             </h4>
             <p className="text-xs text-slate-500">{user.email}</p>
@@ -215,8 +215,8 @@ export default function UserEditModal({
         )}
 
         {/* Admin Controls Section */}
-        <div className="rounded-2xl bg-[#f7f4ea]/65 border border-[#006a4e]/15 p-3.5 space-y-3">
-          <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--primary)]">
+        <div className="rounded-2xl bg-chalk/65 border border-pitch/15 p-3.5 space-y-3">
+          <p className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
             {isBn ? "অ্যাডমিন কন্ট্রোল" : "Administrative Controls"}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -283,7 +283,7 @@ export default function UserEditModal({
                 type="checkbox"
                 checked={form.emailVerified}
                 onChange={(e) => setField("emailVerified", e.target.checked)}
-                className="h-4 w-4 accent-[#006a4e] rounded"
+                className="h-4 w-4 accent-pitch rounded"
               />
               <span>{isBn ? "ইমেইল ভেরিফায়েড" : "Email Verified"}</span>
             </label>
@@ -293,7 +293,7 @@ export default function UserEditModal({
                 type="checkbox"
                 checked={form.adminVerified}
                 onChange={(e) => setField("adminVerified", e.target.checked)}
-                className="h-4 w-4 accent-[#006a4e] rounded"
+                className="h-4 w-4 accent-pitch rounded"
               />
               <span>{isBn ? "অ্যাডমিন ভেরিফাইড" : "Admin Verified"}</span>
             </label>
@@ -504,7 +504,7 @@ export default function UserEditModal({
             rows={2}
             value={form.bio}
             onChange={(e) => setField("bio", e.target.value)}
-            className="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-[var(--text)] focus:bg-white focus:border-[#006a4e] outline-none transition-colors"
+            className="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-pitch focus:bg-white focus:border-pitch outline-none transition-colors"
           />
         </div>
 
@@ -520,7 +520,7 @@ export default function UserEditModal({
           <button
             type="submit"
             disabled={submitting || isUploadingPhoto}
-            className="px-5 py-2 rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-bold transition-colors disabled:opacity-60 cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-pitch hover:bg-brand-950 text-white text-xs font-bold transition-colors disabled:opacity-60 cursor-pointer"
           >
             {submitting
               ? isBn ? "সংরক্ষণ হচ্ছে..." : "Saving..."

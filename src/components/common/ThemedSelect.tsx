@@ -32,7 +32,7 @@ interface ThemedSelectProps<T extends string = string> {
 }
 
 /**
- * Theme-styled accessible dropdown (`#006a4e` primary, `#f7f4ea` cream hover)
+ * Theme-styled accessible dropdown using the shared palette
  * rendered via portal so menus never clip inside tables or modals.
  */
 export default function ThemedSelect<T extends string = string>({
@@ -136,15 +136,15 @@ export default function ThemedSelect<T extends string = string>({
   const triggerStateClass =
     variant === "form"
       ? open
-        ? "bg-white border-[#006a4e] text-slate-900 ring-2 ring-[#006a4e]/20 shadow-xs"
+        ? "bg-white border-pitch text-slate-900 ring-2 ring-pitch/20 shadow-xs"
         : isFiltered
-          ? "bg-emerald-50/80 border-[#006a4e]/40 text-[#004d38] shadow-2xs font-extrabold"
+          ? "bg-emerald-50/80 border-pitch/40 text-brand-950 shadow-2xs font-extrabold"
           : "bg-white border-slate-200 text-slate-800 hover:border-slate-300 shadow-2xs"
       : open
-        ? "bg-white border-[#006a4e] text-[#006a4e] ring-2 ring-[#006a4e]/15"
+        ? "bg-white border-pitch text-brand-700 ring-2 ring-pitch/15"
         : isFiltered
-          ? "bg-[#006a4e]/10 border-[#006a4e]/45 text-[#004d38]"
-          : "bg-emerald-50/55 border-emerald-200/80 text-[var(--text)] hover:bg-emerald-100/60 hover:border-[#006a4e]/40";
+          ? "bg-pitch/10 border-pitch/45 text-brand-950"
+          : "bg-emerald-50/55 border-emerald-200/80 text-pitch hover:bg-emerald-100/60 hover:border-pitch/40";
 
   return (
     <>
@@ -173,10 +173,10 @@ export default function ThemedSelect<T extends string = string>({
             size === "lg" ? "w-4 h-4" : "w-3.5 h-3.5"
           } ${
             open
-              ? "rotate-180 text-[#006a4e]"
+              ? "rotate-180 text-brand-700"
               : variant === "form"
                 ? "text-slate-400 group-hover:text-slate-600"
-                : "text-[#006a4e]/75"
+                : "text-brand-700/75"
           }`}
           fill="none"
           viewBox="0 0 24 24"
@@ -206,7 +206,7 @@ export default function ThemedSelect<T extends string = string>({
               maxWidth: "calc(100vw - 16px)",
               transform: coords.openUp ? "translateY(-100%)" : undefined,
             }}
-            className="z-[9999] max-h-72 overflow-y-auto rounded-2xl bg-white border border-[#006a4e]/25 shadow-xl shadow-slate-900/10 p-1.5 space-y-0.5 animate-in fade-in duration-150"
+            className="z-[9999] max-h-72 overflow-y-auto rounded-2xl bg-white border border-pitch/25 shadow-xl shadow-slate-900/10 p-1.5 space-y-0.5 animate-in fade-in duration-150"
           >
             {options.map((opt) => {
               const selected = opt.value === value;
@@ -226,8 +226,8 @@ export default function ThemedSelect<T extends string = string>({
                     opt.disabled
                       ? "opacity-40 cursor-not-allowed text-slate-400"
                       : selected
-                        ? "bg-[#006a4e] text-white shadow-2xs font-black cursor-pointer"
-                        : "text-slate-700 hover:bg-emerald-50 hover:text-[#006a4e] cursor-pointer"
+                        ? "bg-pitch text-white shadow-2xs font-black cursor-pointer"
+                        : "text-slate-700 hover:bg-emerald-50 hover:text-brand-700 cursor-pointer"
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
@@ -244,7 +244,7 @@ export default function ThemedSelect<T extends string = string>({
                   </span>
                   {selected && (
                     <svg
-                      className="w-4 h-4 shrink-0 text-[#f2b705]"
+                      className="w-4 h-4 shrink-0 text-gold"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"

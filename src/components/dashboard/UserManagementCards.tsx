@@ -34,8 +34,8 @@ interface UserManagementCardsProps {
 
 const CARD_PALETTES = [
   {
-    card: "bg-gradient-to-br from-emerald-50/95 via-white to-[#eafaf2] border-emerald-200/90",
-    bar: "from-[#006a4e] via-[#00a67e] to-emerald-400",
+    card: "bg-gradient-to-br from-emerald-50/95 via-white to-brand-50 border-emerald-200/90",
+    bar: "from-pitch via-brand-700 to-brand-400",
     ring: "ring-emerald-300/80",
     metaBox: "bg-emerald-100/45 border-emerald-200/70",
   },
@@ -48,7 +48,7 @@ function PlayerQuotaBadgeIcon({ isBn }: { isBn: boolean }) {
     <span
       title={label}
       aria-label={label}
-      className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-[#006a4e] to-[#004d38] text-[#f2b705] border border-[#f2b705]/60 shadow-2xs shrink-0"
+      className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-pitch to-brand-950 text-gold border border-gold/60 shadow-2xs shrink-0"
     >
       <svg
         viewBox="0 0 24 24"
@@ -193,7 +193,7 @@ export default function UserManagementCards({
                         setOpenMenuUserId(null);
                         onEdit(u);
                       }}
-                      className="w-full px-3 py-2 text-left font-bold text-[#006a4e] hover:bg-[#006a4e]/10 inline-flex items-center gap-2 cursor-pointer"
+                      className="w-full px-3 py-2 text-left font-bold text-brand-700 hover:bg-pitch/10 inline-flex items-center gap-2 cursor-pointer"
                     >
                       <EditActionIcon />
                       <span>{isBn ? "এডিট" : "Edit"}</span>
@@ -277,7 +277,7 @@ export default function UserManagementCards({
               </div>
 
               <div className="mt-2 flex items-center justify-center gap-1 min-w-0 max-w-full">
-                <h4 className="font-bold text-xs sm:text-sm text-[var(--text)] truncate">
+                <h4 className="font-bold text-xs sm:text-sm text-pitch truncate">
                   {u.fullName}
                 </h4>
                 {isAdminVerified(u.adminVerified) && (
@@ -317,7 +317,7 @@ export default function UserManagementCards({
                 type="button"
                 disabled={isBusy}
                 onClick={() => onApprove(u)}
-                className="w-full py-1.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white text-[11px] font-bold transition-colors disabled:opacity-45 cursor-pointer shadow-2xs"
+                className="w-full py-1.5 rounded-xl bg-pitch hover:bg-brand-950 text-white text-[11px] font-bold transition-colors disabled:opacity-45 cursor-pointer shadow-2xs"
               >
                 {isBn ? "✓ অনুমোদন" : "✓ Approve"}
               </button>

@@ -109,11 +109,11 @@ export function FundSelectDropdown({
         }}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border bg-white text-left text-sm transition-all shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#006a4e]/20 cursor-pointer disabled:bg-slate-50 disabled:cursor-not-allowed ${
+        className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border bg-white text-left text-sm transition-all shadow-2xs focus:outline-none focus:ring-2 focus:ring-pitch/20 cursor-pointer disabled:bg-slate-50 disabled:cursor-not-allowed ${
           error
             ? "border-red-300 ring-1 ring-red-200"
             : isOpen
-            ? "border-[#006a4e] ring-2 ring-[#006a4e]/20"
+            ? "border-pitch ring-2 ring-pitch/20"
             : "border-slate-200 hover:border-slate-300"
         }`}
       >
@@ -167,7 +167,7 @@ export function FundSelectDropdown({
                   placeholder={
                     isBn ? "ফান্ড সার্চ করুন..." : "Search funds..."
                   }
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#006a4e]"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-pitch"
                 />
               </div>
             </div>
@@ -193,7 +193,7 @@ export function FundSelectDropdown({
                     }}
                     className={`w-full flex items-center justify-between gap-2.5 p-2 rounded-xl text-left transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#006a4e]/10 border border-[#006a4e]/40 shadow-xs"
+                        ? "bg-pitch/10 border border-pitch/40 shadow-xs"
                         : "hover:bg-slate-50 border border-transparent"
                     }`}
                   >
@@ -210,7 +210,7 @@ export function FundSelectDropdown({
                           <span
                             className={`text-xs sm:text-sm font-bold truncate ${
                               isSelected
-                                ? "text-[#006a4e] font-black"
+                                ? "text-brand-700 font-black"
                                 : "text-slate-800"
                             }`}
                           >
@@ -232,7 +232,7 @@ export function FundSelectDropdown({
                         {formatMoney(f.remaining)}
                       </span>
                       {isSelected && (
-                        <Check className="w-4 h-4 text-[#006a4e] shrink-0" />
+                        <Check className="w-4 h-4 text-brand-700 shrink-0" />
                       )}
                     </div>
                   </button>

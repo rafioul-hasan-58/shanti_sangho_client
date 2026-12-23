@@ -72,7 +72,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 sm:space-y-12">
       {/* 1. Hero Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/90 text-[#006a4e] text-xs font-black shadow-xs">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/90 text-brand-700 text-xs font-black shadow-xs">
           <ShieldCheck className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>
             {isBn ? "স্বচ্ছতা ও আর্থিক জবাবদিহিতা" : "Transparency & Public Treasury"}
@@ -131,7 +131,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
         </div>
 
         {/* Total Remaining */}
-        <div className="col-span-2 md:col-span-1 bg-gradient-to-br from-[#006a4e] to-[#004d38] text-white rounded-2xl p-4 sm:p-6 shadow-md flex flex-col justify-between">
+        <div className="col-span-2 md:col-span-1 bg-gradient-to-br from-pitch to-brand-950 text-white rounded-2xl p-4 sm:p-6 shadow-md flex flex-col justify-between">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-emerald-100">
               {isBn ? "বর্তমান ক্লাবের স্থিতি" : "Available Reserves"}
@@ -163,7 +163,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
                   ? "তহবিলের নাম বা ক্যাটাগরি লিখে খুঁজুন..."
                   : "Search funds by name or category..."
               }
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#006a4e]/20 focus:border-[#006a4e]"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-pitch/20 focus:border-pitch"
             />
           </div>
 
@@ -173,7 +173,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
               onClick={() => setSelectedCategory("ALL")}
               className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all shrink-0 ${
                 selectedCategory === "ALL"
-                  ? "bg-[#006a4e] text-white shadow-xs"
+                  ? "bg-pitch text-white shadow-xs"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -186,7 +186,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all shrink-0 ${
                   selectedCategory === cat
-                    ? "bg-[#006a4e] text-white shadow-xs"
+                    ? "bg-pitch text-white shadow-xs"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
@@ -249,7 +249,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
 
                     {/* Fund Title */}
                     <div>
-                      <h3 className="text-base font-black text-slate-900 group-hover:text-[#006a4e] transition-colors line-clamp-2 min-h-[44px]">
+                      <h3 className="text-base font-black text-slate-900 group-hover:text-brand-700 transition-colors line-clamp-2 min-h-[44px]">
                         {fund.name}
                       </h3>
                     </div>
@@ -276,7 +276,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
                       </div>
                       <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#006a4e] transition-all"
+                          className="h-full rounded-full bg-pitch transition-all"
                           style={{ width: `${Math.min(100, spentRatio)}%` }}
                         />
                       </div>
@@ -295,7 +295,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
                     </span>
                     <Link
                       href={withLocaleHref(`/funds/${fund.id}`, locale)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] active:scale-95 text-white text-xs font-bold transition-all shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 text-white text-xs font-bold transition-all shadow-xs"
                     >
                       <span>{isBn ? "উন্মুক্ত খতিয়ান" : "View Ledger"}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -309,7 +309,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
       </div>
 
       {/* 5. Donor Call to Action */}
-      <div className="bg-gradient-to-r from-emerald-900 to-[#004d38] text-white rounded-3xl p-6 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-gradient-to-r from-brand-800 to-brand-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left max-w-xl">
           <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold">
             <HeartHandshake className="w-3.5 h-3.5" />
@@ -329,7 +329,7 @@ export default function PublicFundsDirectory({ locale }: PublicFundsDirectoryPro
 
         <Link
           href={`/${locale}#about`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#f2b705] hover:bg-[#d9a404] active:scale-95 text-slate-900 text-xs sm:text-sm font-black shadow-lg transition-all shrink-0"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gold hover:bg-[#d9a404] active:scale-95 text-slate-900 text-xs sm:text-sm font-black shadow-lg transition-all shrink-0"
         >
           <span>{isBn ? "যোগাযোগ ও বিস্তারিত" : "Contact Club Executive"}</span>
           <ArrowRight className="w-4 h-4" />

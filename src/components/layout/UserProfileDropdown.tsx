@@ -173,7 +173,7 @@ export default function UserProfileDropdown({
                 <UserAvatar
                   src={user.profileImage || user.picture}
                   name={user.name}
-                  className="h-12 w-12 ring-2 ring-[#006a4e]/15 shadow-xs"
+                  className="h-12 w-12 ring-2 ring-pitch/15 shadow-xs"
                 />
               </div>
 

@@ -102,7 +102,7 @@ export default function UserManagementTable({
             const isLastRows = idx >= users.length - 2 && users.length >= 3;
 
             return (
-              <tr key={u.id} className="hover:bg-[#f7f4ea]/45 transition-colors">
+              <tr key={u.id} className="hover:bg-chalk/45 transition-colors">
                 <td className="py-3.5 px-4">
                   <button
                     type="button"
@@ -116,7 +116,7 @@ export default function UserManagementTable({
                     />
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <p className="font-bold text-[var(--text)] truncate group-hover:text-[var(--primary)]">
+                        <p className="font-bold text-pitch truncate group-hover:text-brand-700">
                           {u.fullName}
                         </p>
                         {isAdminVerified(u.adminVerified) && <VerifiedTick isBn={isBn} />}
@@ -188,7 +188,7 @@ export default function UserManagementTable({
                         type="button"
                         disabled={isBusy}
                         onClick={() => onApprove(u)}
-                        className="px-2.5 py-1.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-bold transition-colors disabled:opacity-45 cursor-pointer shadow-2xs"
+                        className="px-2.5 py-1.5 rounded-xl bg-pitch hover:bg-brand-950 text-white text-xs font-bold transition-colors disabled:opacity-45 cursor-pointer shadow-2xs"
                       >
                         {isBn ? "✓ অনুমোদন" : "✓ Approve"}
                       </button>
@@ -207,9 +207,9 @@ export default function UserManagementTable({
                           e.stopPropagation();
                           setOpenMenuUserId((prev) => (prev === u.id ? null : u.id));
                         }}
-                        className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006a4e] ${
+                        className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pitch ${
                           isMenuOpen
-                            ? "bg-[#006a4e]/10 text-[#006a4e]"
+                            ? "bg-pitch/10 text-brand-700"
                             : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"
                         }`}
                       >
@@ -234,9 +234,9 @@ export default function UserManagementTable({
                                 setOpenMenuUserId(null);
                                 onApprove(u);
                               }}
-                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-[#006a4e] hover:bg-emerald-50 transition-colors cursor-pointer disabled:opacity-45"
+                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-brand-700 hover:bg-emerald-50 transition-colors cursor-pointer disabled:opacity-45"
                             >
-                              <Check className="w-4 h-4 text-[#006a4e] stroke-[2.4]" />
+                              <Check className="w-4 h-4 text-brand-700 stroke-[2.4]" />
                               <span>{isBn ? "অনুমোদন করুন" : "Approve"}</span>
                             </button>
                           )}
@@ -248,7 +248,7 @@ export default function UserManagementTable({
                               setOpenMenuUserId(null);
                               onView(u);
                             }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-slate-700 hover:bg-slate-100 hover:text-[#006a4e] transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-slate-700 hover:bg-slate-100 hover:text-brand-700 transition-colors cursor-pointer"
                           >
                             <ViewActionIcon className="w-4 h-4 text-slate-500" />
                             <span>{isBn ? "বিস্তারিত দেখুন" : "View Details"}</span>
@@ -261,9 +261,9 @@ export default function UserManagementTable({
                               setOpenMenuUserId(null);
                               onEdit(u);
                             }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-[#006a4e] hover:bg-[#006a4e]/10 transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-brand-700 hover:bg-pitch/10 transition-colors cursor-pointer"
                           >
-                            <EditActionIcon className="w-4 h-4 text-[#006a4e]" />
+                            <EditActionIcon className="w-4 h-4 text-brand-700" />
                             <span>{isBn ? "এডিট করুন" : "Edit Member"}</span>
                           </button>
 

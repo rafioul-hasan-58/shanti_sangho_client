@@ -127,7 +127,7 @@ export default function UserDetailsModal({
             />
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h4 className="text-lg font-black text-[var(--text)] truncate">
+                <h4 className="text-lg font-black text-pitch truncate">
                   {freshUser.fullName}
                 </h4>
                 {isAdminVerified(freshUser.adminVerified) && (
@@ -164,7 +164,7 @@ export default function UserDetailsModal({
         </div>
 
         {loading && (
-          <p className="text-xs font-semibold text-[#006a4e] animate-pulse">
+          <p className="text-xs font-semibold text-brand-700 animate-pulse">
             {isBn ? "সার্ভার থেকে সর্বশেষ তথ্য লোড হচ্ছে..." : "Refreshing latest profile from server..."}
           </p>
         )}
@@ -210,7 +210,7 @@ export default function UserDetailsModal({
         {/* Info Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {infoRows.map((row) => (
-            <div key={row.label} className="rounded-2xl bg-[#f7f4ea]/60 px-3.5 py-2.5 border border-slate-100">
+            <div key={row.label} className="rounded-2xl bg-chalk/60 px-3.5 py-2.5 border border-slate-100">
               <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
                 {row.label}
               </p>
@@ -247,7 +247,7 @@ export default function UserDetailsModal({
           <button
             type="button"
             onClick={() => onEdit(freshUser)}
-            className="px-4 py-2 rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-pitch hover:bg-brand-950 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <EditActionIcon />
             <span>{isBn ? "তথ্য এডিট করুন" : "Edit Member"}</span>

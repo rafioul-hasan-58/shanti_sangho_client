@@ -384,7 +384,7 @@ export function ImageUploader({
 
       {/* Label */}
       {label && (
-        <span className="block text-xs sm:text-sm font-semibold text-[#12231d] mb-2 leading-relaxed">
+        <span className="block text-xs sm:text-sm font-semibold text-pitch mb-2 leading-relaxed">
           {label}
         </span>
       )}
@@ -408,12 +408,12 @@ export function ImageUploader({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`group relative w-48 sm:w-56 ${aspectRatio === 1 ? "aspect-square" : "aspect-[4/5]"} rounded-2xl overflow-hidden cursor-pointer select-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705] ${
+        className={`group relative w-48 sm:w-56 ${aspectRatio === 1 ? "aspect-square" : "aspect-[4/5]"} rounded-2xl overflow-hidden cursor-pointer select-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
           isDragging
-            ? "border-2 border-[#006a4e] bg-[#006a4e]/10 ring-4 ring-[#006a4e]/20 scale-[1.02]"
+            ? "border-2 border-pitch bg-pitch/10 ring-4 ring-pitch/20 scale-[1.02]"
             : imageUrl
-            ? "border-2 border-stone-200/90 shadow-md bg-stone-100 hover:border-[#006a4e]/60"
-            : "border-2 border-dashed border-[#006a4e]/40 bg-[#f7f4ea] hover:border-[#006a4e] hover:bg-[#006a4e]/5 shadow-sm"
+            ? "border-2 border-stone-200/90 shadow-md bg-stone-100 hover:border-pitch/60"
+            : "border-2 border-dashed border-pitch/40 bg-chalk hover:border-pitch hover:bg-pitch/5 shadow-sm"
         } ${disabled || isBusy ? "opacity-75 cursor-not-allowed pointer-events-none" : ""}`}
       >
         {/* State A: Current Image Loaded */}
@@ -437,9 +437,9 @@ export function ImageUploader({
                   fileInputRef.current?.click();
                 }}
                 disabled={disabled || isBusy}
-                className="w-full py-1.5 px-3 bg-white/95 hover:bg-white text-[#12231d] text-xs font-semibold rounded-lg shadow-sm flex items-center justify-center gap-1.5 transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+                className="w-full py-1.5 px-3 bg-white/95 hover:bg-white text-pitch text-xs font-semibold rounded-lg shadow-sm flex items-center justify-center gap-1.5 transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
-                <Camera className="w-3.5 h-3.5 text-[#006a4e]" />
+                <Camera className="w-3.5 h-3.5 text-brand-700" />
                 <span>পরিবর্তন / Change</span>
               </button>
 
@@ -447,7 +447,7 @@ export function ImageUploader({
                 type="button"
                 onClick={handleRemovePhoto}
                 disabled={disabled || isBusy}
-                className="w-full py-1.5 px-3 bg-[#f42a41] hover:bg-[#d61e33] text-white text-xs font-semibold rounded-lg shadow-sm flex items-center justify-center gap-1.5 transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+                className="w-full py-1.5 px-3 bg-[#f42a41] hover:bg-[#d61e33] text-white text-xs font-semibold rounded-lg shadow-sm flex items-center justify-center gap-1.5 transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>মুছুন / Remove</span>
@@ -457,11 +457,11 @@ export function ImageUploader({
         ) : (
           /* State B: Empty State (Upload Box) */
           <div className="flex flex-col items-center justify-center w-full h-full p-4 text-center">
-            <div className="w-14 h-14 rounded-full bg-[#006a4e]/10 group-hover:bg-[#006a4e]/20 flex items-center justify-center text-[#006a4e] mb-3 transition-colors duration-150">
+            <div className="w-14 h-14 rounded-full bg-pitch/10 group-hover:bg-pitch/20 flex items-center justify-center text-brand-700 mb-3 transition-colors duration-150">
               <Camera className="w-7 h-7" />
             </div>
 
-            <p className="text-xs sm:text-sm font-semibold text-[#12231d] leading-relaxed mb-1">
+            <p className="text-xs sm:text-sm font-semibold text-pitch leading-relaxed mb-1">
               ছবি আপলোড করুন
             </p>
             <p className="text-[11px] sm:text-xs text-neutral-500 mb-2">
@@ -469,7 +469,7 @@ export function ImageUploader({
             </p>
 
             <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-neutral-400 font-medium">
-              <UploadCloud className="w-3 h-3 text-[#00a67e]" />
+              <UploadCloud className="w-3 h-3 text-brand-600" />
               JPG, PNG, WebP (Max 10MB)
             </span>
           </div>
@@ -478,9 +478,9 @@ export function ImageUploader({
         {/* Processing / Progress Overlay */}
         {isBusy && (
           <div className="absolute inset-0 bg-neutral-900/85 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-white z-30">
-            <div className="w-10 h-10 rounded-full border-2 border-[#f2b705] border-t-transparent animate-spin mb-3" />
+            <div className="w-10 h-10 rounded-full border-2 border-gold border-t-transparent animate-spin mb-3" />
 
-            <p className="text-xs font-semibold text-center leading-relaxed mb-0.5 text-[#f7f4ea]">
+            <p className="text-xs font-semibold text-center leading-relaxed mb-0.5 text-chalk">
               {status.messageBn}
             </p>
             <p className="text-[10px] text-neutral-300 text-center mb-3">
@@ -490,11 +490,11 @@ export function ImageUploader({
             {/* Visual Progress Bar */}
             <div className="w-full bg-neutral-700/80 rounded-full h-1.5 overflow-hidden mb-1.5">
               <div
-                className="bg-gradient-to-r from-[#00a67e] via-[#f2b705] to-[#00a67e] h-1.5 transition-all duration-300 ease-out"
+                className="bg-gradient-to-r from-brand-600 via-gold to-brand-600 h-1.5 transition-all duration-300 ease-out"
                 style={{ width: `${Math.max(8, status.progressPercent)}%` }}
               />
             </div>
-            <span className="text-[11px] font-mono text-[#f2b705]">
+            <span className="text-[11px] font-mono text-gold">
               {status.progressPercent}%
             </span>
           </div>
@@ -508,9 +508,9 @@ export function ImageUploader({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={disabled}
-            className="flex-1 py-1.5 px-2 bg-stone-100 border border-stone-300 hover:bg-stone-200 text-[#12231d] text-xs font-medium rounded-lg flex items-center justify-center gap-1 transition-colors leading-relaxed"
+            className="flex-1 py-1.5 px-2 bg-stone-100 border border-stone-300 hover:bg-stone-200 text-pitch text-xs font-medium rounded-lg flex items-center justify-center gap-1 transition-colors leading-relaxed"
           >
-            <Camera className="w-3.5 h-3.5 text-[#006a4e]" />
+            <Camera className="w-3.5 h-3.5 text-brand-700" />
             <span>পরিবর্তন</span>
           </button>
           <button
@@ -528,9 +528,9 @@ export function ImageUploader({
       {/* Optimization Size Badge ("Optimized: 2.8 MB → 142 KB") */}
       {optimizationSummary && (
         <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-medium animate-fadeIn">
-          <Sparkles className="w-3.5 h-3.5 text-[#006a4e]" />
+          <Sparkles className="w-3.5 h-3.5 text-brand-700" />
           <span>{optimizationSummary}</span>
-          <CheckCircle2 className="w-3 h-3 text-[#00a67e]" />
+          <CheckCircle2 className="w-3 h-3 text-brand-600" />
         </div>
       )}
 
@@ -554,7 +554,7 @@ export function ImageUploader({
               type="button"
               onClick={handleRetry}
               disabled={isBusy}
-              className="inline-flex items-center gap-1 px-3 py-1 bg-[#f42a41] hover:bg-[#d61e33] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+              className="inline-flex items-center gap-1 px-3 py-1 bg-[#f42a41] hover:bg-[#d61e33] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <RefreshCw className="w-3 h-3" />
               <span>পুনরায় চেষ্টা করুন / Retry</span>

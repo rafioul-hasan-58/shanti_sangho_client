@@ -48,7 +48,7 @@ export function AllFundsPageClient({ locale }: AllFundsPageClientProps) {
       <div>
         <Link
           href={withLocaleHref("/admin/finance", locale)}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#006a4e] transition-colors group cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors group cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
           <span>
@@ -60,7 +60,7 @@ export function AllFundsPageClient({ locale }: AllFundsPageClientProps) {
       {/* 2. Page Header with Title and Single Add Fund Action */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 sm:p-3 rounded-2xl bg-[#006a4e] text-white shadow-xs shrink-0">
+          <div className="p-2.5 sm:p-3 rounded-2xl bg-pitch text-white shadow-xs shrink-0">
             <FolderTree className="w-6 h-6 stroke-[2.2]" />
           </div>
           <div>
@@ -68,7 +68,7 @@ export function AllFundsPageClient({ locale }: AllFundsPageClientProps) {
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">
                 {isBn ? "ক্লাবের সকল ফান্ড" : "All Club Funds"}
               </h1>
-              <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100/90 text-[#006a4e]">
+              <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100/90 text-brand-700">
                 {funds.length}
               </span>
             </div>
@@ -85,7 +85,7 @@ export function AllFundsPageClient({ locale }: AllFundsPageClientProps) {
           <button
             type="button"
             onClick={() => setFundDialogOpen(true)}
-            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-[#006a4e] hover:bg-[#00543e] active:scale-95 text-white text-xs sm:text-sm font-black shadow-md shadow-[#006a4e]/20 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 text-white text-xs sm:text-sm font-black shadow-md shadow-pitch/20 transition-all cursor-pointer"
           >
             <FolderPlus className="w-4 h-4 shrink-0 stroke-[2.2]" />
             <span>{isBn ? "নতুন ফান্ড তৈরি করুন" : "Create New Fund"}</span>
@@ -97,7 +97,7 @@ export function AllFundsPageClient({ locale }: AllFundsPageClientProps) {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
         {/* Card 1: Total Funds (Teal/Emerald Gradient) */}
         <div className="col-span-1 rounded-2xl border border-teal-200/90 bg-gradient-to-br from-teal-50/95 via-white to-emerald-50/70 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
-          <div className="h-1.5 w-full bg-gradient-to-r from-teal-600 via-[#006a4e] to-emerald-400" />
+          <div className="h-1.5 w-full bg-gradient-to-r from-brand-950 via-pitch to-brand-600" />
           <div className="p-3 sm:p-5 flex flex-col justify-between flex-1">
             <div className="flex items-center justify-between gap-1.5 mb-1.5 sm:mb-2">
               <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-teal-800 truncate">
@@ -123,18 +123,18 @@ export function AllFundsPageClient({ locale }: AllFundsPageClientProps) {
 
         {/* Card 2: Total Raised (Emerald Gradient) */}
         <div className="col-span-1 rounded-2xl border border-emerald-300 bg-gradient-to-br from-emerald-50/95 via-white to-emerald-100/50 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
-          <div className="h-1.5 w-full bg-gradient-to-r from-[#004d38] via-[#006a4e] to-emerald-400" />
+          <div className="h-1.5 w-full bg-gradient-to-r from-brand-950 via-pitch to-brand-600" />
           <div className="p-3 sm:p-5 flex flex-col justify-between flex-1">
             <div className="flex items-center justify-between gap-1.5 mb-1.5 sm:mb-2">
-              <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#004d38] truncate">
+              <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-brand-950 truncate">
                 {isBn ? "মোট সংগৃহীত" : "Total Raised"}
               </span>
-              <div className="p-1.5 sm:p-2 rounded-xl bg-gradient-to-tr from-[#006a4e] to-emerald-500 text-white shadow-md shadow-emerald-700/20 flex items-center justify-center shrink-0">
+              <div className="p-1.5 sm:p-2 rounded-xl bg-gradient-to-tr from-pitch to-brand-600 text-white shadow-md shadow-emerald-700/20 flex items-center justify-center shrink-0">
                 <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.4]" />
               </div>
             </div>
             <div className="flex items-baseline gap-0.5 my-0.5 sm:my-1">
-              <span className="text-base sm:text-2xl md:text-3xl font-black text-[#006a4e] tracking-tight tabular-nums truncate">
+              <span className="text-base sm:text-2xl md:text-3xl font-black text-brand-700 tracking-tight tabular-nums truncate">
                 + {formatMoney(totalRaised)}
               </span>
             </div>
@@ -146,13 +146,13 @@ export function AllFundsPageClient({ locale }: AllFundsPageClientProps) {
 
         {/* Card 3: Net Remaining (Gold/Amber/Emerald Gradient - Full width on mobile second row) */}
         <div className="col-span-2 md:col-span-1 rounded-2xl border border-amber-300/90 bg-gradient-to-br from-[#fbf8ee] via-white to-emerald-50/70 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
-          <div className="h-1.5 w-full bg-gradient-to-r from-[#f2b705] via-amber-500 to-[#006a4e]" />
+          <div className="h-1.5 w-full bg-gradient-to-r from-gold via-amber-500 to-pitch" />
           <div className="p-3 sm:p-5 flex flex-col justify-between flex-1">
             <div className="flex items-center justify-between gap-1.5 mb-1.5 sm:mb-2">
               <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-amber-900 truncate">
                 {isBn ? "বর্তমান স্থিতি" : "Net Balance"}
               </span>
-              <div className="p-1.5 sm:p-2 rounded-xl bg-gradient-to-tr from-[#f2b705] to-amber-500 text-[#12231d] shadow-md shadow-amber-600/20 flex items-center justify-center shrink-0">
+              <div className="p-1.5 sm:p-2 rounded-xl bg-gradient-to-tr from-gold to-amber-500 text-pitch shadow-md shadow-amber-600/20 flex items-center justify-center shrink-0">
                 <Wallet className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.4]" />
               </div>
             </div>

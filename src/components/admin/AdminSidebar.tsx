@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import SpinningLogo from "@/components/layout/SpinningLogo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
@@ -66,9 +66,9 @@ export default function AdminSidebar({ locale }: AdminSidebarProps) {
     <aside
       style={{
         background:
-          "linear-gradient(180deg, #004d38 0%, #006a4e 60%, #00a67e 100%)",
+          "linear-gradient(180deg, var(--primary-dark), var(--primary) 60%, var(--primary-light))",
       }}
-      className={`hidden md:flex flex-col justify-between shrink-0 sticky top-0 h-screen text-[#f7f4ea] border-r border-[#004d38]/40 shadow-xl transition-[width] duration-300 z-30 ${
+      className={`hidden md:flex flex-col justify-between shrink-0 sticky top-0 h-screen text-chalk border-r border-brand-950/40 shadow-xl transition-[width] duration-300 z-30 ${
         collapsed ? "w-20" : "w-64"
       }`}
     >
@@ -81,22 +81,15 @@ export default function AdminSidebar({ locale }: AdminSidebarProps) {
         >
           <Link
             href={withLocaleHref("/admin/dashboard", locale)}
-            className="flex items-center gap-2.5 min-w-0 rounded-xl focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="flex items-center gap-2.5 min-w-0 rounded-xl focus-visible:ring-2 focus-visible:ring-gold"
           >
-            <div className="relative h-9 w-9 shrink-0 rounded-xl bg-white/15 border border-[#f2b705]/40 p-1 flex items-center justify-center">
-              <Image
-                src="/logo.png"
-                alt={ADMIN_UI_COPY.brandEn}
-                fill
-                className="object-contain p-1"
-              />
-            </div>
+            <SpinningLogo className="h-9 w-9" alt={collapsed ? (isBn ? ADMIN_UI_COPY.brandBn : ADMIN_UI_COPY.brandEn) : ""} />
             {!collapsed && (
               <div className="min-w-0">
                 <p className="text-sm font-black text-white truncate leading-relaxed">
                   {isBn ? ADMIN_UI_COPY.brandBn : ADMIN_UI_COPY.brandEn}
                 </p>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#f2b705] truncate">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-gold truncate">
                   {isBn ? ADMIN_UI_COPY.portalBn : ADMIN_UI_COPY.portalEn}
                 </p>
               </div>
@@ -111,7 +104,7 @@ export default function AdminSidebar({ locale }: AdminSidebarProps) {
                 ? isBn ? ADMIN_UI_COPY.expandLabelBn : ADMIN_UI_COPY.expandLabelEn
                 : isBn ? ADMIN_UI_COPY.collapseLabelBn : ADMIN_UI_COPY.collapseLabelEn
             }
-            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#f7f4ea] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-chalk transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-gold"
           >
             <svg
               aria-hidden="true"
@@ -174,11 +167,11 @@ export default function AdminSidebar({ locale }: AdminSidebarProps) {
           }
           className={`flex items-center ${
             collapsed ? "justify-center px-2" : "justify-center gap-2 px-3"
-          } py-2 rounded-xl bg-black/15 hover:bg-white/15 text-xs font-bold text-[#f7f4ea] transition-colors focus-visible:ring-2 focus-visible:ring-[#f2b705]`}
+          } py-2 rounded-xl bg-black/15 hover:bg-white/15 text-xs font-bold text-chalk transition-colors focus-visible:ring-2 focus-visible:ring-gold`}
         >
           <svg
             aria-hidden="true"
-            className="w-4 h-4 shrink-0 text-[#f2b705]"
+            className="w-4 h-4 shrink-0 text-gold"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"

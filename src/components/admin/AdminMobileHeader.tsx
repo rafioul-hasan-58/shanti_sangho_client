@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import SpinningLogo from "@/components/layout/SpinningLogo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -90,20 +91,13 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
   return (
     <>
       {/* 1. Mobile Top Header Bar (< md) */}
-      <header className="md:hidden sticky top-0 z-30 bg-[#006a4e] border-b border-white/20 px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-md">
+      <header className="md:hidden sticky top-0 z-30 bg-pitch border-b border-white/20 px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-md">
         {/* Brand & Portal Title */}
         <Link
           href={withLocaleHref("/admin/dashboard", locale)}
-          className="flex items-center gap-2.5 min-w-0 focus-visible:ring-2 focus-visible:ring-[#f2b705] rounded-xl"
+          className="flex items-center gap-2.5 min-w-0 focus-visible:ring-2 focus-visible:ring-gold rounded-xl"
         >
-          <div className="relative h-8 w-8 shrink-0 rounded-xl bg-[#e8f5ef] border border-[#c2e2d0] p-1 flex items-center justify-center shadow-xs">
-            <Image
-              src="/logo.png"
-              alt={ADMIN_UI_COPY.brandEn}
-              fill
-              className="object-contain p-0.5"
-            />
-          </div>
+          <SpinningLogo className="h-8 w-8" />
           <div className="min-w-0 text-left">
             <p className="text-xs font-black text-white truncate leading-tight">
               {isBn ? ADMIN_UI_COPY.brandBn : ADMIN_UI_COPY.brandEn}
@@ -127,7 +121,7 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label={isBn ? "মেনু খুলুন" : "Open navigation menu"}
-            className="p-2 rounded-xl text-white hover:bg-white/15 active:bg-white/20 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="p-2 rounded-xl text-white hover:bg-white/15 active:bg-white/20 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-gold"
           >
             <Menu className="w-5 h-5 stroke-[2.2]" />
           </button>
@@ -152,20 +146,13 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
             className="relative z-10 w-[84vw] max-w-[320px] bg-white h-full shadow-2xl flex flex-col justify-between overflow-hidden animate-slideInLeft"
           >
             {/* Drawer Header (Matching Green Theme) */}
-            <div className="p-4 border-b border-white/20 bg-[#006a4e] flex items-center justify-between shadow-xs">
+            <div className="p-4 border-b border-white/20 bg-pitch flex items-center justify-between shadow-xs">
               <Link
                 href={withLocaleHref("/admin/dashboard", locale)}
                 onClick={() => setDrawerOpen(false)}
                 className="flex items-center gap-2.5 min-w-0"
               >
-                <div className="relative h-9 w-9 shrink-0 rounded-xl bg-[#e8f5ef] border border-[#c2e2d0] p-1 flex items-center justify-center shadow-xs">
-                  <Image
-                    src="/logo.png"
-                    alt={ADMIN_UI_COPY.brandEn}
-                    fill
-                    className="object-contain p-0.5"
-                  />
-                </div>
+                <SpinningLogo className="h-9 w-9" />
                 <div className="min-w-0">
                   <h2 className="text-sm font-black text-white leading-tight truncate">
                     {isBn ? "সাভারচালা শান্তি সংঘ" : ADMIN_UI_COPY.brandEn}
@@ -190,7 +177,7 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
             {/* User Profile Card (if authenticated) */}
             {user && (
               <div className="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-[#006a4e] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden shadow-2xs">
+                <div className="w-9 h-9 rounded-full bg-pitch text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden shadow-2xs">
                   {user.profileImage ? (
                     <Image
                       src={user.profileImage}
@@ -209,7 +196,7 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
                     {user.name || "Admin Member"}
                   </p>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="inline-block px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-[#006a4e]/10 text-[#006a4e]">
+                    <span className="inline-block px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-pitch/10 text-brand-700">
                       {user.role || "ADMIN"}
                     </span>
                     <span className="text-[10px] text-slate-400 truncate">
@@ -245,12 +232,12 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
                             onClick={() => toggleGroup(group.id)}
                             className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                               hasActiveChild
-                                ? "bg-[#006a4e]/10 text-[#006a4e]"
+                                ? "bg-pitch/10 text-brand-700"
                                 : "text-slate-700 hover:bg-slate-100"
                             }`}
                           >
                             <span className="flex items-center gap-2.5 min-w-0">
-                              <Icon className="w-4 h-4 shrink-0 text-[#006a4e]" />
+                              <Icon className="w-4 h-4 shrink-0 text-brand-700" />
                               <span className="truncate">
                                 {isBn ? group.labelBn : group.labelEn}
                               </span>
@@ -275,7 +262,7 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
                                     onClick={() => setDrawerOpen(false)}
                                     className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                                       active
-                                        ? "bg-[#006a4e] text-white font-bold shadow-xs"
+                                        ? "bg-pitch text-white font-bold shadow-xs"
                                         : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                                     }`}
                                   >
@@ -286,7 +273,7 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
                                       <span
                                         className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
                                           active
-                                            ? "bg-[#f2b705] text-slate-900"
+                                            ? "bg-gold text-slate-900"
                                             : "bg-amber-100 text-amber-800"
                                         }`}
                                       >
@@ -326,11 +313,11 @@ export default function AdminMobileHeader({ locale }: AdminMobileHeaderProps) {
                           onClick={() => setDrawerOpen(false)}
                           className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                             active
-                              ? "bg-[#006a4e] text-white shadow-xs font-black"
+                              ? "bg-pitch text-white shadow-xs font-black"
                               : "text-slate-700 hover:bg-slate-100"
                           }`}
                         >
-                          <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#f2b705]" : "text-[#006a4e]"}`} />
+                          <Icon className={`w-4 h-4 shrink-0 ${active ? "text-gold" : "text-brand-700"}`} />
                           <span className="truncate">
                             {isBn ? item.labelBn : item.labelEn}
                           </span>

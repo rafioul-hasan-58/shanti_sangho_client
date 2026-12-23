@@ -92,18 +92,18 @@ export function MemberCombobox({
         }}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl border bg-white text-left text-sm transition-all shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006a4e] cursor-pointer disabled:bg-slate-50 disabled:cursor-not-allowed ${
+        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl border bg-white text-left text-sm transition-all shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pitch cursor-pointer disabled:bg-slate-50 disabled:cursor-not-allowed ${
           error
             ? "border-red-300 ring-1 ring-red-200"
             : isOpen
-            ? "border-[#006a4e] ring-2 ring-[#006a4e]/20"
+            ? "border-pitch ring-2 ring-pitch/20"
             : "border-slate-200 hover:border-slate-300"
         }`}
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
           {selectedMember ? (
             <>
-              <div className="relative w-6 h-6 rounded-full bg-[#006a4e]/10 text-[#006a4e] flex items-center justify-center overflow-hidden shrink-0 font-bold text-xs">
+              <div className="relative w-6 h-6 rounded-full bg-pitch/10 text-brand-700 flex items-center justify-center overflow-hidden shrink-0 font-bold text-xs">
                 {selectedMember.avatar ? (
                   <Image
                     src={selectedMember.avatar}
@@ -164,7 +164,7 @@ export function MemberCombobox({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={isBn ? "নাম বা ফোন লিখে খুঁজুন..." : "Type name or phone..."}
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#006a4e] focus:ring-1 focus:ring-[#006a4e]"
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-pitch focus:ring-1 focus:ring-pitch"
               />
             </div>
           </div>
@@ -191,12 +191,12 @@ export function MemberCombobox({
                     onClick={() => handleSelect(member)}
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
                       isSelected
-                        ? "bg-[#EEF8F1] text-[#006a4e] font-bold"
+                        ? "bg-brand-50 text-brand-700 font-bold"
                         : "hover:bg-slate-50 text-slate-700"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="relative w-7 h-7 rounded-full bg-[#006a4e]/10 text-[#006a4e] flex items-center justify-center overflow-hidden shrink-0 font-bold text-xs">
+                      <div className="relative w-7 h-7 rounded-full bg-pitch/10 text-brand-700 flex items-center justify-center overflow-hidden shrink-0 font-bold text-xs">
                         {member.avatar ? (
                           <Image
                             src={member.avatar}
@@ -217,7 +217,7 @@ export function MemberCombobox({
                         </div>
                       </div>
                     </div>
-                    {isSelected && <Check className="w-4 h-4 text-[#006a4e] shrink-0" />}
+                    {isSelected && <Check className="w-4 h-4 text-brand-700 shrink-0" />}
                   </button>
                 );
               })

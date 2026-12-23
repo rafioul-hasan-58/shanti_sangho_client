@@ -123,7 +123,7 @@ export function FundsManagementTable({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isBn ? "ফান্ডের নাম দিয়ে খুঁজুন..." : "Search funds by name..."}
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#006a4e]/20 focus:border-[#006a4e]"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-pitch/20 focus:border-pitch"
             />
           </div>
 
@@ -172,7 +172,7 @@ export function FundsManagementTable({
           <button
             type="button"
             onClick={onAddFundClick}
-            className="sm:hidden inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] active:scale-95 text-white text-xs font-bold shadow-xs transition-all cursor-pointer shrink-0"
+            className="sm:hidden inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 text-white text-xs font-bold shadow-xs transition-all cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>{isBn ? "নতুন ফান্ড" : "New Fund"}</span>
@@ -198,7 +198,7 @@ export function FundsManagementTable({
           <button
             type="button"
             onClick={() => refetch()}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#006a4e] text-white text-xs font-bold cursor-pointer"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-pitch text-white text-xs font-bold cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>{isBn ? "পুনরায় চেষ্টা" : "Retry"}</span>
@@ -234,7 +234,7 @@ export function FundsManagementTable({
               <div className="flex flex-wrap items-center gap-2 text-slate-600">
                 <p className="font-medium text-[11px] sm:text-xs">
                   {isBn ? "দেখানো হচ্ছে " : "Showing "}
-                  <span className="font-black text-[#006a4e]">
+                  <span className="font-black text-brand-700">
                     {startIndex} - {endIndex}
                   </span>
                   {isBn ? " / মোট " : " of "}
@@ -283,7 +283,7 @@ export function FundsManagementTable({
                     type="button"
                     disabled={!hasPreviousPage}
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    className="h-8 px-2.5 rounded-xl border border-emerald-200/80 bg-white hover:bg-emerald-50 hover:border-[#006a4e]/35 text-slate-700 font-bold inline-flex items-center gap-1 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer text-xs"
+                    className="h-8 px-2.5 rounded-xl border border-emerald-200/80 bg-white hover:bg-emerald-50 hover:border-pitch/35 text-slate-700 font-bold inline-flex items-center gap-1 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer text-xs"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">{isBn ? "পূর্ববর্তী" : "Prev"}</span>
@@ -306,8 +306,8 @@ export function FundsManagementTable({
                         aria-current={item === currentPage ? "page" : undefined}
                         className={`h-8 min-w-[32px] px-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
                           item === currentPage
-                            ? "bg-[#006a4e] text-white shadow-xs shadow-[#006a4e]/25"
-                            : "bg-white border border-emerald-200/80 text-slate-700 hover:bg-emerald-50 hover:border-[#006a4e]/35 hover:text-[#006a4e]"
+                            ? "bg-pitch text-white shadow-xs shadow-pitch/25"
+                            : "bg-white border border-emerald-200/80 text-slate-700 hover:bg-emerald-50 hover:border-pitch/35 hover:text-brand-700"
                         }`}
                       >
                         {item}
@@ -320,7 +320,7 @@ export function FundsManagementTable({
                     type="button"
                     disabled={!hasNextPage}
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                    className="h-8 px-2.5 rounded-xl border border-emerald-200/80 bg-white hover:bg-emerald-50 hover:border-[#006a4e]/35 text-slate-700 font-bold inline-flex items-center gap-1 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer text-xs"
+                    className="h-8 px-2.5 rounded-xl border border-emerald-200/80 bg-white hover:bg-emerald-50 hover:border-pitch/35 text-slate-700 font-bold inline-flex items-center gap-1 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer text-xs"
                   >
                     <span className="hidden sm:inline">{isBn ? "পরবর্তী" : "Next"}</span>
                     <ChevronRight className="w-3.5 h-3.5" />

@@ -21,7 +21,7 @@ interface NavItemGroupProps {
 
 function CookingPill({ isBn }: { isBn: boolean }) {
   return (
-    <span className="shrink-0 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#f2b705]/20 border border-[#f2b705]/50 text-[#f2b705] text-[10px] font-extrabold leading-relaxed">
+    <span className="shrink-0 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 text-gold text-[10px] font-extrabold leading-relaxed">
       <span aria-hidden="true">🍳</span>
       <span>{isBn ? ADMIN_UI_COPY.soonBadgeBn : ADMIN_UI_COPY.soonBadgeEn}</span>
     </span>
@@ -67,16 +67,16 @@ export default function NavItemGroup({
         title={collapsed ? label : undefined}
         className={`relative group flex items-center ${
           collapsed ? "justify-center px-2" : "justify-between px-3.5"
-        } py-2.5 rounded-xl text-sm transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#f2b705] ${
+        } py-2.5 rounded-xl text-sm transition-all duration-200 focus-visible:ring-2 focus-visible:ring-gold ${
           isActive
             ? "bg-white/10 text-white font-bold shadow-2xs"
-            : "text-[#f7f4ea]/90 font-medium hover:bg-white/10 hover:text-white"
+            : "text-chalk/90 font-medium hover:bg-white/10 hover:text-white"
         }`}
       >
         {isActive && (
           <span
             aria-hidden="true"
-            className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#f2b705]"
+            className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-gold"
           />
         )}
 
@@ -84,8 +84,8 @@ export default function NavItemGroup({
           <Icon
             className={`w-5 h-5 shrink-0 transition-colors ${
               isActive
-                ? "text-[#f2b705]"
-                : "text-[#f7f4ea]/85 group-hover:text-white"
+                ? "text-gold"
+                : "text-chalk/85 group-hover:text-white"
             }`}
           />
           {!collapsed && (
@@ -120,16 +120,16 @@ export default function NavItemGroup({
         title={collapsed ? label : undefined}
         className={`relative w-full group flex items-center ${
           collapsed ? "justify-center px-2" : "justify-between px-3.5"
-        } py-2.5 rounded-xl text-sm transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#f2b705] ${
+        } py-2.5 rounded-xl text-sm transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-gold ${
           isActive
             ? "bg-white/10 text-white font-bold"
-            : "text-[#f7f4ea]/90 font-medium hover:bg-white/10 hover:text-white"
+            : "text-chalk/90 font-medium hover:bg-white/10 hover:text-white"
         }`}
       >
         {isActive && (
           <span
             aria-hidden="true"
-            className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#f2b705]"
+            className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-gold"
           />
         )}
 
@@ -137,8 +137,8 @@ export default function NavItemGroup({
           <Icon
             className={`w-5 h-5 shrink-0 transition-colors ${
               isActive
-                ? "text-[#f2b705]"
-                : "text-[#f7f4ea]/85 group-hover:text-white"
+                ? "text-gold"
+                : "text-chalk/85 group-hover:text-white"
             }`}
           />
           {!collapsed && (
@@ -151,7 +151,7 @@ export default function NavItemGroup({
             aria-hidden="true"
             className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
               isOpen ? "rotate-180" : ""
-            } ${isActive ? "text-[#f2b705]" : "text-[#f7f4ea]/70"}`}
+            } ${isActive ? "text-gold" : "text-chalk/70"}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -183,10 +183,10 @@ export default function NavItemGroup({
                     key={child.href}
                     href={withLocaleHref(child.href, locale)}
                     aria-current={childActive ? "page" : undefined}
-                    className={`relative flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-all duration-150 focus-visible:ring-2 focus-visible:ring-[#f2b705] ${
+                    className={`relative flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-all duration-150 focus-visible:ring-2 focus-visible:ring-gold ${
                       childActive
-                        ? "bg-white/15 text-[#f2b705] font-bold"
-                        : "text-[#f7f4ea]/85 hover:bg-white/10 hover:text-white font-medium"
+                        ? "bg-white/15 text-gold font-bold"
+                        : "text-chalk/85 hover:bg-white/10 hover:text-white font-medium"
                     }`}
                   >
                     <span className="truncate leading-relaxed">
@@ -205,9 +205,9 @@ export default function NavItemGroup({
       {collapsed && flyoutOpen && (
         <div
           role="menu"
-          className="absolute left-full top-0 ml-2 z-50 w-60 rounded-2xl bg-[#004d38] border border-[#f2b705]/30 shadow-2xl p-2 space-y-1 text-white"
+          className="absolute left-full top-0 ml-2 z-50 w-60 rounded-2xl bg-brand-950 border border-gold/30 shadow-2xl p-2 space-y-1 text-white"
         >
-          <div className="px-3 py-1.5 border-b border-white/10 text-[11px] font-extrabold uppercase tracking-wider text-[#f2b705] leading-relaxed">
+          <div className="px-3 py-1.5 border-b border-white/10 text-[11px] font-extrabold uppercase tracking-wider text-gold leading-relaxed">
             {label}
           </div>
           {children.map((child) => {
@@ -219,10 +219,10 @@ export default function NavItemGroup({
                 href={withLocaleHref(child.href, locale)}
                 onClick={() => setFlyoutOpen(false)}
                 aria-current={childActive ? "page" : undefined}
-                className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs transition-colors focus-visible:ring-2 focus-visible:ring-[#f2b705] ${
+                className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs transition-colors focus-visible:ring-2 focus-visible:ring-gold ${
                   childActive
-                    ? "bg-white/15 text-[#f2b705] font-bold"
-                    : "text-[#f7f4ea] hover:bg-white/10 font-medium"
+                    ? "bg-white/15 text-gold font-bold"
+                    : "text-chalk hover:bg-white/10 font-medium"
                 }`}
               >
                 <span className="truncate leading-relaxed">{childLabel}</span>

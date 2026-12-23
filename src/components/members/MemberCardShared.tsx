@@ -5,8 +5,8 @@ import type { ManagedUser } from "@/lib/types/dashboard";
 
 export const MEMBER_CARD_PALETTES = [
   {
-    card: "bg-gradient-to-br from-emerald-50/95 via-white to-[#eafaf2] border-emerald-200/90",
-    bar: "from-[#006a4e] via-[#00a67e] to-emerald-400",
+    card: "bg-gradient-to-br from-emerald-50/95 via-white to-brand-50 border-emerald-200/90",
+    bar: "from-pitch via-brand-700 to-brand-400",
     ring: "ring-emerald-300/80",
     metaBox: "bg-emerald-100/45 border-emerald-200/70",
     softBox: "bg-emerald-50/75 border-emerald-200/70",
@@ -56,7 +56,7 @@ export function PlayerQuotaBadgeIcon({
     return (
       <span
         title={label}
-        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#006a4e] to-[#004d38] text-[#f2b705] border border-[#f2b705]/60 text-[10px] font-extrabold shadow-2xs shrink-0"
+        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pitch to-brand-950 text-gold border border-gold/60 text-[10px] font-extrabold shadow-2xs shrink-0"
       >
         <svg
           viewBox="0 0 24 24"
@@ -81,7 +81,7 @@ export function PlayerQuotaBadgeIcon({
     <span
       title={label}
       aria-label={label}
-      className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-[#006a4e] to-[#004d38] text-[#f2b705] border border-[#f2b705]/60 shadow-2xs shrink-0"
+      className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-pitch to-brand-950 text-gold border border-gold/60 shadow-2xs shrink-0"
     >
       <svg
         viewBox="0 0 24 24"

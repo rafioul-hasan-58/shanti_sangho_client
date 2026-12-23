@@ -58,7 +58,7 @@ export default function UserDeleteConfirmModal({
             !
           </div>
           <div>
-            <h4 className="text-base font-black text-[var(--text)]">
+            <h4 className="text-base font-black text-pitch">
               {isBn ? "সদস্য স্থায়ীভাবে মুছবেন?" : "Delete Member Permanently?"}
             </h4>
             <p className="text-xs text-slate-600 mt-1">

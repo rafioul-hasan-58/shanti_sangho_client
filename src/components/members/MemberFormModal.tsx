@@ -219,7 +219,7 @@ export default function MemberFormModal({
         {/* Modal Header */}
         <header className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#006a4e]/10 text-[#006a4e] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-pitch/10 text-brand-700 flex items-center justify-center">
               <UserPlus className="w-5 h-5" />
             </div>
             <div>
@@ -306,7 +306,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, nameEn: e.target.value })
                 }
                 placeholder="e.g. John Doe"
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
 
@@ -322,7 +322,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, nameBn: e.target.value })
                 }
                 placeholder="যেমন: জন ডো"
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
           </div>
@@ -341,7 +341,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, roleEn: e.target.value })
                 }
                 placeholder="e.g. President / Executive Member"
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
 
@@ -357,7 +357,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, roleBn: e.target.value })
                 }
                 placeholder="যেমন: সভাপতি / সদস্য"
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
           </div>
@@ -376,7 +376,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, villageEn: e.target.value })
                 }
                 placeholder="e.g. Shavarchala"
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
 
@@ -392,7 +392,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, villageBn: e.target.value })
                 }
                 placeholder="যেমন: সাভারচালা"
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
           </div>
@@ -412,7 +412,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, joiningYear: e.target.value })
                 }
                 placeholder="2020"
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
 
@@ -428,7 +428,7 @@ export default function MemberFormModal({
                     category: e.target.value as ExecutiveType,
                   })
                 }
-                className="w-full h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               >
                 <option value="ADVISORY">
                   {isBn
@@ -453,7 +453,7 @@ export default function MemberFormModal({
                 onChange={(e) =>
                   setFormData({ ...formData, bloodGroup: e.target.value })
                 }
-                className="w-full h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               >
                 <option value="">{isBn ? "নির্বাচন করুন" : "Select"}</option>
                 {BLOOD_GROUP_OPTIONS.map((bg) => (
@@ -478,7 +478,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, phone: e.target.value })
                 }
                 placeholder="+880 1..."
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
 
@@ -493,7 +493,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, slug: e.target.value })
                 }
                 placeholder="e.g. harun or tk_roman"
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
           </div>
@@ -511,7 +511,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, mottoEn: e.target.value })
                 }
                 placeholder="Leadership motto or personal quote..."
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
 
@@ -526,7 +526,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, mottoBn: e.target.value })
                 }
                 placeholder="ব্যক্তিগত বাণী বা উক্তি..."
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
           </div>
@@ -544,7 +544,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, summaryEn: e.target.value })
                 }
                 placeholder="Separate paragraphs with blank lines..."
-                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
 
@@ -559,7 +559,7 @@ export default function MemberFormModal({
                   setFormData({ ...formData, summaryBn: e.target.value })
                 }
                 placeholder="প্রতিটি অনুচ্ছেদ খালি লাইন দিয়ে আলাদা করুন..."
-                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
           </div>
@@ -582,7 +582,7 @@ export default function MemberFormModal({
                   })
                 }
                 placeholder={"Founded the club in 2007\nGuided annual tournaments"}
-                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
 
@@ -602,7 +602,7 @@ export default function MemberFormModal({
                   })
                 }
                 placeholder={"২০০৭ সালে ক্লাব প্রতিষ্ঠা\nবার্ষিক ক্রীড়া আসর পরিচালনা"}
-                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] focus:ring-4 focus:ring-[#006a4e]/10 outline-none transition-all"
+                className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch focus:ring-4 focus:ring-pitch/10 outline-none transition-all"
               />
             </div>
           </div>
@@ -621,7 +621,7 @@ export default function MemberFormModal({
             <button
               type="submit"
               disabled={isSubmitting || isUploadingPhoto}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] active:scale-95 disabled:opacity-50 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 disabled:opacity-50 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               {isSubmitting ? (
                 <>
@@ -630,7 +630,7 @@ export default function MemberFormModal({
                 </>
               ) : isUploadingPhoto ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#f2b705]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-gold" />
                   <span>{isBn ? "ছবি আপলোড হচ্ছে..." : "Uploading photo..."}</span>
                 </>
               ) : (

@@ -91,7 +91,7 @@ export function FundDetailClient({ fundId, locale }: FundDetailClientProps) {
           </p>
           <Link
             href={withLocaleHref("/admin/finance", locale)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#006a4e] text-white text-xs font-bold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pitch text-white text-xs font-bold"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{isBn ? "ফাইন্যান্স ও ফান্ডে ফিরুন" : "Back to Finance"}</span>
@@ -110,7 +110,7 @@ export function FundDetailClient({ fundId, locale }: FundDetailClientProps) {
       <div>
         <Link
           href={withLocaleHref("/admin/finance", locale)}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#006a4e] transition-colors group mb-2"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors group mb-2"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
           <span>{isBn ? "ফাইন্যান্স ওভারভিউতে ফিরুন" : "Back to Finance Overview"}</span>
@@ -122,7 +122,7 @@ export function FundDetailClient({ fundId, locale }: FundDetailClientProps) {
         {/* Left: Fund Info & Remaining */}
         <div className="space-y-2">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-lg bg-[#006a4e] text-white font-bold text-xs tracking-wide shadow-xs">
+            <span className="px-2.5 py-0.5 rounded-lg bg-pitch text-white font-bold text-xs tracking-wide shadow-xs">
               {formatFundCategory(fund.category, isBn)}
             </span>
             <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
@@ -179,7 +179,7 @@ export function FundDetailClient({ fundId, locale }: FundDetailClientProps) {
             <button
               type="button"
               onClick={() => setContributionSheetOpen(true)}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] active:scale-95 text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>{isBn ? "ডোনেশন জমা" : "Add Contribution"}</span>
@@ -287,7 +287,7 @@ export function FundDetailClient({ fundId, locale }: FundDetailClientProps) {
         <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
           <div
             className={`h-full rounded-full transition-all duration-500 ${
-              isLowBalance ? "bg-amber-500" : "bg-[#006a4e]"
+              isLowBalance ? "bg-amber-500" : "bg-pitch"
             }`}
             style={{ width: `${Math.min(100, spentRatio)}%` }}
           />
@@ -302,7 +302,7 @@ export function FundDetailClient({ fundId, locale }: FundDetailClientProps) {
             onClick={() => setActiveTab("contributions")}
             className={`flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === "contributions"
-                ? "bg-[#006a4e] text-white shadow-md shadow-[#006a4e]/20"
+                ? "bg-pitch text-white shadow-md shadow-pitch/20"
                 : "text-slate-600 hover:text-slate-900 hover:bg-white/60 font-bold"
             }`}
           >
@@ -319,7 +319,7 @@ export function FundDetailClient({ fundId, locale }: FundDetailClientProps) {
             onClick={() => setActiveTab("expenses")}
             className={`flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === "expenses"
-                ? "bg-[#006a4e] text-white shadow-md shadow-[#006a4e]/20"
+                ? "bg-pitch text-white shadow-md shadow-pitch/20"
                 : "text-slate-600 hover:text-slate-900 hover:bg-white/60 font-bold"
             }`}
           >

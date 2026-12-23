@@ -29,7 +29,7 @@ export default function RoleBadge({
     >
       {meta.role === "ADMIN" || meta.role === "SUPER_ADMIN" ? (
         <svg
-          className="w-3 h-3 text-[#f2b705] shrink-0"
+          className="w-3 h-3 text-gold shrink-0"
           viewBox="0 0 20 20"
           fill="currentColor"
           aria-hidden="true"
@@ -43,7 +43,7 @@ export default function RoleBadge({
       ) : (
         <span
           className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-            meta.role === "MODERATOR" ? "bg-[#d97706]" : "bg-[#00a67e]"
+            meta.role === "MODERATOR" ? "bg-[#d97706]" : "bg-brand-600"
           }`}
           aria-hidden="true"
         />

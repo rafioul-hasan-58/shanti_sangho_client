@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import SpinningLogo from "@/components/layout/SpinningLogo";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import RoleBadge from "@/components/layout/RoleBadge";
@@ -234,25 +234,18 @@ export default function DashboardSidebar({
         }`}
       >
         {/* 1. Header: Brand & Hub (Matching Green Dashboard Top Nav on Mobile) */}
-        <div className="p-4 sm:p-5 border-b border-white/20 md:border-slate-100 bg-[#006a4e] md:bg-white flex items-center justify-between transition-colors shadow-xs md:shadow-none">
+        <div className="p-4 sm:p-5 border-b border-white/20 bg-pitch flex items-center justify-between transition-colors shadow-xs md:shadow-none">
           <Link
             href={`/${locale}`}
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-3 group select-none"
           >
-            <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-2xl bg-[#e8f5ef] border border-[#c2e2d0] p-1.5 flex items-center justify-center shadow-xs">
-              <Image
-                src="/logo.png"
-                alt={BRAND_NAME_EN}
-                fill
-                className="object-contain p-1 drop-shadow-xs"
-              />
-            </div>
+            <SpinningLogo className="h-10 w-10 sm:h-11 sm:w-11" />
             <div>
-              <h2 className="font-black text-sm sm:text-base text-white md:text-slate-900 group-hover:text-emerald-100 md:group-hover:text-[#006a4e] transition-colors leading-tight tracking-tight">
+              <h2 className="font-black text-sm sm:text-base text-white group-hover:text-brand-100 transition-colors leading-tight tracking-tight">
                 {isBn ? "সাভারচালা শান্তি সংঘ" : BRAND_NAME_EN}
               </h2>
-              <p className="text-[11px] sm:text-xs font-bold text-white/80 md:text-[#006a4e] mt-0.5 leading-tight">
+              <p className="text-[11px] sm:text-xs font-bold text-white/80 mt-0.5 leading-tight">
                 {isBn ? "ক্লাব পোর্টাল হাব" : "Club Portal Hub"}
               </p>
             </div>
@@ -350,7 +343,7 @@ export default function DashboardSidebar({
                             aria-expanded={isExpanded}
                             className={`w-full flex items-center justify-between px-4 py-3 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                               isActive
-                                ? "bg-[#006a4e] text-white shadow-md shadow-[#006a4e]/25 font-bold"
+                                ? "bg-pitch text-white shadow-md shadow-pitch/25 font-bold"
                                 : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                             }`}
                           >
@@ -382,7 +375,7 @@ export default function DashboardSidebar({
                           </button>
 
                           {isExpanded && (
-                            <div className="ml-5 pl-3 border-l-2 border-[#006a4e]/20 space-y-1 py-0.5">
+                            <div className="ml-5 pl-3 border-l-2 border-pitch/20 space-y-1 py-0.5">
                               {visibleSubItems.map((sub) => {
                                 const subLabel = isBn ? sub.labelBn : sub.labelEn;
                                 const subActive =
@@ -393,8 +386,8 @@ export default function DashboardSidebar({
                                 const isCooking = sub.status === "cooking";
                                 const subClassName = `w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-all cursor-pointer ${
                                   subActive
-                                    ? "bg-[#006a4e]/10 text-[#006a4e] font-extrabold"
-                                    : "text-slate-600 font-semibold hover:bg-[#f7f4ea] hover:text-[#006a4e]"
+                                    ? "bg-pitch/10 text-brand-700 font-extrabold"
+                                    : "text-slate-600 font-semibold hover:bg-chalk hover:text-brand-700"
                                 }`;
 
                                 const subInner = (
@@ -405,7 +398,7 @@ export default function DashboardSidebar({
                                           name={sub.icon}
                                           className={`w-4 h-4 shrink-0 ${
                                             subActive
-                                              ? "text-[#006a4e]"
+                                              ? "text-brand-700"
                                               : "text-slate-400"
                                           }`}
                                         />
@@ -413,7 +406,7 @@ export default function DashboardSidebar({
                                         <span
                                           className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                                             subActive
-                                              ? "bg-[#006a4e]"
+                                              ? "bg-pitch"
                                               : "bg-slate-300"
                                           }`}
                                         />
@@ -425,7 +418,7 @@ export default function DashboardSidebar({
 
                                     <span className="flex items-center gap-1 shrink-0">
                                       {isCooking && (
-                                        <span className="inline-flex items-center gap-0.5 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#f2b705]/20 text-[#996d00] border border-[#f2b705]/40">
+                                        <span className="inline-flex items-center gap-0.5 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-gold/20 text-[#996d00] border border-gold/40">
                                           <span>🍳</span>
                                           <span>{soonBadgeText}</span>
                                         </span>
@@ -487,7 +480,7 @@ export default function DashboardSidebar({
                           }}
                           className={`w-full flex items-center justify-between px-4 py-3 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                             isActive
-                              ? "bg-[#006a4e] text-white shadow-md shadow-[#006a4e]/25 font-bold"
+                              ? "bg-pitch text-white shadow-md shadow-pitch/25 font-bold"
                               : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                           }`}
                         >
@@ -508,8 +501,8 @@ export default function DashboardSidebar({
                               <span
                                 className={`inline-flex items-center gap-0.5 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ${
                                   isActive
-                                    ? "bg-[#f2b705] text-[#12231d]"
-                                    : "bg-[#f2b705]/20 text-[#996d00] border border-[#f2b705]/40"
+                                    ? "bg-gold text-pitch"
+                                    : "bg-gold/20 text-[#996d00] border border-gold/40"
                                 }`}
                               >
                                 <span>🍳</span>
@@ -522,7 +515,7 @@ export default function DashboardSidebar({
                               <span
                                 className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
                                   isActive
-                                    ? "bg-white text-[#006a4e]"
+                                    ? "bg-white text-brand-700"
                                     : "bg-red-500 text-white"
                                 }`}
                               >
@@ -644,8 +637,8 @@ export default function DashboardSidebar({
             }}
             className={`hidden md:flex w-full items-center justify-between p-2.5 rounded-2xl border transition-all cursor-pointer select-none group ${
               activeTab === "profile"
-                ? "bg-[#006a4e]/10 border-[#006a4e] ring-2 ring-[#006a4e]/25 shadow-xs"
-                : "bg-white border-slate-200/90 hover:border-[#006a4e]/40 hover:shadow-xs"
+                ? "bg-pitch/10 border-pitch ring-2 ring-pitch/25 shadow-xs"
+                : "bg-white border-slate-200/90 hover:border-pitch/40 hover:shadow-xs"
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
@@ -659,7 +652,7 @@ export default function DashboardSidebar({
 
               <div className="min-w-0 flex-1 text-left">
                 <div className="flex items-center gap-1 min-w-0">
-                  <h5 className="text-xs sm:text-sm font-bold text-slate-900 truncate group-hover:text-[#006a4e] transition-colors leading-tight">
+                  <h5 className="text-xs sm:text-sm font-bold text-slate-900 truncate group-hover:text-brand-700 transition-colors leading-tight">
                     {displayName}
                   </h5>
                   {isAdminVerified(user?.adminVerified) && (
@@ -673,7 +666,7 @@ export default function DashboardSidebar({
             </div>
 
             {/* Subtle Settings Gear Icon */}
-            <div className="text-slate-400 group-hover:text-[#006a4e] p-1.5 transition-colors">
+            <div className="text-slate-400 group-hover:text-brand-700 p-1.5 transition-colors">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path
                   strokeLinecap="round"

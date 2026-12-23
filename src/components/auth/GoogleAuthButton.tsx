@@ -196,10 +196,10 @@ export default function GoogleAuthButton({
           type="button"
           onClick={handleFallbackClick}
           disabled={disabled || submitting}
-          className="w-full h-12 px-4 flex items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-[#12231d] font-semibold text-sm leading-relaxed transition-all duration-200 shadow-2xs hover:shadow-xs active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+          className="w-full h-12 px-4 flex items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-pitch font-semibold text-sm leading-relaxed transition-all duration-200 shadow-2xs hover:shadow-xs active:scale-[0.99] disabled:opacity-60 cursor-pointer"
         >
           {submitting ? (
-            <div className="w-5 h-5 border-2 border-[#006a4e] border-t-transparent rounded-full animate-spin" />
+            <div className="w-5 h-5 border-2 border-pitch border-t-transparent rounded-full animate-spin" />
           ) : (
             <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
               <path

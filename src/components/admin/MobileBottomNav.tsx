@@ -60,9 +60,9 @@ function MobileBottomNavInner({ locale }: MobileBottomNavProps) {
       aria-label="Mobile admin navigation"
       style={{
         background:
-          "linear-gradient(90deg, #004d38 0%, #006a4e 50%, #004d38 100%)",
+          "linear-gradient(90deg, var(--primary-dark), var(--primary), var(--primary-dark))",
       }}
-      className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-[#f2b705]/30 shadow-2xl"
+      className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-gold/30 shadow-2xl"
     >
       <div
         className={`grid ${
@@ -99,23 +99,23 @@ function MobileBottomNavInner({ locale }: MobileBottomNavProps) {
               key={item.id}
               href={withLocaleHref(targetHref, locale)}
               aria-current={isTabActive ? "page" : undefined}
-              className={`relative flex flex-col items-center justify-center gap-1 rounded-xl mx-0.5 my-1 transition-colors focus-visible:ring-2 focus-visible:ring-[#f2b705] ${
+              className={`relative flex flex-col items-center justify-center gap-1 rounded-xl mx-0.5 my-1 transition-colors focus-visible:ring-2 focus-visible:ring-gold ${
                 isTabActive
-                  ? "bg-white/15 text-[#f2b705] font-extrabold"
-                  : "text-[#f7f4ea]/85 hover:text-white font-semibold"
+                  ? "bg-white/15 text-gold font-extrabold"
+                  : "text-chalk/85 hover:text-white font-semibold"
               }`}
             >
               {isTabActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-4 right-4 h-0.5 rounded-b-full bg-[#f2b705]"
+                  className="absolute top-0 left-4 right-4 h-0.5 rounded-b-full bg-gold"
                 />
               )}
               {item.id === "profile" ? (
                 <div
                   className={`relative w-6 h-6 rounded-full overflow-hidden shrink-0 transition-transform ${
                     isTabActive
-                      ? "ring-2 ring-[#f2b705] shadow-xs scale-105"
+                      ? "ring-2 ring-gold shadow-xs scale-105"
                       : "ring-1.5 ring-white/70"
                   }`}
                 >

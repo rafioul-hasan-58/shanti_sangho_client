@@ -75,19 +75,20 @@ export default function LoginForm({
               src="/logo.png"
               alt={BRAND_NAME_EN}
               fill
+              sizes="(min-width: 768px) 80px, 56px"
               className="object-contain"
               priority
             />
           </div>
           <span
-            className={`mt-1.5 md:mt-2 text-xs font-bold text-[#006a4e] text-center leading-relaxed ${
+            className={`mt-1.5 md:mt-2 text-xs font-bold text-brand-700 text-center leading-relaxed ${
               isBn ? "" : "uppercase tracking-widest"
             }`}
           >
             {isBn ? "সাভারচালা শান্তি সংঘ" : FULL_BRAND_NAME_UPPER_EN}
           </span>
         </Link>
-        <h1 className="font-display text-xl md:text-2xl font-bold text-[#12231d] mt-2 md:mt-3 leading-snug md:leading-relaxed">
+        <h1 className="font-display text-xl md:text-2xl font-bold text-pitch mt-2 md:mt-3 leading-snug md:leading-relaxed">
           {dict.auth.loginTitle}
         </h1>
         <p className="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
@@ -116,7 +117,7 @@ export default function LoginForm({
         {/* Prominent Emerald Register Button */}
         <Link
           href={`/${locale}/register`}
-          className="group w-full h-11 md:h-12 px-4 mb-3.5 md:mb-4 flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#006a4e] to-[#007a5a] hover:from-[#005a42] hover:to-[#006a4e] text-white font-semibold text-sm leading-relaxed transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.99]"
+          className="group w-full h-11 md:h-12 px-4 mb-3.5 md:mb-4 flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-pitch to-brand-700 hover:from-brand-950 hover:to-pitch text-white font-semibold text-sm leading-relaxed transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.99]"
         >
           <UserPlus className="w-4 h-4 shrink-0 stroke-[2.2] transition-transform duration-200 group-hover:scale-105" />
           <span>{dict.auth.registerBtn}</span>
@@ -154,14 +155,14 @@ export default function LoginForm({
           {/* Email field */}
           <div>
             <label
-              className={`block text-xs font-bold text-[#12231d] mb-1.5 leading-relaxed ${
+              className={`block text-xs font-bold text-pitch mb-1.5 leading-relaxed ${
                 isBn ? "" : "uppercase tracking-wider"
               }`}
             >
               {dict.auth.email}
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-[#006a4e]/70">
+              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-brand-700/70">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
                 </svg>
@@ -172,7 +173,7 @@ export default function LoginForm({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={dict.auth.emailPlaceholder}
                 required
-                className="w-full h-11 md:h-12 pl-11 pr-4 rounded-xl border border-gray-200 bg-[#f7f4ea]/40 text-[#12231d] text-sm placeholder:text-gray-400 focus:bg-white focus:border-[#00a67e] focus:ring-2 focus:ring-[#00a67e] transition-all outline-none"
+                className="w-full h-11 md:h-12 pl-11 pr-4 rounded-xl border border-gray-200 bg-chalk/40 text-pitch text-sm placeholder:text-gray-400 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500 transition-all outline-none"
               />
             </div>
           </div>
@@ -181,7 +182,7 @@ export default function LoginForm({
           <div>
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <label
-                className={`block text-xs font-bold text-[#12231d] leading-relaxed ${
+                className={`block text-xs font-bold text-pitch leading-relaxed ${
                   isBn ? "" : "uppercase tracking-wider"
                 }`}
               >
@@ -189,13 +190,13 @@ export default function LoginForm({
               </label>
               <Link
                 href={`/${locale}/forgot-password`}
-                className="text-xs text-[#006a4e] hover:text-[#004d38] font-semibold hover:underline leading-relaxed"
+                className="text-xs text-brand-700 hover:text-brand-950 font-semibold hover:underline leading-relaxed"
               >
                 {dict.auth.forgotPassword}
               </Link>
             </div>
             <div className="relative">
-              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-[#006a4e]/70">
+              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-brand-700/70">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
@@ -206,12 +207,12 @@ export default function LoginForm({
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={dict.auth.passwordPlaceholder}
                 required
-                className="w-full h-11 md:h-12 pl-11 pr-11 rounded-xl border border-gray-200 bg-[#f7f4ea]/40 text-[#12231d] text-sm placeholder:text-gray-400 focus:bg-white focus:border-[#00a67e] focus:ring-2 focus:ring-[#00a67e] transition-all outline-none"
+                className="w-full h-11 md:h-12 pl-11 pr-11 rounded-xl border border-gray-200 bg-chalk/40 text-pitch text-sm placeholder:text-gray-400 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500 transition-all outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-3.5 flex items-center text-gray-500 hover:text-[#12231d] cursor-pointer"
+                className="absolute inset-y-0 right-3.5 flex items-center text-gray-500 hover:text-pitch cursor-pointer"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
@@ -235,7 +236,7 @@ export default function LoginForm({
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="w-4 h-4 shrink-0 rounded border-gray-300 text-[#006a4e] focus:ring-[#00a67e] accent-[#006a4e] cursor-pointer"
+              className="w-4 h-4 shrink-0 rounded border-gray-300 text-brand-700 focus:ring-brand-500 accent-pitch cursor-pointer"
             />
             <label
               htmlFor="remember-me"
@@ -249,7 +250,7 @@ export default function LoginForm({
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="h-11 md:h-12 w-full rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white font-semibold text-sm leading-relaxed mt-1.5 md:mt-2 px-4 shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.99] disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
+            className="h-11 md:h-12 w-full rounded-xl bg-pitch hover:bg-brand-950 text-white font-semibold text-sm leading-relaxed mt-1.5 md:mt-2 px-4 shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.99] disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
           >
             {loading ? (
               <>
@@ -267,7 +268,7 @@ export default function LoginForm({
           <span>{dict.auth.noAccount} </span>
           <Link
             href={`/${locale}/register`}
-            className="font-bold text-[#006a4e] hover:text-[#004d38] hover:underline"
+            className="font-bold text-brand-700 hover:text-brand-950 hover:underline"
           >
             {dict.auth.registerLink}
           </Link>

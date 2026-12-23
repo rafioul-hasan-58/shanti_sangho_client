@@ -48,15 +48,15 @@ export default function CategoryFilter({
             style={
               isSelected
                 ? {
-                    backgroundColor: "#f2b705", // gold accent
-                    color: "#12231d",          // dark text
+                    backgroundColor: "var(--secondary)", // gold accent
+                    color: "var(--text)",          // dark text
                     borderColor: "#e0a800",
                   }
                 : undefined
             }
             className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all duration-200 cursor-pointer border shadow-2xs select-none disabled:opacity-50 disabled:cursor-not-allowed ${
               isSelected
-                ? "shadow-sm scale-102 ring-2 ring-[#f2b705]/30"
+                ? "shadow-sm scale-102 ring-2 ring-gold/30"
                 : "bg-white hover:bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300"
             }`}
           >

@@ -191,25 +191,25 @@ export function FormDatePicker({
   const isSky = colorTheme === "sky";
 
   const selectedDayStyle = isEmerald
-    ? "bg-[#006a4e] text-white font-black shadow-md shadow-[#006a4e]/25 scale-105"
+    ? "bg-pitch text-white font-black shadow-md shadow-pitch/25 scale-105"
     : isSky
     ? "bg-sky-600 text-white font-black shadow-md shadow-sky-600/25 scale-105"
     : "bg-[#f42a41] text-white font-black shadow-md shadow-[#f42a41]/25 scale-105";
 
   const todayDayStyle = isEmerald
-    ? "border-2 border-[#006a4e] text-[#006a4e] font-black bg-emerald-50/70"
+    ? "border-2 border-pitch text-brand-700 font-black bg-emerald-50/70"
     : isSky
     ? "border-2 border-sky-600 text-sky-700 font-black bg-sky-50/70"
     : "border-2 border-[#f42a41] text-[#f42a41] font-black bg-rose-50/70";
 
   const currentMonthHover = isEmerald
-    ? "text-slate-800 font-bold hover:bg-emerald-50 hover:text-[#006a4e] active:scale-95"
+    ? "text-slate-800 font-bold hover:bg-emerald-50 hover:text-brand-700 active:scale-95"
     : isSky
     ? "text-slate-800 font-bold hover:bg-sky-50 hover:text-sky-700 active:scale-95"
     : "text-slate-800 font-bold hover:bg-rose-50 hover:text-[#f42a41] active:scale-95";
 
   const todayActionBtnStyle = isEmerald
-    ? "bg-emerald-50 text-[#006a4e] hover:bg-emerald-100"
+    ? "bg-emerald-50 text-brand-700 hover:bg-emerald-100"
     : isSky
     ? "bg-sky-50 text-sky-700 hover:bg-sky-100"
     : "bg-rose-50 text-[#f42a41] hover:bg-rose-100";
@@ -239,7 +239,7 @@ export function FormDatePicker({
             ? "border-[#f42a41] ring-2 ring-[#f42a41]/15"
             : isOpen
             ? isEmerald
-              ? "border-[#006a4e] ring-2 ring-[#006a4e]/20"
+              ? "border-pitch ring-2 ring-pitch/20"
               : isSky
               ? "border-sky-500 ring-2 ring-sky-500/20"
               : "border-[#f42a41] ring-2 ring-[#f42a41]/20"
@@ -250,7 +250,7 @@ export function FormDatePicker({
           <Calendar
             className={`w-4 h-4 shrink-0 ${
               isEmerald
-                ? "text-[#006a4e]"
+                ? "text-brand-700"
                 : isSky
                 ? "text-sky-600"
                 : "text-[#f42a41]"

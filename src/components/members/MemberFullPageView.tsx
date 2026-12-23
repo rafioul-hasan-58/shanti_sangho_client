@@ -98,7 +98,7 @@ export default function MemberFullPageView({
               <button
                 type="button"
                 onClick={onBack}
-                className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#006a4e] border border-emerald-200/90 text-xs sm:text-sm font-bold shadow-2xs transition-all cursor-pointer shrink-0"
+                className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-brand-700 border border-emerald-200/90 text-xs sm:text-sm font-bold shadow-2xs transition-all cursor-pointer shrink-0"
               >
                 <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
                 <span>
@@ -108,7 +108,7 @@ export default function MemberFullPageView({
             ) : (
               <Link
                 href={`/${locale}/members`}
-                className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#006a4e] border border-emerald-200/90 text-xs sm:text-sm font-bold shadow-2xs transition-all cursor-pointer shrink-0"
+                className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-brand-700 border border-emerald-200/90 text-xs sm:text-sm font-bold shadow-2xs transition-all cursor-pointer shrink-0"
               >
                 <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
                 <span>
@@ -122,7 +122,7 @@ export default function MemberFullPageView({
               <span>/</span>
               <Link
                 href={`/${locale}/members`}
-                className="hover:text-[#006a4e] transition-colors"
+                className="hover:text-brand-700 transition-colors"
               >
                 {isBn ? "সদস্যবৃন্দ" : "Members Directory"}
               </Link>
@@ -210,7 +210,7 @@ export default function MemberFullPageView({
                 <div>
                   <a
                     href={`mailto:${member.email}`}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#006a4e] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-700 transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5 text-slate-400" />
                     <span>{member.email}</span>
@@ -225,7 +225,7 @@ export default function MemberFullPageView({
                 {isPlayerQuota ? (
                   <PlayerQuotaBadgeIcon isBn={isBn} withLabel />
                 ) : (
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-[#006a4e] border border-emerald-200/80 shadow-2xs">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-brand-700 border border-emerald-200/80 shadow-2xs">
                     {membershipMeta
                       ? isBn
                         ? membershipMeta.labelBn
@@ -252,7 +252,7 @@ export default function MemberFullPageView({
                   <span>{isBn ? "পরিচিতি ও সংক্ষিপ্ত বক্তব্য" : "About & Statement"}</span>
                 </div>
                 {member.summary && (
-                  <p className="text-sm sm:text-base text-slate-700 italic font-medium leading-relaxed bg-slate-50/70 p-4 rounded-2xl border-l-3 border-[#006a4e]">
+                  <p className="text-sm sm:text-base text-slate-700 italic font-medium leading-relaxed bg-slate-50/70 p-4 rounded-2xl border-l-3 border-pitch">
                     “{member.summary}”
                   </p>
                 )}
@@ -267,7 +267,7 @@ export default function MemberFullPageView({
             {/* CARD 1: Personal & Membership Details */}
             <div className="rounded-3xl bg-white p-5 sm:p-7 border border-slate-200/80 shadow-xs space-y-5">
               <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm sm:text-base border-b border-slate-100 pb-3.5">
-                <UserIcon className="w-4 h-4 text-[#006a4e]" />
+                <UserIcon className="w-4 h-4 text-brand-700" />
                 <span>{isBn ? "ব্যক্তিগত ও মেম্বারশিপ বিবরণ" : "Personal & Membership Details"}</span>
               </div>
 
@@ -312,7 +312,7 @@ export default function MemberFullPageView({
                     <IdCard className="w-3.5 h-3.5 text-slate-400" />
                     <span>{isBn ? "মেম্বারশিপ টাইপ" : "Membership Type"}</span>
                   </p>
-                  <p className="font-extrabold text-[#006a4e] text-sm">
+                  <p className="font-extrabold text-brand-700 text-sm">
                     {membershipMeta
                       ? isBn
                         ? membershipMeta.labelBn
@@ -369,7 +369,7 @@ export default function MemberFullPageView({
             {/* CARD 2: Address & Location Card */}
             <div className="rounded-3xl bg-white p-5 sm:p-7 border border-slate-200/80 shadow-xs space-y-5">
               <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm sm:text-base border-b border-slate-100 pb-3.5">
-                <MapPin className="w-4 h-4 text-[#006a4e]" />
+                <MapPin className="w-4 h-4 text-brand-700" />
                 <span>{isBn ? "ঠিকানা ও এলাকা বিবরণ" : "Address & Location"}</span>
               </div>
 
@@ -377,7 +377,7 @@ export default function MemberFullPageView({
                 {/* Subtle visual separation between Permanent and Current addresses */}
                 {/* Permanent Address Box */}
                 <div className="p-4 rounded-2xl bg-emerald-50/40 border border-emerald-100 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#006a4e] uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-bold text-brand-700 uppercase tracking-wider">
                     <Home className="w-3.5 h-3.5" />
                     <span>{isBn ? "স্থায়ী ঠিকানা" : "Permanent Address"}</span>
                   </div>
@@ -395,7 +395,7 @@ export default function MemberFullPageView({
                 {/* Current Location Box */}
                 <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/70 space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-                    <Navigation className="w-3.5 h-3.5 text-[#006a4e]" />
+                    <Navigation className="w-3.5 h-3.5 text-brand-700" />
                     <span>{isBn ? "বর্তমান অবস্থান" : "Current Location"}</span>
                   </div>
 
@@ -464,14 +464,14 @@ export default function MemberFullPageView({
             {/* CARD 4: Contact & Social Information */}
             <div className="rounded-3xl bg-white p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
               <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm sm:text-base border-b border-slate-100 pb-3">
-                <Phone className="w-4 h-4 text-[#006a4e]" />
+                <Phone className="w-4 h-4 text-brand-700" />
                 <span>{isBn ? "যোগাযোগ ও সোশ্যাল তথ্য" : "Contact & Social Info"}</span>
               </div>
 
               <div className="space-y-3 text-xs">
                 {/* 1. Email Address */}
                 <div className="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 flex items-start gap-3">
-                  <div className="w-7 h-7 rounded-xl bg-emerald-50 text-[#006a4e] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-xl bg-emerald-50 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
                     <Mail className="w-3.5 h-3.5" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -481,7 +481,7 @@ export default function MemberFullPageView({
                     {member.email ? (
                       <a
                         href={`mailto:${member.email}`}
-                        className="font-bold text-[#006a4e] hover:underline break-all block mt-0.5 text-xs sm:text-sm"
+                        className="font-bold text-brand-700 hover:underline break-all block mt-0.5 text-xs sm:text-sm"
                       >
                         {member.email}
                       </a>
@@ -505,7 +505,7 @@ export default function MemberFullPageView({
                     {member.phoneNumber ? (
                       <a
                         href={`tel:${member.phoneNumber}`}
-                        className="font-bold text-slate-900 hover:text-[#006a4e] block mt-0.5 text-xs sm:text-sm"
+                        className="font-bold text-slate-900 hover:text-brand-700 block mt-0.5 text-xs sm:text-sm"
                       >
                         {member.phoneNumber}
                       </a>

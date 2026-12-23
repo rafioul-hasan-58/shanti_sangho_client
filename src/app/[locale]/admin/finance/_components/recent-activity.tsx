@@ -72,7 +72,7 @@ export function RecentActivity({ activity, locale }: RecentActivityProps) {
       {/* Header */}
       <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3 flex-wrap">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-emerald-50 text-[#006a4e] border border-emerald-100 shadow-2xs">
+          <div className="p-2 rounded-xl bg-emerald-50 text-brand-700 border border-emerald-100 shadow-2xs">
             <Clock className="w-4 h-4 stroke-[2.2]" />
           </div>
           <div>
@@ -115,7 +115,7 @@ export function RecentActivity({ activity, locale }: RecentActivityProps) {
                     <div
                       className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-2xs ${
                         isDonation
-                          ? "bg-emerald-50 text-[#006a4e] border border-emerald-200/60"
+                          ? "bg-emerald-50 text-brand-700 border border-emerald-200/60"
                           : "bg-rose-50 text-[#f42a41] border border-rose-200/60"
                       }`}
                     >
@@ -203,7 +203,7 @@ export function RecentActivity({ activity, locale }: RecentActivityProps) {
                     <div
                       className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                         isContribution
-                          ? "bg-emerald-50 text-[#006a4e]"
+                          ? "bg-emerald-50 text-brand-700"
                           : "bg-rose-50 text-[#f42a41]"
                       }`}
                     >

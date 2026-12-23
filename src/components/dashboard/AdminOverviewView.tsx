@@ -186,7 +186,7 @@ export default function AdminOverviewView({
 
       {/* 4. PENDING USERS PREVIEW (After Expenditure Overview • Max 6: Table on Desktop, Cards on Mobile) */}
       <section aria-label="Pending member requests">
-        <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#006a4e]/15 shadow-xs space-y-5">
+        <div className="bg-white rounded-3xl p-5 sm:p-6 border border-pitch/15 shadow-xs space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100 animate-pulse shrink-0" />
@@ -199,7 +199,7 @@ export default function AdminOverviewView({
               <button
                 type="button"
                 onClick={onReviewPending}
-                className="group inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/90 active:scale-95 text-[#006a4e] border border-emerald-200/90 text-xs sm:text-sm font-extrabold shadow-2xs transition-all cursor-pointer shrink-0"
+                className="group inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/90 active:scale-95 text-brand-700 border border-emerald-200/90 text-xs sm:text-sm font-extrabold shadow-2xs transition-all cursor-pointer shrink-0"
               >
                 <span>
                   {isBn ? "সব পেন্ডিং সদস্য দেখুন" : "View All Pending Members"}
@@ -221,14 +221,14 @@ export default function AdminOverviewView({
               {Array.from({ length: 3 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="h-16 rounded-2xl bg-[#f7f4ea]/70 border border-slate-100 animate-pulse"
+                  className="h-16 rounded-2xl bg-chalk/70 border border-slate-100 animate-pulse"
                 />
               ))}
             </div>
           ) : pendingUsers.length === 0 ? (
-            <div className="rounded-2xl bg-[#f7f4ea]/70 border border-[#006a4e]/10 py-10 px-4 text-center space-y-2">
+            <div className="rounded-2xl bg-chalk/70 border border-pitch/10 py-10 px-4 text-center space-y-2">
               <p className="text-2xl">🎉</p>
-              <p className="text-sm font-bold text-[#12231d]">
+              <p className="text-sm font-bold text-pitch">
                 {isBn
                   ? "কোনো পেন্ডিং সদস্য নেই!"
                   : "No pending members right now!"}
@@ -245,7 +245,7 @@ export default function AdminOverviewView({
               <div className="hidden md:block overflow-x-auto rounded-2xl border border-slate-200/80 bg-white">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-100 bg-[#f7f4ea]/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                    <tr className="border-b border-slate-100 bg-chalk/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                       <th className="py-3.5 px-4">{isBn ? "সদস্য" : "Member"}</th>
                       <th className="py-3.5 px-4">{isBn ? "যোগাযোগ" : "Contact"}</th>
                       <th className="py-3.5 px-4">{isBn ? "রক্ত ও এলাকা" : "Blood & Area"}</th>
@@ -258,17 +258,17 @@ export default function AdminOverviewView({
                     {pendingUsers.map((pendingUser) => (
                       <tr
                         key={pendingUser.id}
-                        className="hover:bg-[#f7f4ea]/55 transition-colors"
+                        className="hover:bg-chalk/55 transition-colors"
                       >
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3 min-w-0">
                             <UserAvatar
                               src={pendingUser.profileImage || pendingUser.picture}
                               name={pendingUser.fullName}
-                              className="h-9 w-9 shrink-0 ring-1 ring-[#006a4e]/20"
+                              className="h-9 w-9 shrink-0 ring-1 ring-pitch/20"
                             />
                             <div className="min-w-0">
-                              <p className="font-bold text-[#12231d] truncate max-w-[200px]">
+                              <p className="font-bold text-pitch truncate max-w-[200px]">
                                 {pendingUser.fullName}
                               </p>
                               {pendingUser.profession && (
@@ -308,7 +308,7 @@ export default function AdminOverviewView({
                         </td>
 
                         <td className="py-3.5 px-4 text-xs">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-[#006a4e] border border-emerald-200/90">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-brand-700 border border-emerald-200/90">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
                             <span>{isBn ? "অনুমোদন প্রয়োজন" : "Approval Needed"}</span>
                           </span>
@@ -404,7 +404,7 @@ export default function AdminOverviewView({
                 {pendingUsers.map((pendingUser) => (
                   <div
                     key={pendingUser.id}
-                    className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/95 via-white to-[#eafaf2] p-3.5 sm:p-4 space-y-3 shadow-2xs transition-all"
+                    className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/95 via-white to-brand-50 p-3.5 sm:p-4 space-y-3 shadow-2xs transition-all"
                   >
                     {/* Line 1: Profile avatar, name, and full email (break-all, no overflow) */}
                     <div className="flex items-start gap-3 min-w-0">
@@ -426,7 +426,7 @@ export default function AdminOverviewView({
                     {/* Line 2: Approval Needed status & Registration time on left, Approve / Remove action buttons on right */}
                     <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-emerald-100">
                       <div className="flex flex-col xs:flex-row xs:items-center gap-1.5 xs:gap-2.5 min-w-0">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100/60 text-[#006a4e] border border-emerald-300/70 shrink-0 w-fit">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100/60 text-brand-700 border border-emerald-300/70 shrink-0 w-fit">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse shrink-0" />
                           <span>{isBn ? "অনুমোদন প্রয়োজন" : "Approval Needed"}</span>
                         </span>
@@ -462,7 +462,7 @@ export default function AdminOverviewView({
                           aria-label={isBn ? "অনুমোদন করুন" : "Approve Member"}
                           disabled={busyUserId === pendingUser.id}
                           onClick={() => handleApproveUser(pendingUser.id)}
-                          className="h-8 w-8 rounded-xl bg-[#006a4e] hover:bg-[#00523c] active:scale-95 text-white flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+                          className="h-8 w-8 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 text-white flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
                         >
                           {busyUserId === pendingUser.id ? (
                             <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />

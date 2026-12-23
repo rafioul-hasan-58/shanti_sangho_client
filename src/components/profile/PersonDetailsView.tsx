@@ -88,16 +88,16 @@ export default function PersonDetailsView({
   };
 
   return (
-    <div className="min-h-screen bg-[#F7FAF7] text-[#17201C] overflow-x-clip">
+    <div className="min-h-screen bg-chalk text-pitch overflow-x-clip">
       {/* Top Editorial Utility & Breadcrumb Strip */}
       <nav
         aria-label={isBn ? "ব্রেডক্রাম্ব" : "Breadcrumb"}
-        className="border-b border-[#006B50]/12 bg-[#F7FAF7]/95 backdrop-blur-xs"
+        className="border-b border-pitch/[.12] bg-chalk/95 backdrop-blur-xs"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           <Link
             href={backHref}
-            className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#006B50] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006B50]"
+            className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pitch"
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1 motion-reduce:transform-none" />
             <span className="relative">
@@ -110,7 +110,7 @@ export default function PersonDetailsView({
                 : "Back to Committee"}
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 -bottom-0.5 h-px bg-[#006B50] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 motion-reduce:hidden"
+                className="absolute inset-x-0 -bottom-0.5 h-px bg-pitch origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 motion-reduce:hidden"
               />
             </span>
           </Link>
@@ -120,7 +120,7 @@ export default function PersonDetailsView({
               <li>
                 <Link
                   href={`/${locale}`}
-                  className="hover:text-[#006B50] transition-colors"
+                  className="hover:text-brand-700 transition-colors"
                 >
                   {isBn ? "হোম" : "Home"}
                 </Link>
@@ -131,7 +131,7 @@ export default function PersonDetailsView({
               <li>
                 <Link
                   href={backHref}
-                  className="hover:text-[#006B50] transition-colors"
+                  className="hover:text-brand-700 transition-colors"
                 >
                   {person.type === "pioneer"
                     ? isBn
@@ -147,7 +147,7 @@ export default function PersonDetailsView({
               </li>
               <li
                 aria-current="page"
-                className="font-semibold text-[#17201C] truncate max-w-[180px]"
+                className="font-semibold text-pitch truncate max-w-[180px]"
               >
                 {name}
               </li>
@@ -157,11 +157,11 @@ export default function PersonDetailsView({
               type="button"
               onClick={handleCopyLink}
               aria-label={isBn ? "প্রোফাইল লিংক কপি করুন" : "Copy profile link"}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#006B50]/20 bg-white/80 hover:border-[#006B50] hover:bg-white text-[11px] font-semibold text-[#006B50] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-pitch/20 bg-white/80 hover:border-pitch hover:bg-white text-[11px] font-semibold text-brand-700 transition-all duration-200 cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-[#006B50]" />
+                  <Check className="w-3.5 h-3.5 text-brand-700" />
                   <span>{isBn ? "কপি হয়েছে" : "Copied"}</span>
                 </>
               ) : (
@@ -178,11 +178,11 @@ export default function PersonDetailsView({
       </nav>
 
       {/* Editorial Hero Header */}
-      <header className="relative bg-[#EFF5EF] border-b border-[#006B50]/12 overflow-hidden">
+      <header className="relative bg-[#EFF5EF] border-b border-pitch/[.12] overflow-hidden">
         {/* Subtle Decorative Sage & Antique Gold Background Accents */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(0,107,80,0.07),transparent_52%),radial-gradient(circle_at_14%_85%,rgba(179,139,63,0.06),transparent_48%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,theme(colors.pitch/7%),transparent_52%),radial-gradient(circle_at_14%_85%,rgba(179,139,63,0.06),transparent_48%)]"
         />
         <div
           aria-hidden="true"
@@ -200,10 +200,10 @@ export default function PersonDetailsView({
                   className="hidden sm:block absolute -inset-2.5 rounded-2xl border border-[#B38B3F]/30 pointer-events-none"
                 />
                 <div
-                  className={`relative aspect-[4/5] w-full rounded-xl overflow-hidden shadow-[0_18px_42px_-16px_rgba(0,45,33,0.2)] ring-1 ${
+                  className={`relative aspect-[4/5] w-full rounded-xl overflow-hidden shadow-[0_18px_42px_-16px_theme(colors.pitch/20%)] ring-1 ${
                     person.type === "pioneer"
                       ? "bg-[#DDECE0] ring-[#B38B3F]/45"
-                      : "bg-[#E4EFE6] ring-[#006B50]/20"
+                      : "bg-[#E4EFE6] ring-pitch/20"
                   }`}
                 >
                   <Image
@@ -222,7 +222,7 @@ export default function PersonDetailsView({
             {/* Editorial Typography & Quote Column */}
             <div className="md:col-span-7 lg:col-span-8 text-center md:text-left min-w-0 animate-editorial-fade-up">
               {/* Role & Pioneer Classification Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full border border-[#006B50]/20 bg-white/75 text-[#006B50]">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full border border-pitch/20 bg-white/75 text-brand-700">
                 <span
                   aria-hidden="true"
                   className="w-1.5 h-1.5 rotate-45 bg-[#B38B3F] shrink-0"
@@ -234,7 +234,7 @@ export default function PersonDetailsView({
 
               {/* Primary Name & Bengali/Secondary Name */}
               <div className="mt-5">
-                <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-[#17201C] tracking-[-0.025em] leading-[1.08] break-words">
+                <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-pitch tracking-[-0.025em] leading-[1.08] break-words">
                   {name}
                 </h1>
                 {secondaryName && secondaryName !== name && (
@@ -270,18 +270,18 @@ export default function PersonDetailsView({
         </div>
 
         {/* Profile Information Strip (Single Source of Truth, No Card Clutter) */}
-        <div className="relative border-t border-[#006B50]/12 bg-[#F7FAF7]/90">
-          <dl className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#006B50]/12">
+        <div className="relative border-t border-pitch/[.12] bg-chalk/90">
+          <dl className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-pitch/[.12]">
             <div className="py-4 sm:py-5 pr-3 md:px-6 md:first:pl-0 flex items-start gap-3 min-w-0">
               <Award
-                className="w-4 h-4 text-[#006B50] mt-0.5 shrink-0"
+                className="w-4 h-4 text-brand-700 mt-0.5 shrink-0"
                 aria-hidden="true"
               />
               <div className="min-w-0">
                 <dt className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#557065]">
                   {isBn ? "ক্লাবে পদবি" : "Designation"}
                 </dt>
-                <dd className="mt-0.5 text-sm sm:text-[15px] font-semibold text-[#17201C] break-words">
+                <dd className="mt-0.5 text-sm sm:text-[15px] font-semibold text-pitch break-words">
                   {role}
                 </dd>
               </div>
@@ -296,7 +296,7 @@ export default function PersonDetailsView({
                 <dt className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#557065]">
                   {isBn ? "যোগদানের বছর" : "Joined"}
                 </dt>
-                <dd className="mt-0.5 text-sm sm:text-[15px] font-semibold text-[#17201C] break-words">
+                <dd className="mt-0.5 text-sm sm:text-[15px] font-semibold text-pitch break-words">
                   {person.joiningYear || (isBn ? "তথ্য নেই" : "N/A")}
                 </dd>
               </div>
@@ -311,7 +311,7 @@ export default function PersonDetailsView({
                 <dt className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#557065]">
                   {isBn ? "রক্তের গ্রুপ" : "Blood Group"}
                 </dt>
-                <dd className="mt-0.5 text-sm sm:text-[15px] font-semibold text-[#17201C]">
+                <dd className="mt-0.5 text-sm sm:text-[15px] font-semibold text-pitch">
                   {bloodDisplay}
                 </dd>
               </div>
@@ -319,14 +319,14 @@ export default function PersonDetailsView({
 
             <div className="py-4 sm:py-5 pl-3 md:px-6 md:last:pr-0 flex items-start gap-3 min-w-0">
               <MapPin
-                className="w-4 h-4 text-[#006B50] mt-0.5 shrink-0"
+                className="w-4 h-4 text-brand-700 mt-0.5 shrink-0"
                 aria-hidden="true"
               />
               <div className="min-w-0">
                 <dt className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#557065]">
                   {isBn ? "গ্রাম / এলাকা" : "Village"}
                 </dt>
-                <dd className="mt-0.5 text-sm sm:text-[15px] font-semibold text-[#17201C] break-words">
+                <dd className="mt-0.5 text-sm sm:text-[15px] font-semibold text-pitch break-words">
                   {village}
                 </dd>
               </div>
@@ -350,7 +350,7 @@ export default function PersonDetailsView({
                 </span>
                 <h2
                   id="biography-heading"
-                  className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#17201C] tracking-tight leading-snug"
+                  className="mt-2 font-display text-2xl sm:text-3xl font-bold text-pitch tracking-tight leading-snug"
                 >
                   {isBn
                     ? "অভিভাষণ ও নেতৃত্বের ইতিবৃত্ত"
@@ -360,7 +360,7 @@ export default function PersonDetailsView({
                   aria-hidden="true"
                   className="mt-4 flex items-center gap-1.5"
                 >
-                  <span className="h-[2px] w-12 bg-[#006B50]" />
+                  <span className="h-[2px] w-12 bg-pitch" />
                   <span className="h-[2px] w-4 bg-[#B38B3F]" />
                 </div>
                 <p className="mt-4 text-xs sm:text-sm text-[#52635B] leading-relaxed">
@@ -382,7 +382,7 @@ export default function PersonDetailsView({
           <RevealOnScroll>
             <section
               aria-labelledby="responsibilities-heading"
-              className="border-t border-[#006B50]/12 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+              className="border-t border-pitch/[.12] py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
             >
               <div className="lg:col-span-4">
                 <span className="text-xs font-mono font-bold tracking-[0.22em] text-[#B38B3F]">
@@ -390,7 +390,7 @@ export default function PersonDetailsView({
                 </span>
                 <h2
                   id="responsibilities-heading"
-                  className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#17201C] tracking-tight leading-snug"
+                  className="mt-2 font-display text-2xl sm:text-3xl font-bold text-pitch tracking-tight leading-snug"
                 >
                   {isBn
                     ? "প্রধান দায়িত্ব ও সাংগঠনিক অবদান"
@@ -400,7 +400,7 @@ export default function PersonDetailsView({
                   aria-hidden="true"
                   className="mt-4 flex items-center gap-1.5"
                 >
-                  <span className="h-[2px] w-12 bg-[#006B50]" />
+                  <span className="h-[2px] w-12 bg-pitch" />
                   <span className="h-[2px] w-4 bg-[#B38B3F]" />
                 </div>
               </div>
@@ -421,20 +421,20 @@ export default function PersonDetailsView({
                       {!isLast && (
                         <span
                           aria-hidden="true"
-                          className="absolute left-[15px] sm:left-[19px] top-9 bottom-0 w-px bg-[#006B50]/18"
+                          className="absolute left-[15px] sm:left-[19px] top-9 bottom-0 w-px bg-pitch/[.18]"
                         />
                       )}
 
                       <span
                         aria-hidden="true"
-                        className="absolute left-0 top-0.5 w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-[#B38B3F]/45 bg-[#F7FAF7] text-[#006B50] group-hover:bg-[#006B50] group-hover:border-[#006B50] group-hover:text-white flex items-center justify-center font-mono text-xs font-bold transition-colors duration-300"
+                        className="absolute left-0 top-0.5 w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-[#B38B3F]/45 bg-chalk text-brand-700 group-hover:bg-pitch group-hover:border-pitch group-hover:text-white flex items-center justify-center font-mono text-xs font-bold transition-colors duration-300"
                       >
                         {stepLabel}
                       </span>
 
-                      <div className="pt-1 pb-6 border-b border-[#006B50]/10 group-last:border-b-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none">
+                      <div className="pt-1 pb-6 border-b border-pitch/10 group-last:border-b-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none">
                         {heading && (
-                          <h3 className="text-sm sm:text-base font-bold text-[#17201C] mb-1">
+                          <h3 className="text-sm sm:text-base font-bold text-pitch mb-1">
                             {heading}
                           </h3>
                         )}
@@ -455,7 +455,7 @@ export default function PersonDetailsView({
           <RevealOnScroll>
             <section
               aria-labelledby="more-leaders-heading"
-              className="border-t border-[#006B50]/12 pt-12 sm:pt-16 space-y-8"
+              className="border-t border-pitch/[.12] pt-12 sm:pt-16 space-y-8"
             >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
@@ -464,7 +464,7 @@ export default function PersonDetailsView({
                   </span>
                   <h2
                     id="more-leaders-heading"
-                    className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-[#17201C] tracking-tight"
+                    className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-pitch tracking-tight"
                   >
                     {isBn ? "আরও নেতৃবৃন্দ ও অগ্রদূত" : "Explore More Leaders"}
                   </h2>
@@ -472,13 +472,13 @@ export default function PersonDetailsView({
 
                 <Link
                   href={`/${locale}#pioneer-of-peace`}
-                  className="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#006B50] self-start sm:self-auto"
+                  className="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand-700 self-start sm:self-auto"
                 >
                   <span className="relative">
                     {isBn ? "সকল শান্তির অগ্রদূত দেখুন" : "View All Pioneers"}
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-0.5 h-px bg-[#006B50] origin-left scale-x-100 group-hover:bg-[#B38B3F] transition-colors duration-300"
+                      className="absolute inset-x-0 -bottom-0.5 h-px bg-pitch origin-left scale-x-100 group-hover:bg-[#B38B3F] transition-colors duration-300"
                     />
                   </span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none" />
@@ -494,9 +494,9 @@ export default function PersonDetailsView({
                     <Link
                       key={other.id}
                       href={`/${locale}/${other.slug}`}
-                      className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006B50] rounded-xl"
+                      className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pitch rounded-xl"
                     >
-                      <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#E5EFE7] ring-1 ring-[#006B50]/12 group-hover:ring-[#006B50]/45 transition-all duration-300">
+                      <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#E5EFE7] ring-1 ring-pitch/[.12] group-hover:ring-pitch/45 transition-all duration-300">
                         <Image
                           src={other.image}
                           alt={otherName}
@@ -508,7 +508,7 @@ export default function PersonDetailsView({
                       </div>
 
                       <div className="mt-3 space-y-0.5">
-                        <h3 className="text-sm font-bold text-[#17201C] group-hover:text-[#006B50] transition-colors line-clamp-1">
+                        <h3 className="text-sm font-bold text-pitch group-hover:text-brand-700 transition-colors line-clamp-1">
                           {otherName}
                         </h3>
                         <p className="text-xs text-[#52635B] font-medium line-clamp-1">
@@ -541,7 +541,7 @@ function renderFormattedBio(text: string) {
             key={pIdx}
             className={
               isLead
-                ? "text-base sm:text-[18.5px] text-[#17201C] leading-[1.82] font-medium"
+                ? "text-base sm:text-[18.5px] text-pitch leading-[1.82] font-medium"
                 : "text-[15px] sm:text-[16.5px] text-[#283630] leading-[1.85]"
             }
           >
@@ -550,7 +550,7 @@ function renderFormattedBio(text: string) {
                 return (
                   <strong
                     key={idx}
-                    className="font-bold text-[#006B50] bg-[#006B50]/[0.06] px-1 py-0.5 rounded-[3px]"
+                    className="font-bold text-brand-700 bg-pitch/[0.06] px-1 py-0.5 rounded-[3px]"
                   >
                     {part.slice(2, -2)}
                   </strong>

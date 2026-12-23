@@ -250,10 +250,10 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h2 className="text-xl sm:text-2xl font-black text-[#12231d]">
+            <h2 className="text-xl sm:text-2xl font-black text-pitch">
               {isBn ? "ক্লাব ব্যয় ও খরচের চিত্র" : "Expenditure Overview"}
             </h2>
-            <span className="px-2 py-0.5 rounded-md bg-[#006a4e]/10 text-[#006a4e] text-xs font-bold">
+            <span className="px-2 py-0.5 rounded-md bg-pitch/10 text-brand-700 text-xs font-bold">
               {mode === "monthly" ? (isBn ? "৬ মাস" : "6 Months") : (isBn ? "৫ বছর" : "5 Years")}
             </span>
           </div>
@@ -261,7 +261,7 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
           {/* Visible Range Total Highlight */}
           <p className="text-xs sm:text-sm text-slate-500 font-medium">
             <span>{isBn ? "নির্বাচিত মেয়াদের মোট ব্যয়:" : "Visible Range Total:"} </span>
-            <span className="font-extrabold text-[#006a4e] text-base sm:text-lg ml-1">
+            <span className="font-extrabold text-brand-700 text-base sm:text-lg ml-1">
               {formatBDT(visibleTotal)}
             </span>
           </p>
@@ -280,7 +280,7 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
               role="tab"
               aria-selected={mode === "monthly"}
               onClick={() => setMode("monthly")}
-              style={mode === "monthly" ? { backgroundColor: "#f2b705", color: "#12231d" } : undefined}
+              style={mode === "monthly" ? { backgroundColor: "var(--secondary)", color: "var(--text)" } : undefined}
               className={`flex-1 md:flex-initial px-2 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer text-center truncate ${
                 mode === "monthly"
                   ? "shadow-xs font-black"
@@ -295,7 +295,7 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
               role="tab"
               aria-selected={mode === "yearly"}
               onClick={() => setMode("yearly")}
-              style={mode === "yearly" ? { backgroundColor: "#f2b705", color: "#12231d" } : undefined}
+              style={mode === "yearly" ? { backgroundColor: "var(--secondary)", color: "var(--text)" } : undefined}
               className={`flex-1 md:flex-initial px-2 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer text-center truncate ${
                 mode === "yearly"
                   ? "shadow-xs font-black"
@@ -389,7 +389,7 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
           <button
             type="button"
             onClick={fetchData}
-            className="px-4 py-2 rounded-xl bg-[#006a4e] text-white text-xs font-bold hover:bg-[#004d38] transition-colors shadow-xs"
+            className="px-4 py-2 rounded-xl bg-pitch text-white text-xs font-bold hover:bg-brand-950 transition-colors shadow-xs"
           >
             {isBn ? "পুনরায় চেষ্টা করুন" : "Try Again"}
           </button>
@@ -441,7 +441,7 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
                       }}
                     />
                     <Tooltip
-                      cursor={{ fill: "rgba(0, 106, 78, 0.04)" }}
+                      cursor={{ fill: "color-mix(in srgb, var(--primary) 5%, transparent)" }}
                       content={({ active, payload, label }) => {
                         if (!active || !payload || payload.length === 0) return null;
 
@@ -454,7 +454,7 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
                           <div className="bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-slate-200 text-xs min-w-[210px] space-y-2">
                             <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
                               <span className="font-extrabold text-slate-900">{label}</span>
-                              <span className="font-black text-[#006a4e]">
+                              <span className="font-black text-brand-700">
                                 {formatBDT(totalAmount)}
                               </span>
                             </div>
@@ -543,7 +543,7 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
                   <span>{isBn ? "খাতওয়ারী ব্যয়ের অনুপাত (Category Share)" : "Category Share & Breakdown"}</span>
                   <span className="text-xs text-slate-400 font-medium">({rangeLabel})</span>
                 </h3>
-                <span className="text-xs font-extrabold text-[#006a4e] shrink-0">
+                <span className="text-xs font-extrabold text-brand-700 shrink-0">
                   100% {isBn ? "হিসাব" : "Allocated"}
                 </span>
               </div>
@@ -578,7 +578,7 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
                   <span className="text-[10px] font-bold text-slate-400 uppercase">
                     {isBn ? "মোট" : "TOTAL"}
                   </span>
-                  <span className="text-xs font-black text-[#12231d]">
+                  <span className="text-xs font-black text-pitch">
                     {formatBDT(visibleTotal)}
                   </span>
                 </div>
@@ -604,7 +604,7 @@ export default function ExpenseChart({ locale = "en" }: ExpenseChartProps) {
                       </span>
                     </div>
 
-                    <p className="text-sm font-black text-[#12231d]">
+                    <p className="text-sm font-black text-pitch">
                       {formatBDT(item.amount)}
                     </p>
 

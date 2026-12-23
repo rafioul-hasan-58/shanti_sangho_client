@@ -76,11 +76,11 @@ export default function UserPaginationBar({
       <div className="flex flex-wrap items-center gap-2 text-slate-600">
         <p className="font-medium">
           {isBn ? "দেখানো হচ্ছে " : "Showing "}
-          <span className="font-extrabold text-[#006a4e]">
+          <span className="font-extrabold text-brand-700">
             {startIndex} - {endIndex}
           </span>
           {isBn ? " / মোট " : " of "}
-          <span className="font-extrabold text-[var(--text)]">{meta.total}</span>{" "}
+          <span className="font-extrabold text-pitch">{meta.total}</span>{" "}
           {entityLabel}
         </p>
 
@@ -121,7 +121,7 @@ export default function UserPaginationBar({
             type="button"
             disabled={!meta.hasPreviousPage || loading}
             onClick={() => onPageChange(Math.max(1, meta.page - 1))}
-            className="h-8 px-2.5 rounded-xl border border-emerald-200/80 bg-white hover:bg-emerald-50 hover:border-[#006a4e]/35 text-[var(--text)] font-bold inline-flex items-center gap-1 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="h-8 px-2.5 rounded-xl border border-emerald-200/80 bg-white hover:bg-emerald-50 hover:border-pitch/35 text-pitch font-bold inline-flex items-center gap-1 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <span>‹</span>
             <span>{isBn ? "পূর্ববর্তী" : "Prev"}</span>
@@ -143,8 +143,8 @@ export default function UserPaginationBar({
                 onClick={() => onPageChange(item)}
                 aria-current={item === meta.page ? "page" : undefined}
                 className={`h-8 min-w-[32px] px-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer disabled:cursor-not-allowed ${item === meta.page
-                    ? "bg-[#006a4e] text-white shadow-xs shadow-[#006a4e]/25"
-                    : "bg-white border border-emerald-200/80 text-[var(--text)] hover:bg-emerald-50 hover:border-[#006a4e]/35 hover:text-[#006a4e]"
+                    ? "bg-pitch text-white shadow-xs shadow-pitch/25"
+                    : "bg-white border border-emerald-200/80 text-pitch hover:bg-emerald-50 hover:border-pitch/35 hover:text-brand-700"
                   }`}
               >
                 {item}
@@ -156,7 +156,7 @@ export default function UserPaginationBar({
             type="button"
             disabled={!meta.hasNextPage || loading}
             onClick={() => onPageChange(meta.page + 1)}
-            className="h-8 px-2.5 rounded-xl border border-emerald-200/80 bg-white hover:bg-emerald-50 hover:border-[#006a4e]/35 text-[var(--text)] font-bold inline-flex items-center gap-1 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="h-8 px-2.5 rounded-xl border border-emerald-200/80 bg-white hover:bg-emerald-50 hover:border-pitch/35 text-pitch font-bold inline-flex items-center gap-1 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <span>{isBn ? "পরবর্তী" : "Next"}</span>
             <span>›</span>

@@ -309,9 +309,9 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
       {!isOpen && (
         <div className={`absolute inset-0 pointer-events-none -z-10 flex items-center justify-center motion-reduce:hidden ${isHome ? "md:hidden" : ""}`}>
           {/* Radiation Wave 1 (Brand Green) */}
-          <span className="absolute w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#006a4e]/70 animate-radiate-1" />
+          <span className="absolute w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-pitch/70 animate-radiate-1" />
           {/* Radiation Wave 2 (Vibrant Green) */}
-          <span className="absolute w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#007a5a]/60 animate-radiate-2" />
+          <span className="absolute w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-brand-700/60 animate-radiate-2" />
           {/* Ambient outer glow */}
           <span className="absolute -inset-3 rounded-full bg-emerald-400/30 blur-md animate-pulse" />
         </div>
@@ -323,18 +323,10 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
         ref={chatButton}
         aria-label={isOpen ? labels.close : labels.open}
         aria-expanded={isOpen}
-        style={
-          isOpen
-            ? { backgroundColor: "#005a42" }
-            : {
-                background:
-                  "linear-gradient(135deg, #005a42 0%, #006a4e 40%, #007a5a 75%, #008f6b 100%)",
-              }
-        }
         className={`relative group w-14 h-14 sm:w-15 sm:h-15 rounded-full flex items-center justify-center border-[2.5px] border-white transition-all duration-300 transform active:scale-95 cursor-pointer ${
           isOpen
-            ? "text-white rotate-90 shadow-2xl ring-4 ring-white/40"
-            : "text-white hover:scale-105 shadow-[0_8px_24px_rgba(0,106,78,0.42),0_4px_12px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_28px_rgba(0,106,78,0.55),0_6px_16px_rgba(0,0,0,0.3)]"
+            ? "bg-brand-950 text-white rotate-90 shadow-2xl ring-4 ring-white/40"
+            : "bg-gradient-to-br from-pitch to-brand-700 text-white hover:scale-105 shadow-xl shadow-pitch/35 hover:shadow-2xl hover:shadow-pitch/45"
         }`}
       >
         {isOpen ? (
@@ -373,8 +365,8 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
       {/* Chatbot Popup Window */}
       {isOpen && (
         <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[390px] md:w-[410px] h-[540px] max-h-[82vh] rounded-3xl bg-white border border-brand-200 shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
-          {/* Header (Styled with Nav Color #006a4e) */}
-          <div className="bg-[#006a4e] text-white px-5 py-4 flex items-center justify-between border-b-2 border-white/20 shadow-md">
+          {/* Chat header */}
+          <div className="bg-pitch text-white px-5 py-4 flex items-center justify-between border-b-2 border-white/20 shadow-md">
             <div className="flex items-center gap-3">
               {/* Crest Logo */}
               <div className="relative w-10 h-10 rounded-full bg-white p-1 shadow-sm ring-2 ring-white/50 shrink-0 flex items-center justify-center">
@@ -432,7 +424,7 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
                 <div
                   className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-xs font-sans whitespace-pre-line ${
                     msg.sender === "user"
-                      ? "bg-[#006a4e] text-white rounded-tr-xs"
+                      ? "bg-pitch text-white rounded-tr-xs"
                       : "bg-white text-pitch border border-brand-200/90 rounded-tl-xs"
                   }`}
                 >
@@ -444,7 +436,7 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
                       <Link
                         href={msg.quickAction.href}
                         onClick={() => setIsOpen(false)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006a4e] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:underline"
                       >
                         <span>{msg.quickAction.label}</span>
                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -463,16 +455,16 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
             {/* Typing Indicator */}
             {isTyping && (
               <div className="flex items-center gap-1.5 bg-white border border-brand-200 rounded-2xl rounded-tl-xs px-4 py-3 w-18 shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#006a4e] animate-bounce" style={{ animationDelay: "0ms" }} />
-                <span className="w-2 h-2 rounded-full bg-[#006a4e] animate-bounce" style={{ animationDelay: "150ms" }} />
-                <span className="w-2 h-2 rounded-full bg-[#006a4e] animate-bounce" style={{ animationDelay: "300ms" }} />
+                <span className="w-2 h-2 rounded-full bg-pitch animate-bounce" style={{ animationDelay: "0ms" }} />
+                <span className="w-2 h-2 rounded-full bg-pitch animate-bounce" style={{ animationDelay: "150ms" }} />
+                <span className="w-2 h-2 rounded-full bg-pitch animate-bounce" style={{ animationDelay: "300ms" }} />
               </div>
             )}
 
             {/* Suggested Question Cards directly on the screen (No horizontal slide) */}
             {messages.length <= 1 && (
               <div className="pt-1 pb-1 space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                <p className="text-[11px] font-bold text-[#006a4e] flex items-center gap-1.5 px-1">
+                <p className="text-[11px] font-bold text-brand-700 flex items-center gap-1.5 px-1">
                   <span>💡</span>
                   <span>
                     {isBn ? "প্রয়োজনীয় কিছু প্রশ্ন (ট্যাপ করে উত্তর জানুন):" : "Suggested Questions (Tap to ask):"}
@@ -484,7 +476,7 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
                       key={idx}
                       type="button"
                       onClick={() => handleSend(p.query)}
-                      className="w-full text-left flex items-center justify-between gap-3 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#006a4e] text-pitch hover:text-white border border-brand-200/90 hover:border-[#006a4e] shadow-2xs hover:shadow-sm transition-all duration-200 cursor-pointer group"
+                      className="w-full text-left flex items-center justify-between gap-3 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-white hover:bg-pitch text-pitch hover:text-white border border-brand-200/90 hover:border-pitch shadow-2xs hover:shadow-sm transition-all duration-200 cursor-pointer group"
                     >
                       <span className="flex items-center gap-2">
                         <span>{p.label}</span>
@@ -525,14 +517,14 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
                 }
               }}
               placeholder={isBn ? "আপনার প্রশ্ন লিখুন..." : "Type your question..."}
-              className="flex-1 bg-brand-50/70 text-pitch text-sm px-4 py-2.5 rounded-2xl border border-brand-200 focus:bg-white focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 outline-none transition-all placeholder-brand-400"
+              className="flex-1 bg-brand-50/70 text-pitch text-sm px-4 py-2.5 rounded-2xl border border-brand-200 focus:bg-white focus:border-pitch focus:ring-2 focus:ring-pitch/20 outline-none transition-all placeholder-brand-400"
             />
             <button
               type="submit"
               disabled={!input.trim()}
               className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-200 active:scale-95 shadow-xs ${
                 input.trim()
-                  ? "bg-[#006a4e] hover:bg-[#005a42] text-white cursor-pointer hover:shadow-md hover:scale-105"
+                  ? "bg-pitch hover:bg-brand-950 text-white cursor-pointer hover:shadow-md hover:scale-105"
                   : "bg-brand-100 text-brand-300 cursor-not-allowed opacity-60"
               }`}
               aria-label="Send message"

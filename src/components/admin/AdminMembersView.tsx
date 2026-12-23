@@ -133,8 +133,8 @@ export default function AdminMembersView({
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-[#12231d] flex items-center gap-2.5">
-            <Users className="w-6 h-6 text-[#006a4e]" />
+          <h1 className="text-xl sm:text-2xl font-black text-pitch flex items-center gap-2.5">
+            <Users className="w-6 h-6 text-brand-700" />
             <span>
               {isPioneerMode
                 ? isBn
@@ -159,7 +159,7 @@ export default function AdminMembersView({
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           <UserPlus className="w-4 h-4" />
           <span>
@@ -185,7 +185,7 @@ export default function AdminMembersView({
             placeholder={
               isBn ? "নাম বা পদবী দিয়ে খুঁজুন..." : "Search by name or role..."
             }
-            className="w-full h-10 pl-9 pr-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#006a4e] outline-none transition-all"
+            className="w-full h-10 pl-9 pr-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pitch outline-none transition-all"
           />
         </div>
 
@@ -199,7 +199,7 @@ export default function AdminMembersView({
       {/* Loading State */}
       {loading && (
         <div className="py-20 flex flex-col items-center justify-center space-y-3 bg-white rounded-3xl border border-slate-200">
-          <Loader2 className="w-8 h-8 text-[#006a4e] animate-spin" />
+          <Loader2 className="w-8 h-8 text-brand-700 animate-spin" />
           <p className="text-xs font-bold text-slate-500">
             {isBn ? "সদস্যদের তথ্য লোড হচ্ছে..." : "Loading members..."}
           </p>
@@ -214,7 +214,7 @@ export default function AdminMembersView({
           <button
             type="button"
             onClick={loadMembers}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#006a4e] text-white text-xs font-bold hover:bg-[#004d38] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-pitch text-white text-xs font-bold hover:bg-brand-950 transition-colors"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>{isBn ? "পুনরায় চেষ্টা করুন" : "Retry"}</span>
@@ -236,7 +236,7 @@ export default function AdminMembersView({
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#006a4e] text-white text-xs font-bold hover:bg-[#004d38] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-pitch text-white text-xs font-bold hover:bg-brand-950 transition-colors"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>{isBn ? "প্রথম সদস্য যোগ করুন" : "Add First Member"}</span>
@@ -255,7 +255,7 @@ export default function AdminMembersView({
               <div>
                 {/* Header: Photo and Badges */}
                 <div className="flex items-start gap-3.5 mb-3.5">
-                  <div className="relative w-16 h-16 rounded-full overflow-hidden ring-3 ring-[#006a4e]/20 bg-[#006a4e] shrink-0">
+                  <div className="relative w-16 h-16 rounded-full overflow-hidden ring-3 ring-pitch/20 bg-pitch shrink-0">
                     {member.image ? (
                       <Image
                         src={member.image}
@@ -275,7 +275,7 @@ export default function AdminMembersView({
                     <h3 className="font-bold text-slate-900 text-sm truncate">
                       {isBn ? member.nameBn || member.nameEn : member.nameEn}
                     </h3>
-                    <p className="text-xs text-[#006a4e] font-semibold truncate mt-0.5">
+                    <p className="text-xs text-brand-700 font-semibold truncate mt-0.5">
                       {isBn ? member.roleBn || member.roleEn : member.roleEn}
                     </p>
 
@@ -319,7 +319,7 @@ export default function AdminMembersView({
                 <Link
                   href={`/${locale}/${member.slug}`}
                   target="_blank"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#006a4e] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:underline"
                 >
                   <span>{isBn ? "প্রোফাইল" : "View"}</span>
                   <ExternalLink className="w-3 h-3" />

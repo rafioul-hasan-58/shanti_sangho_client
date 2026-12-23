@@ -55,7 +55,7 @@ export default function MobileNavSheet({
         role="dialog"
         aria-modal="true"
         aria-label={parentTitle}
-        className="relative z-10 w-full rounded-t-3xl bg-white border-t border-[#006a4e]/20 shadow-2xl pb-6 pt-3 px-4 animate-sheet-up"
+        className="relative z-10 w-full rounded-t-3xl bg-white border-t border-pitch/20 shadow-2xl pb-6 pt-3 px-4 animate-sheet-up"
       >
         {/* Drag Handle */}
         <div
@@ -66,10 +66,10 @@ export default function MobileNavSheet({
         {/* Sheet Header */}
         <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="h-9 w-9 rounded-xl bg-[#006a4e] text-[#f2b705] flex items-center justify-center shrink-0">
+            <span className="h-9 w-9 rounded-xl bg-pitch text-gold flex items-center justify-center shrink-0">
               <Icon className="w-5 h-5" />
             </span>
-            <h2 className="text-base font-black text-[#12231d] truncate leading-relaxed">
+            <h2 className="text-base font-black text-pitch truncate leading-relaxed">
               {parentTitle}
             </h2>
           </div>
@@ -80,7 +80,7 @@ export default function MobileNavSheet({
             aria-label={
               isBn ? ADMIN_UI_COPY.closeSheetBn : ADMIN_UI_COPY.closeSheetEn
             }
-            className="h-9 w-9 rounded-xl bg-[#f7f4ea] hover:bg-[#006a4e]/10 text-[#12231d] flex items-center justify-center font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="h-9 w-9 rounded-xl bg-chalk hover:bg-pitch/10 text-pitch flex items-center justify-center font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-gold"
           >
             ✕
           </button>
@@ -98,16 +98,16 @@ export default function MobileNavSheet({
                 href={withLocaleHref(child.href, locale)}
                 onClick={onClose}
                 aria-current={active ? "page" : undefined}
-                className={`min-h-[52px] w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border text-sm transition-all focus-visible:ring-2 focus-visible:ring-[#f2b705] ${
+                className={`min-h-[52px] w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border text-sm transition-all focus-visible:ring-2 focus-visible:ring-gold ${
                   active
-                    ? "bg-[#006a4e] border-[#006a4e] text-white font-bold shadow-sm"
-                    : "bg-[#f7f4ea]/70 border-[#006a4e]/15 text-[#12231d] font-semibold hover:bg-[#006a4e]/10"
+                    ? "bg-pitch border-pitch text-white font-bold shadow-sm"
+                    : "bg-chalk/70 border-pitch/15 text-pitch font-semibold hover:bg-pitch/10"
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   <span
                     className={`w-2 h-2 rounded-full shrink-0 ${
-                      active ? "bg-[#f2b705]" : "bg-[#006a4e]/40"
+                      active ? "bg-gold" : "bg-pitch/40"
                     }`}
                   />
                   <span className="truncate leading-relaxed">{childLabel}</span>
@@ -118,8 +118,8 @@ export default function MobileNavSheet({
                     <span
                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold leading-relaxed ${
                         active
-                          ? "bg-[#f2b705] text-[#12231d]"
-                          : "bg-[#f2b705]/25 border border-[#f2b705]/60 text-[#12231d]"
+                          ? "bg-gold text-pitch"
+                          : "bg-gold/25 border border-gold/60 text-pitch"
                       }`}
                     >
                       <span aria-hidden="true">🍳</span>
@@ -133,7 +133,7 @@ export default function MobileNavSheet({
                   <svg
                     aria-hidden="true"
                     className={`w-4 h-4 ${
-                      active ? "text-[#f2b705]" : "text-slate-400"
+                      active ? "text-gold" : "text-slate-400"
                     }`}
                     fill="none"
                     viewBox="0 0 24 24"

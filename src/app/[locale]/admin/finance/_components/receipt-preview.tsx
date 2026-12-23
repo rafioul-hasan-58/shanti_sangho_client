@@ -48,7 +48,7 @@ export function ReceiptPreviewModal({
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/80">
           <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[#006a4e]" />
+            <FileText className="w-4 h-4 text-brand-700" />
             <h3 className="font-bold text-sm text-slate-800 truncate">
               {title} {isBn ? "- ভাউচার / রসিদ" : "- Receipt Voucher"}
             </h3>
@@ -112,7 +112,7 @@ export function ReceiptButton({
         onClick={() => setIsOpen(true)}
         aria-label={isBn ? "রসিদ দেখুন" : "View receipt voucher"}
         title={isBn ? "রসিদ দেখুন" : "View receipt voucher"}
-        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#006a4e] border border-emerald-200/60 text-xs font-bold transition-colors cursor-pointer group"
+        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-brand-700 border border-emerald-200/60 text-xs font-bold transition-colors cursor-pointer group"
       >
         <Receipt className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
         <span className="hidden sm:inline">{isBn ? "ভাউচার" : "Receipt"}</span>

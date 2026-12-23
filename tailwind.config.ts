@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const pitch = "#0A3123";
+
 /**
  * THEME FILE: change the green palette here and the whole site updates.
  * Use these names in components (bg-brand-700, text-pitch, etc.)
@@ -19,9 +21,12 @@ const config: Config = {
           600: "#17714A",
           700: "#125A3D",
           800: "#0E4430",
-          900: "#0A3123",
+          900: pitch,
+          950: "#061F17",
         },
-        pitch: "#0A3123", // deepest green, used for text & footer
+        pitch,
+        gold: "#F2B705",
+        flag: "#F42A41",
         lime: "#B6E04A", // accent, use sparingly (buttons, highlights)
         chalk: "#F6FAF5", // page background
       },

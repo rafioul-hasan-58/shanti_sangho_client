@@ -109,19 +109,20 @@ export default function RegisterForm({
               src="/logo.png"
               alt={BRAND_NAME_EN}
               fill
+              sizes="(min-width: 768px) 80px, 48px"
               className="object-contain"
               priority
             />
           </div>
           <span
-            className={`mt-1 md:mt-2 text-[11px] md:text-xs font-bold text-[#006a4e] text-center leading-snug md:leading-relaxed ${
+            className={`mt-1 md:mt-2 text-[11px] md:text-xs font-bold text-brand-700 text-center leading-snug md:leading-relaxed ${
               isBn ? "" : "uppercase tracking-widest"
             }`}
           >
             {isBn ? "সাভারচালা শান্তি সংঘ" : FULL_BRAND_NAME_UPPER_EN}
           </span>
         </Link>
-        <h1 className="font-display text-lg md:text-2xl font-bold text-[#12231d] mt-1.5 md:mt-3 leading-snug md:leading-relaxed">
+        <h1 className="font-display text-lg md:text-2xl font-bold text-pitch mt-1.5 md:mt-3 leading-snug md:leading-relaxed">
           {dict.auth.registerTitle}
         </h1>
         <p className="text-xs sm:text-sm text-gray-500 mt-0.5 md:mt-1 leading-snug md:leading-relaxed">
@@ -179,14 +180,14 @@ export default function RegisterForm({
           {/* Full Name field */}
           <div>
             <label
-              className={`block text-xs font-bold text-[#12231d] mb-1 md:mb-1.5 leading-relaxed ${
+              className={`block text-xs font-bold text-pitch mb-1 md:mb-1.5 leading-relaxed ${
                 isBn ? "" : "uppercase tracking-wider"
               }`}
             >
               {dict.auth.fullName}
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-[#006a4e]/70">
+              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-brand-700/70">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
@@ -197,7 +198,7 @@ export default function RegisterForm({
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder={dict.auth.fullNamePlaceholder}
                 required
-                className="w-full h-10 md:h-12 pl-11 pr-4 rounded-xl border border-gray-200 bg-[#f7f4ea]/40 text-[#12231d] text-sm placeholder:text-gray-400 focus:bg-white focus:border-[#00a67e] focus:ring-2 focus:ring-[#00a67e] transition-all outline-none"
+                className="w-full h-10 md:h-12 pl-11 pr-4 rounded-xl border border-gray-200 bg-chalk/40 text-pitch text-sm placeholder:text-gray-400 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500 transition-all outline-none"
               />
             </div>
           </div>
@@ -205,14 +206,14 @@ export default function RegisterForm({
           {/* Email field */}
           <div>
             <label
-              className={`block text-xs font-bold text-[#12231d] mb-1 md:mb-1.5 leading-relaxed ${
+              className={`block text-xs font-bold text-pitch mb-1 md:mb-1.5 leading-relaxed ${
                 isBn ? "" : "uppercase tracking-wider"
               }`}
             >
               {dict.auth.email}
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-[#006a4e]/70">
+              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-brand-700/70">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
                 </svg>
@@ -223,7 +224,7 @@ export default function RegisterForm({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={dict.auth.emailPlaceholder}
                 required
-                className="w-full h-10 md:h-12 pl-11 pr-4 rounded-xl border border-gray-200 bg-[#f7f4ea]/40 text-[#12231d] text-sm placeholder:text-gray-400 focus:bg-white focus:border-[#00a67e] focus:ring-2 focus:ring-[#00a67e] transition-all outline-none"
+                className="w-full h-10 md:h-12 pl-11 pr-4 rounded-xl border border-gray-200 bg-chalk/40 text-pitch text-sm placeholder:text-gray-400 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500 transition-all outline-none"
               />
             </div>
           </div>
@@ -232,7 +233,7 @@ export default function RegisterForm({
           <div>
             <div className="flex items-center justify-between gap-2 mb-1 md:mb-1.5">
               <label
-                className={`block text-xs font-bold text-[#12231d] leading-relaxed ${
+                className={`block text-xs font-bold text-pitch leading-relaxed ${
                   isBn ? "" : "uppercase tracking-wider"
                 }`}
               >
@@ -243,7 +244,7 @@ export default function RegisterForm({
               </span>
             </div>
             <div className="relative">
-              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-[#006a4e]/70">
+              <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-brand-700/70">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
@@ -255,12 +256,12 @@ export default function RegisterForm({
                 placeholder={dict.auth.passwordPlaceholder}
                 required
                 minLength={6}
-                className="w-full h-10 md:h-12 pl-11 pr-11 rounded-xl border border-gray-200 bg-[#f7f4ea]/40 text-[#12231d] text-sm placeholder:text-gray-400 focus:bg-white focus:border-[#00a67e] focus:ring-2 focus:ring-[#00a67e] transition-all outline-none"
+                className="w-full h-10 md:h-12 pl-11 pr-11 rounded-xl border border-gray-200 bg-chalk/40 text-pitch text-sm placeholder:text-gray-400 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500 transition-all outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-3.5 flex items-center text-gray-500 hover:text-[#12231d] cursor-pointer"
+                className="absolute inset-y-0 right-3.5 flex items-center text-gray-500 hover:text-pitch cursor-pointer"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
@@ -284,7 +285,7 @@ export default function RegisterForm({
               type="checkbox"
               checked={agreeTerms}
               onChange={(e) => setAgreeTerms(e.target.checked)}
-              className="w-4 h-4 shrink-0 rounded border-gray-300 text-[#006a4e] focus:ring-[#00a67e] accent-[#006a4e] cursor-pointer"
+              className="w-4 h-4 shrink-0 rounded border-gray-300 text-brand-700 focus:ring-brand-500 accent-pitch cursor-pointer"
             />
             <label
               htmlFor="agree-terms"
@@ -298,7 +299,7 @@ export default function RegisterForm({
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="h-11 md:h-12 w-full rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white font-semibold text-sm leading-relaxed mt-1 md:mt-2 px-4 shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.99] disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
+            className="h-11 md:h-12 w-full rounded-xl bg-pitch hover:bg-brand-950 text-white font-semibold text-sm leading-relaxed mt-1 md:mt-2 px-4 shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.99] disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
           >
             {loading ? (
               <>
@@ -316,7 +317,7 @@ export default function RegisterForm({
           <span>{dict.auth.haveAccount} </span>
           <Link
             href={`/${locale}/login`}
-            className="font-bold text-[#006a4e] hover:text-[#004d38] hover:underline"
+            className="font-bold text-brand-700 hover:text-brand-950 hover:underline"
           >
             {dict.auth.loginLink}
           </Link>

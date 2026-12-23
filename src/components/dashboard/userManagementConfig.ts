@@ -34,7 +34,7 @@ export const STATUS_BADGE_MAP: Record<
   ACTIVE: {
     labelEn: "Active",
     labelBn: "অ্যাক্টিভ",
-    className: "bg-[#006a4e]/10 text-[var(--primary)] border-[#006a4e]/25",
+    className: "bg-pitch/10 text-brand-700 border-pitch/25",
   },
   SUSPENDED: {
     labelEn: "Suspended",
@@ -75,7 +75,7 @@ export const MEMBERSHIP_BADGE_MAP: Record<
   PERMANENT: {
     labelEn: "Permanent",
     labelBn: "স্থায়ী",
-    className: "bg-emerald-50 text-[#006a4e] border-emerald-200",
+    className: "bg-emerald-50 text-brand-700 border-emerald-200",
   },
   PLAYER_QUOTA: {
     labelEn: "Player Quota",

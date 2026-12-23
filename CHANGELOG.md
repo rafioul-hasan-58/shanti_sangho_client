@@ -1,4 +1,5 @@
 # Changelog
+- Applied the landing page's dark green and gold palette to public pages, account forms, member and admin dashboards, and chat. The club crest spins in navigation and the footer and stays still when reduced motion is enabled.
 - Redesigned the Executive Committee cards with large circular portraits, consistent framing for all 16 members and aligned profile links.
 - Centered sports names and descriptions under their icons. Harun keeps his full tribute, while Roman and Lutfor each have a centered portrait, role and name. Redesigned the digital team's profile cards with larger portraits and two columns on phones.
 - Centered each sports icon on mobile and returned the chat button to the lower-right corner.

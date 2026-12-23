@@ -50,19 +50,19 @@ export default function WelcomeCard({
     <div
       style={{
         background:
-          "linear-gradient(135deg, #004d38 0%, #006a4e 50%, #00a67e 100%)",
+          "linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light))",
       }}
       className="relative overflow-hidden rounded-2xl p-6 sm:p-8 text-white shadow-md border border-emerald-900/20"
     >
       {/* Decorative background subtle glow & crest shape */}
       <div className="absolute -right-8 -bottom-10 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none" />
-      <div className="absolute right-12 top-6 w-32 h-32 rounded-full bg-[#f2b705]/10 blur-xl pointer-events-none" />
+      <div className="absolute right-12 top-6 w-32 h-32 rounded-full bg-gold/10 blur-xl pointer-events-none" />
 
       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           {/* Gold Accent Tag */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 border border-[#f2b705]/40 text-[#f2b705] text-xs font-bold tracking-wide">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#f2b705] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 border border-gold/40 text-gold text-xs font-bold tracking-wide">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
             <span>{resolvedBadge}</span>
           </div>
 
@@ -82,7 +82,7 @@ export default function WelcomeCard({
         <div className="shrink-0 flex flex-col sm:items-end justify-center">
           {rightContent ?? (
             <div className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-right">
-              <p className="text-[11px] font-bold text-[#f2b705] uppercase tracking-wider">
+              <p className="text-[11px] font-bold text-gold uppercase tracking-wider">
                 {isBn ? "আজকের তারিখ" : "TODAY"}
               </p>
               <p className="text-sm font-extrabold text-white">{dateStr}</p>

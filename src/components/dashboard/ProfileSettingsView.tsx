@@ -451,7 +451,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                     cy="50"
                     r="46.5"
                     fill="none"
-                    stroke="#006a4e"
+                    stroke="var(--primary)"
                     strokeWidth="4.5"
                     strokeLinecap="round"
                     strokeOpacity={completionStats.percentage > 0 ? 1 : 0}
@@ -470,7 +470,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                   disabled={isPhotoProcessing}
                   aria-label={isBn ? "প্রোফাইল ছবি পরিবর্তন করুন" : "Change profile photo"}
                   title={isBn ? "ছবি পরিবর্তন করতে ক্লিক করুন" : "Click to change photo"}
-                  className="relative block h-24 w-24 sm:h-28 sm:w-28 rounded-full overflow-hidden ring-2 ring-white bg-[#006a4e] transition-all duration-200 cursor-pointer hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#006a4e]/40"
+                  className="relative block h-24 w-24 sm:h-28 sm:w-28 rounded-full overflow-hidden ring-2 ring-white bg-pitch transition-all duration-200 cursor-pointer hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pitch/40"
                 >
                   {currentPhoto ? (
                     <Image
@@ -481,7 +481,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                       className="object-cover"
                     />
                   ) : (
-                    <div className="h-full w-full flex items-center justify-center text-white font-black text-3xl sm:text-4xl bg-gradient-to-br from-[#006a4e] to-teal-800">
+                    <div className="h-full w-full flex items-center justify-center text-white font-black text-3xl sm:text-4xl bg-gradient-to-br from-pitch to-brand-700">
                       {displayName.charAt(0).toUpperCase()}
                     </div>
                   )}
@@ -507,7 +507,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                   disabled={isPhotoProcessing}
                   aria-label={isBn ? "ছবি আপলোড বা পরিবর্তন করুন" : "Upload or change photo"}
                   title={isBn ? "ছবি আপলোড করতে ক্লিক করুন" : "Click to upload photo"}
-                  className="absolute -top-0.5 -right-0.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#006a4e] hover:bg-emerald-700 active:scale-90 text-white ring-2 ring-white shadow-md transition-all duration-150 flex items-center justify-center cursor-pointer z-20 hover:scale-105"
+                  className="absolute -top-0.5 -right-0.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-pitch hover:bg-brand-950 active:scale-90 text-white ring-2 ring-white shadow-md transition-all duration-150 flex items-center justify-center cursor-pointer z-20 hover:scale-105"
                 >
                   <Camera className="w-4 h-4 stroke-[2.2]" />
                 </button>
@@ -613,13 +613,13 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
         {/* Photo Notification / Error Alerts */}
         {photoOptimizationNote && (
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold animate-fadeIn mt-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#006a4e]" />
+            <Sparkles className="w-3.5 h-3.5 text-brand-700" />
             <span>{photoOptimizationNote}</span>
           </div>
         )}
         {photoStatusMessage && (
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold animate-fadeIn mt-3">
-            <CheckCircle2 className="w-4 h-4 text-[#006a4e]" />
+            <CheckCircle2 className="w-4 h-4 text-brand-700" />
             <span>{isBn ? photoStatusMessage.bn : photoStatusMessage.en}</span>
           </div>
         )}
@@ -650,7 +650,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
           onClick={() => setProfileSectionTab("personal")}
           className={`py-2 sm:py-2.5 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs md:text-sm font-bold inline-flex items-center justify-center gap-1 sm:gap-2 transition-all cursor-pointer ${
             profileSectionTab === "personal"
-              ? "bg-[#006a4e] text-white shadow-xs font-black"
+              ? "bg-pitch text-white shadow-xs font-black"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/70"
           }`}
         >
@@ -666,7 +666,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
           onClick={() => setProfileSectionTab("profession")}
           className={`py-2 sm:py-2.5 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs md:text-sm font-bold inline-flex items-center justify-center gap-1 sm:gap-2 transition-all cursor-pointer ${
             profileSectionTab === "profession"
-              ? "bg-[#006a4e] text-white shadow-xs font-black"
+              ? "bg-pitch text-white shadow-xs font-black"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/70"
           }`}
         >
@@ -681,7 +681,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
           onClick={() => setProfileSectionTab("location")}
           className={`py-2 sm:py-2.5 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs md:text-sm font-bold inline-flex items-center justify-center gap-1 sm:gap-2 transition-all cursor-pointer ${
             profileSectionTab === "location"
-              ? "bg-[#006a4e] text-white shadow-xs font-black"
+              ? "bg-pitch text-white shadow-xs font-black"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/70"
           }`}
         >
@@ -704,7 +704,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-6 animate-fadeIn">
             {/* Section Header with Tinted Circle Icon */}
             <div className="flex items-center gap-3.5 pb-4 border-b border-slate-100">
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#006a4e] border border-emerald-100/90 flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-brand-700 border border-emerald-100/90 flex items-center justify-center shrink-0 shadow-2xs">
                 <User className="w-5 h-5 stroke-[2.2]" />
               </div>
               <div>
@@ -736,7 +736,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                     onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
                     required
                     placeholder={isBn ? "আপনার পুরো নাম লিখুন" : "Enter your full name"}
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs"
                   />
                 </div>
               </div>
@@ -779,7 +779,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                     value={profileForm.fatherName}
                     onChange={(e) => setProfileForm({ ...profileForm, fatherName: e.target.value })}
                     placeholder={isBn ? "বাবার পুরো নাম" : "Enter father's name"}
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs"
                   />
                 </div>
               </div>
@@ -798,7 +798,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                     value={profileForm.motherName}
                     onChange={(e) => setProfileForm({ ...profileForm, motherName: e.target.value })}
                     placeholder={isBn ? "মায়ের পুরো নাম" : "Enter mother's name"}
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs"
                   />
                 </div>
               </div>
@@ -892,7 +892,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
               <button
                 type="button"
                 onClick={() => setProfileSectionTab("profession")}
-                className="h-11 px-5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#006a4e] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer group"
+                className="h-11 px-5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-brand-700 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer group"
               >
                 <span>{isBn ? "পরবর্তী: পেশা ও বায়ো" : "Next: Profession & Bio"}</span>
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -942,7 +942,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                         ? "যেমন: সফটওয়্যার ইঞ্জিনিয়ার / ব্যবসায়ী / শিক্ষার্থী"
                         : "e.g. Software Engineer, Teacher, Student"
                     }
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs"
                   />
                 </div>
               </div>
@@ -965,7 +965,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                         ? "শান্তি সংঘের নিবেদিত সমাজকর্মী ও ক্রীড়াপ্রেমী..."
                         : "Dedicated community volunteer and sports enthusiast..."
                     }
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs"
                   />
                 </div>
               </div>
@@ -985,7 +985,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                         ? "আপনার সম্পর্কে বিস্তারিত লিখুন... ক্লাবের সাথে আপনার সম্পৃক্ততা ও লক্ষ্য।"
                         : "Write about yourself, background, and association with the club..."
                     }
-                    className="w-full p-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none resize-y min-h-[110px] leading-relaxed shadow-2xs"
+                    className="w-full p-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none resize-y min-h-[110px] leading-relaxed shadow-2xs"
                   />
                 </div>
               </div>
@@ -1005,7 +1005,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
               <button
                 type="button"
                 onClick={() => setProfileSectionTab("location")}
-                className="h-11 px-5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#006a4e] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer group"
+                className="h-11 px-5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-brand-700 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer group"
               >
                 <span>{isBn ? "পরবর্তী: ঠিকানা ও যোগাযোগ" : "Next: Location & Links"}</span>
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -1051,7 +1051,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                     value={profileForm.village}
                     onChange={(e) => setProfileForm({ ...profileForm, village: e.target.value })}
                     placeholder={isBn ? "যেমন: সাভারচালা, সখিপুর" : "e.g. Shavarchala, Sakhipur"}
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs"
                   />
                 </div>
               </div>
@@ -1072,7 +1072,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                       setProfileForm({ ...profileForm, currentLocation: e.target.value })
                     }
                     placeholder={isBn ? "যেমন: ঢাকা, বাংলাদেশ" : "e.g. Dhaka, Bangladesh"}
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs"
                   />
                 </div>
               </div>
@@ -1112,7 +1112,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                       setProfileForm({ ...profileForm, phoneNumber: e.target.value })
                     }
                     placeholder="+8801700000000"
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs font-mono"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs font-mono"
                   />
                 </div>
               </div>
@@ -1138,7 +1138,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                       setProfileForm({ ...profileForm, whatsappNumber: e.target.value })
                     }
                     placeholder="+8801700000000"
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs font-mono"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs font-mono"
                   />
                 </div>
               </div>
@@ -1164,7 +1164,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                       setProfileForm({ ...profileForm, facebookProfile: e.target.value })
                     }
                     placeholder="https://facebook.com/username"
-                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all outline-none shadow-2xs"
+                    className="w-full h-12 pl-10 pr-4 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all outline-none shadow-2xs"
                   />
                 </div>
               </div>
@@ -1233,7 +1233,7 @@ export default function ProfileSettingsView({ locale = "bn" }: ProfileSettingsVi
                 <button
                   type="submit"
                   disabled={isSavingProfile}
-                  className="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-[#006a4e] hover:bg-[#005a42] active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#006a4e]/20 transition-all cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-pitch/20 transition-all cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {isSavingProfile ? (
                     <>

@@ -37,15 +37,15 @@ interface FundPalette {
 const PALETTES: Record<string, FundPalette> = {
   GPL: {
     cardBg: "bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/80 border-emerald-300 hover:border-emerald-400",
-    topBar: "from-[#004d38] via-[#006a4e] to-emerald-400",
-    badge: "bg-[#006a4e] text-white shadow-xs",
-    progressFill: "bg-[#006a4e]",
-    accentText: "text-[#006a4e]",
-    viewBtn: "bg-emerald-50 hover:bg-emerald-100 text-[#006a4e] border-emerald-200/80",
+    topBar: "from-brand-950 via-pitch to-brand-600",
+    badge: "bg-pitch text-white shadow-xs",
+    progressFill: "bg-pitch",
+    accentText: "text-brand-700",
+    viewBtn: "bg-emerald-50 hover:bg-emerald-100 text-brand-700 border-emerald-200/80",
   },
   OWAG: {
     cardBg: "bg-gradient-to-br from-amber-50/95 via-white to-orange-50/80 border-amber-300 hover:border-amber-400",
-    topBar: "from-[#f2b705] via-amber-500 to-orange-400",
+    topBar: "from-gold via-amber-500 to-orange-400",
     badge: "bg-amber-600 text-white shadow-xs",
     progressFill: "bg-amber-500",
     accentText: "text-amber-700",
@@ -299,7 +299,7 @@ export function FundCard({ fund, locale }: FundCardProps) {
 
             {/* Fund Name (Descriptive Title) */}
             <h3
-              className="text-xs sm:text-sm font-black text-slate-900 leading-snug line-clamp-2 min-h-[32px] sm:min-h-[38px] mb-2 group-hover:text-[#006a4e] transition-colors"
+              className="text-xs sm:text-sm font-black text-slate-900 leading-snug line-clamp-2 min-h-[32px] sm:min-h-[38px] mb-2 group-hover:text-brand-700 transition-colors"
               title={fund.name}
             >
               {fund.name}

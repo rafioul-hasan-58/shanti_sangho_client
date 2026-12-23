@@ -223,9 +223,9 @@ export default function UserDetailsPageView({
     : [];
 
   return (
-    <div className="min-h-screen bg-[#f7f4ea] pb-16 text-[var(--text)]">
+    <div className="min-h-screen bg-chalk pb-16 text-pitch">
       {/* Top Emerald Navigation & Breadcrumb Bar */}
-      <div className="bg-[#006a4e] text-white border-b border-white/10 sticky top-0 z-30 shadow-xs">
+      <div className="bg-pitch text-white border-b border-white/10 sticky top-0 z-30 shadow-xs">
         <div className="mx-auto max-w-5xl px-4 py-3.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
           <Link
             href={backHref}
@@ -263,7 +263,7 @@ export default function UserDetailsPageView({
           <div
             className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-xs font-bold border ${feedback.type === "error"
                 ? "bg-[#f42a41]/10 border-[#f42a41]/30 text-[var(--accent)]"
-                : "bg-[#006a4e]/10 border-[#006a4e]/25 text-[#006a4e]"
+                : "bg-pitch/10 border-pitch/25 text-brand-700"
               }`}
           >
             <span>{feedback.text}</span>
@@ -297,7 +297,7 @@ export default function UserDetailsPageView({
             <p className="text-sm font-bold text-[#f42a41]">{error}</p>
             <Link
               href={backHref}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-extrabold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-pitch hover:bg-brand-950 text-white text-xs font-extrabold transition-colors"
             >
               {isBn ? "সদস্য তালিকায় ফিরুন" : "Back to Members"}
             </Link>
@@ -306,7 +306,7 @@ export default function UserDetailsPageView({
           <>
             {/* Profile Hero Card */}
             <section className="relative overflow-hidden rounded-3xl bg-white border border-emerald-100 shadow-sm">
-              <div className="h-24 sm:h-28 bg-gradient-to-r from-[#004d38] via-[#006a4e] to-[#00a67e]" />
+              <div className="h-24 sm:h-28 bg-gradient-to-r from-brand-950 via-brand-800 to-brand-600" />
 
               {/* Mobile 3-Dot Action Button (Top-Right) */}
               <div className="absolute top-3 right-3 sm:hidden z-20" ref={mobileMenuRef}>
@@ -315,7 +315,7 @@ export default function UserDetailsPageView({
                   onClick={() => setMobileMenuOpen((prev) => !prev)}
                   aria-label={isBn ? "সদস্য অ্যাকশন মেনু" : "Member actions menu"}
                   aria-expanded={mobileMenuOpen}
-                  className="h-9 w-9 rounded-full bg-white/95 backdrop-blur-md text-slate-700 hover:text-[#006a4e] shadow-md border border-white/60 flex items-center justify-center transition-transform active:scale-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+                  className="h-9 w-9 rounded-full bg-white/95 backdrop-blur-md text-slate-700 hover:text-brand-700 shadow-md border border-white/60 flex items-center justify-center transition-transform active:scale-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <MoreVertical className="w-5 h-5 stroke-[2.2]" />
                 </button>
@@ -330,9 +330,9 @@ export default function UserDetailsPageView({
                           setMobileMenuOpen(false);
                           void handleApprove();
                         }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#006a4e] hover:bg-emerald-50 transition-colors cursor-pointer disabled:opacity-40"
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-brand-700 hover:bg-emerald-50 transition-colors cursor-pointer disabled:opacity-40"
                       >
-                        <Check className="w-4 h-4 text-[#006a4e] stroke-[2.4]" />
+                        <Check className="w-4 h-4 text-brand-700 stroke-[2.4]" />
                         <span>{isBn ? "অনুমোদন করুন" : "Approve Member"}</span>
                       </button>
                     )}
@@ -344,9 +344,9 @@ export default function UserDetailsPageView({
                         setMobileMenuOpen(false);
                         setShowEditModal(true);
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-[#006a4e] transition-colors cursor-pointer disabled:opacity-40"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-brand-700 transition-colors cursor-pointer disabled:opacity-40"
                     >
-                      <Edit3 className="w-4 h-4 text-[#006a4e] stroke-[2.2]" />
+                      <Edit3 className="w-4 h-4 text-brand-700 stroke-[2.2]" />
                       <span>{isBn ? "এডিট করুন" : "Edit Profile"}</span>
                     </button>
 
@@ -409,7 +409,7 @@ export default function UserDetailsPageView({
 
                     <div className="min-w-0 pt-1 sm:pb-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h1 className="text-xl sm:text-2xl font-black text-[var(--text)] truncate">
+                        <h1 className="text-xl sm:text-2xl font-black text-pitch truncate">
                           {freshUser.fullName}
                         </h1>
                         {isAdminVerified(freshUser.adminVerified) && (
@@ -424,7 +424,7 @@ export default function UserDetailsPageView({
 
                       <div className="mt-1.5 flex items-center gap-2 flex-wrap text-xs sm:text-sm text-slate-600 font-medium">
                         <span className="truncate">{freshUser.email || "—"}</span>
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#006a4e] border border-emerald-200/80">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-brand-700 border border-emerald-200/80">
                           {isGoogleLogin ? "Google" : "Email"}
                         </span>
 
@@ -473,7 +473,7 @@ export default function UserDetailsPageView({
                         type="button"
                         disabled={busy}
                         onClick={() => void handleApprove()}
-                        className="h-9 px-3.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-45 cursor-pointer shadow-2xs"
+                        className="h-9 px-3.5 rounded-xl bg-pitch hover:bg-brand-950 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-45 cursor-pointer shadow-2xs"
                       >
                         <Check className="w-4 h-4 text-white stroke-[2.4]" />
                         <span>{isBn ? "✓ অনুমোদন" : "✓ Approve"}</span>
@@ -484,7 +484,7 @@ export default function UserDetailsPageView({
                       type="button"
                       disabled={busy}
                       onClick={() => setShowEditModal(true)}
-                      className="h-9 px-3.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-45 cursor-pointer shadow-2xs"
+                      className="h-9 px-3.5 rounded-xl bg-pitch hover:bg-brand-950 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-45 cursor-pointer shadow-2xs"
                     >
                       <Edit3 className="w-4 h-4 stroke-[2.2]" />
                       <span>{isBn ? "এডিট" : "Edit"}</span>
@@ -495,7 +495,7 @@ export default function UserDetailsPageView({
                       disabled={isSelf || busy}
                       onClick={() => void handleToggleSuspend()}
                       className={`h-9 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer ${isBlocked
-                          ? "bg-emerald-50 hover:bg-emerald-100 text-[#006a4e] border border-emerald-200"
+                          ? "bg-emerald-50 hover:bg-emerald-100 text-brand-700 border border-emerald-200"
                           : "bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200"
                         }`}
                     >
@@ -542,7 +542,7 @@ export default function UserDetailsPageView({
 
             {/* Detailed Member Information Grid */}
             <section className="rounded-3xl bg-white border border-emerald-100 p-5 sm:p-6 shadow-xs space-y-4">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#006a4e]">
+              <h2 className="text-sm font-extrabold uppercase tracking-wider text-brand-700">
                 {isBn ? "সদস্যের বিস্তারিত তথ্য" : "Member Information"}
               </h2>
 

@@ -17,13 +17,13 @@ interface ThemeStyle {
 
 const CARD_THEMES: Record<StatCardTheme, ThemeStyle> = {
   primary: {
-    card: "bg-gradient-to-br from-white via-white to-[#006a4e]/10 border-[#006a4e]/20",
-    topBar: "bg-gradient-to-r from-[var(--primary)] to-[var(--primary-dark)]",
-    glow: "bg-[#006a4e]/15",
-    iconBox: "bg-[var(--primary)] text-white shadow-sm",
-    title: "text-[#004d38]/85",
-    divider: "border-[#006a4e]/10",
-    action: "text-[var(--primary)] hover:text-[var(--primary-dark)]",
+    card: "bg-gradient-to-br from-white via-white to-pitch/10 border-pitch/20",
+    topBar: "bg-gradient-to-r from-pitch to-brand-950",
+    glow: "bg-pitch/15",
+    iconBox: "bg-pitch text-white shadow-sm",
+    title: "text-brand-950/85",
+    divider: "border-pitch/10",
+    action: "text-brand-700 hover:text-pitch",
   },
   accent: {
     card: "bg-gradient-to-br from-white via-white to-[#f42a41]/10 border-[#f42a41]/25",
@@ -35,22 +35,22 @@ const CARD_THEMES: Record<StatCardTheme, ThemeStyle> = {
     action: "text-[var(--accent)] hover:text-[#c81e32]",
   },
   secondary: {
-    card: "bg-gradient-to-br from-white via-[#f7f4ea]/60 to-[#f2b705]/15 border-[#f2b705]/35",
+    card: "bg-gradient-to-br from-white via-chalk/60 to-gold/15 border-gold/35",
     topBar: "bg-gradient-to-r from-[var(--secondary)] to-[#d99b00]",
-    glow: "bg-[#f2b705]/20",
-    iconBox: "bg-[var(--secondary)] text-[var(--text)] shadow-sm",
+    glow: "bg-gold/20",
+    iconBox: "bg-[var(--secondary)] text-pitch shadow-sm",
     title: "text-[#8a6500]",
-    divider: "border-[#f2b705]/20",
+    divider: "border-gold/20",
     action: "text-[#9c7200] hover:text-[#735300]",
   },
   teal: {
-    card: "bg-gradient-to-br from-white via-white to-[#00a67e]/10 border-[#00a67e]/25",
-    topBar: "bg-gradient-to-r from-[var(--primary-light)] to-[var(--primary)]",
-    glow: "bg-[#00a67e]/15",
-    iconBox: "bg-[var(--primary-light)] text-white shadow-sm",
-    title: "text-[#006a4e]/85",
-    divider: "border-[#00a67e]/15",
-    action: "text-[#007a5c] hover:text-[var(--primary-dark)]",
+    card: "bg-gradient-to-br from-white via-white to-brand-600/10 border-brand-500/25",
+    topBar: "bg-gradient-to-r from-brand-600 to-pitch",
+    glow: "bg-brand-600/15",
+    iconBox: "bg-brand-600 text-white shadow-sm",
+    title: "text-brand-700/85",
+    divider: "border-brand-500/15",
+    action: "text-brand-700 hover:text-pitch",
   },
 };
 
@@ -114,8 +114,8 @@ export default function StatCard({
               badge.variant === "red"
                 ? "bg-[#f42a41]/10 text-[var(--accent)] border-[#f42a41]/30"
                 : badge.variant === "gold"
-                ? "bg-[#f2b705]/20 text-[#9c7200] border-[#f2b705]/45"
-                : "bg-[#006a4e]/10 text-[var(--primary)] border-[#006a4e]/25"
+                ? "bg-gold/20 text-[#9c7200] border-gold/45"
+                : "bg-pitch/10 text-brand-700 border-pitch/25"
             }`}
           >
             {badge.text}
@@ -128,7 +128,7 @@ export default function StatCard({
         <p className={`text-[11px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider mb-0.5 sm:mb-1 leading-snug ${theme.title}`}>
           {title}
         </p>
-        <h3 className="text-lg sm:text-[26px] font-black text-[var(--text)] tracking-tight leading-tight">
+        <h3 className="text-lg sm:text-[26px] font-black text-pitch tracking-tight leading-tight">
           {value}
         </h3>
       </div>
@@ -141,7 +141,7 @@ export default function StatCard({
               <span
                 className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 sm:px-2 rounded-md ${
                   isGood
-                    ? "bg-[#006a4e]/10 text-[var(--primary)]"
+                    ? "bg-pitch/10 text-brand-700"
                     : "bg-[#f42a41]/10 text-[var(--accent)]"
                 }`}
               >

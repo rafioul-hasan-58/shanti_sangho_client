@@ -64,7 +64,7 @@ export default function ResetPasswordForm({
     }
   };
 
-  const labelClass = `block text-xs font-bold text-[#12231d] leading-relaxed ${
+  const labelClass = `block text-xs font-bold text-pitch leading-relaxed ${
     isBn ? "" : "uppercase tracking-wider"
   }`;
 
@@ -90,7 +90,7 @@ export default function ResetPasswordForm({
             </div>
             <Link
               href={`/${locale}/login`}
-              className="h-11 md:h-12 w-full rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white font-semibold text-sm flex items-center justify-center shadow-md transition-colors"
+              className="h-11 md:h-12 w-full rounded-xl bg-pitch hover:bg-brand-950 text-white font-semibold text-sm flex items-center justify-center shadow-md transition-colors"
             >
               {dict.auth.goToLoginBtn}
             </Link>
@@ -102,7 +102,7 @@ export default function ResetPasswordForm({
             </div>
             <Link
               href={`/${locale}/forgot-password`}
-              className="h-11 md:h-12 w-full rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white font-semibold text-sm flex items-center justify-center shadow-md transition-colors"
+              className="h-11 md:h-12 w-full rounded-xl bg-pitch hover:bg-brand-950 text-white font-semibold text-sm flex items-center justify-center shadow-md transition-colors"
             >
               {dict.auth.requestOtpAgainBtn}
             </Link>
@@ -133,7 +133,7 @@ export default function ResetPasswordForm({
             <button
               type="submit"
               disabled={loading}
-              className="h-11 md:h-12 w-full rounded-xl bg-[#006a4e] hover:bg-[#004d38] text-white font-semibold text-sm mt-1 px-4 shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.99] disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
+              className="h-11 md:h-12 w-full rounded-xl bg-pitch hover:bg-brand-950 text-white font-semibold text-sm mt-1 px-4 shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.99] disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -150,7 +150,7 @@ export default function ResetPasswordForm({
         <div className="mt-3.5 md:mt-4 text-center text-xs sm:text-sm leading-relaxed text-gray-600">
           <Link
             href={`/${locale}/login`}
-            className="font-bold text-[#006a4e] hover:text-[#004d38] hover:underline"
+            className="font-bold text-brand-700 hover:text-brand-950 hover:underline"
           >
             {dict.auth.backToLogin}
           </Link>

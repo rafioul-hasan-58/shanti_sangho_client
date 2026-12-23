@@ -7,11 +7,7 @@
   color: var(--club-ink);
   font-family: var(--font-latin), var(--font-bangla), sans-serif;
 }
-.club-width {
-  width: min(1192px, 88%);
-  margin-inline: auto;
-}
-.club-home section[id] { scroll-margin-top: 81px; }
+.club-home section[id] { scroll-margin-top: var(--club-header-height); }
 .club-block { padding-block: clamp(3.75rem, 6.4vw, 6.5rem); }
 .club-heading { margin-bottom: clamp(1.8rem, 3vw, 3rem); }
 .club-heading.centered { text-align: center; max-width: 680px; margin-inline: auto; }
@@ -26,7 +22,7 @@
   display: inline-flex;
   align-items: center;
   gap: .65rem;
-  color: var(--primary);
+  color: theme(colors.brand.700);
   font-size: .72rem;
   font-weight: 750;
   letter-spacing: .15em;
@@ -60,15 +56,15 @@
   gap: .75rem;
   padding: .85rem 1.4rem;
   border-radius: 100px;
-  border: 1px solid var(--primary);
-  color: var(--primary);
+  border: 1px solid theme(colors.brand.700);
+  color: theme(colors.brand.700);
   font-size: .875rem;
   font-weight: 700;
   transition: background .25s, color .25s;
 }
 .club-button svg { flex: none; transition: transform .35s; }
 .club-button[aria-expanded=true] svg { transform: rotate(180deg); }
-.club-button:hover { background: var(--primary); color: theme(colors.white); }
+.club-button:hover { background: theme(colors.brand.700); color: theme(colors.white); }
 .questions { border-top: 1px solid var(--club-rule); }
 .question { border-bottom: 1px solid var(--club-rule); }
 .question button {
@@ -84,7 +80,7 @@
   transition: color .25s;
 }
 .question button svg { flex: none; transition: transform .35s ease; }
-.question button:hover, .question button[aria-expanded=true] { color: var(--primary); }
+.question button:hover, .question button[aria-expanded=true] { color: theme(colors.brand.700); }
 .question button[aria-expanded=true] svg { transform: rotate(45deg); }
 .answer {
   display: grid;
@@ -95,13 +91,9 @@
   transition: grid-template-rows .36s var(--club-ease), opacity .25s;
 }
 .answer[inert] { grid-template-rows: 0fr; opacity: 0; }
-.club-home :is(button,a):focus-visible, .club-header :is(a,button):focus-visible, .club-footer a:focus-visible {
+.club-home :is(button,a):focus-visible {
   outline: 3px solid var(--secondary) !important;
   outline-offset: 3px !important;
-}
-@media (max-width: 1023px) {
-  .club-width { width: 91%; }
-  .club-home section[id] { scroll-margin-top: 69px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.club-home) { scroll-behavior: smooth; }
@@ -116,5 +108,5 @@
   @keyframes club-rise { from { opacity: 0; transform: translateY(18px); } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .club-home *, .club-header *, .club-footer * { transition-duration: 0s !important; animation: none !important; }
+  .club-home * { transition-duration: 0s !important; animation: none !important; }
 }

@@ -345,7 +345,7 @@ export default function AdminUsersView({
         rightContent={
           <div className="flex items-stretch gap-2.5">
             <div className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-left sm:text-right flex flex-col justify-center">
-              <p className="text-[10px] font-bold text-[#f2b705] uppercase tracking-wider">
+              <p className="text-[10px] font-bold text-gold uppercase tracking-wider">
                 {isPendingView
                   ? isBn ? "অপেক্ষমাণ" : "PENDING"
                   : isBn ? "মোট সদস্য" : "TOTAL MEMBERS"}
@@ -397,8 +397,8 @@ export default function AdminUsersView({
               type="button"
               onClick={() => switchSubTab("all")}
               className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${!isPendingView
-                ? "bg-[#006a4e] text-white shadow-xs"
-                : "text-[var(--text)] hover:text-[#006a4e]"
+                ? "bg-pitch text-white shadow-xs"
+                : "text-pitch hover:text-brand-700"
                 }`}
             >
               <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
@@ -410,8 +410,8 @@ export default function AdminUsersView({
               type="button"
               onClick={() => switchSubTab("pending")}
               className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${isPendingView
-                ? "bg-[#006a4e] text-white shadow-xs"
-                : "text-[var(--text)] hover:text-[#006a4e]"
+                ? "bg-pitch text-white shadow-xs"
+                : "text-pitch hover:text-brand-700"
                 }`}
             >
               <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
@@ -429,7 +429,7 @@ export default function AdminUsersView({
         </div>
 
         {isMockFallback && (
-          <div className="rounded-2xl bg-[#f2b705]/15 border border-[#f2b705]/40 px-4 py-2.5 text-xs font-semibold text-[#876200]">
+          <div className="rounded-2xl bg-gold/15 border border-gold/40 px-4 py-2.5 text-xs font-semibold text-[#876200]">
             {isBn
               ? "ব্যাকএন্ড সার্ভারের সাথে সংযোগ পাওয়া যায়নি—নমুনা তালিকা দেখানো হচ্ছে।"
               : "Backend API unreachable — displaying sample preview data."}
@@ -440,7 +440,7 @@ export default function AdminUsersView({
           <div
             className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-xs font-bold border ${feedback.type === "error"
               ? "bg-[#f42a41]/10 border-[#f42a41]/30 text-[var(--accent)]"
-              : "bg-[#006a4e]/10 border-[#006a4e]/25 text-[var(--primary)]"
+              : "bg-pitch/10 border-pitch/25 text-brand-700"
               }`}
           >
             <span>{feedback.text}</span>

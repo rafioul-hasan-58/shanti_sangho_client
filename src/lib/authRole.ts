@@ -19,7 +19,7 @@ const ROLE_META_MAP: Record<Role, RoleDisplayMeta> = {
     labelBn: "সুপার অ্যাডমিন",
     shortEn: "SUPER ADMIN",
     badgeClass:
-      "bg-gradient-to-r from-[#004d38] to-[#006a4e] text-white border border-[#f2b705]/75 shadow-2xs",
+      "bg-gradient-to-r from-brand-950 to-pitch text-white border border-gold/75 shadow-2xs",
     isElevated: true,
   },
   ADMIN: {
@@ -28,7 +28,7 @@ const ROLE_META_MAP: Record<Role, RoleDisplayMeta> = {
     labelBn: "অ্যাডমিন",
     shortEn: "ADMIN",
     badgeClass:
-      "bg-gradient-to-r from-[#006a4e] to-[#004d38] text-white border border-[#f2b705]/45 shadow-2xs",
+      "bg-gradient-to-r from-pitch to-brand-950 text-white border border-gold/45 shadow-2xs",
     isElevated: true,
   },
   MODERATOR: {
@@ -36,7 +36,7 @@ const ROLE_META_MAP: Record<Role, RoleDisplayMeta> = {
     labelEn: "Moderator",
     labelBn: "মডারেটর",
     shortEn: "MODERATOR",
-    badgeClass: "bg-[#FEF8E2] text-[#7A5900] border border-[#f2b705]/55",
+    badgeClass: "bg-[#FEF8E2] text-[#7A5900] border border-gold/55",
     isElevated: true,
   },
   USER: {
@@ -44,7 +44,7 @@ const ROLE_META_MAP: Record<Role, RoleDisplayMeta> = {
     labelEn: "Member",
     labelBn: "সদস্য",
     shortEn: "GENERAL MEMBER",
-    badgeClass: "bg-[#EEF8F1] text-[#006a4e] border border-[#A9DCBB]",
+    badgeClass: "bg-brand-50 text-brand-700 border border-brand-200",
     isElevated: false,
   },
 };

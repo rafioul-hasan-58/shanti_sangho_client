@@ -138,7 +138,7 @@ export function FundFormDialog({
         {/* Header */}
         <header className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-emerald-50/70 to-teal-50/40">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-[#006a4e] text-white shadow-xs">
+            <div className="p-2.5 rounded-2xl bg-pitch text-white shadow-xs">
               {isEditing ? (
                 <Edit3 className="w-5 h-5 stroke-[2.2]" />
               ) : (
@@ -174,7 +174,7 @@ export function FundFormDialog({
 
         {/* Success Toast */}
         {successToast && (
-          <div className="mx-6 mt-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#006a4e] text-xs font-bold flex items-center gap-2 animate-fadeIn">
+          <div className="mx-6 mt-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-brand-700 text-xs font-bold flex items-center gap-2 animate-fadeIn">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{successToast}</span>
           </div>
@@ -203,7 +203,7 @@ export function FundFormDialog({
                   : "e.g. GPL Season 2026 or Football Tournament"
               }
               {...register("name")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#006a4e]/20 focus:border-[#006a4e]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-pitch/20 focus:border-pitch"
             />
             {errors.name && (
               <p className="text-[11px] font-bold text-rose-500">
@@ -219,7 +219,7 @@ export function FundFormDialog({
             </label>
             <select
               {...register("category")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#006a4e]/20 focus:border-[#006a4e]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-pitch/20 focus:border-pitch"
             >
               {FUND_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -258,7 +258,7 @@ export function FundFormDialog({
                 onChange={(e) => setValue("isActive", e.target.checked, { shouldDirty: true })}
                 className="sr-only peer"
               />
-              <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#006a4e]"></div>
+              <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pitch"></div>
             </label>
           </div>
 
@@ -275,7 +275,7 @@ export function FundFormDialog({
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] active:scale-95 text-white text-xs font-black shadow-md shadow-[#006a4e]/20 transition-all disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 text-white text-xs font-black shadow-md shadow-pitch/20 transition-all disabled:opacity-50"
             >
               {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>

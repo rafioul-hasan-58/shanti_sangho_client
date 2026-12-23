@@ -45,10 +45,10 @@ export function StatCard({
 
   if (type === "raised") {
     cardBg = "bg-gradient-to-br from-emerald-50/95 via-white to-emerald-100/50 border-emerald-300 hover:border-emerald-400";
-    topBar = "from-[#004d38] via-[#006a4e] to-emerald-400";
-    iconBox = "bg-gradient-to-tr from-[#006a4e] to-emerald-500 text-white shadow-md shadow-emerald-700/20";
-    titleColor = "text-[#004d38]";
-    amountColor = "text-[#006a4e]";
+    topBar = "from-brand-950 via-pitch to-brand-600";
+    iconBox = "bg-gradient-to-tr from-pitch to-brand-600 text-white shadow-md shadow-emerald-700/20";
+    titleColor = "text-brand-950";
+    amountColor = "text-brand-700";
     sign = "+ ";
     TrendIcon = ArrowUpRight;
   } else if (type === "spent") {
@@ -61,8 +61,8 @@ export function StatCard({
     TrendIcon = ArrowDownRight;
   } else if (type === "remaining") {
     cardBg = "bg-gradient-to-br from-[#fbf8ee] via-white to-emerald-50/70 border-amber-300/90 hover:border-amber-400";
-    topBar = "from-[#f2b705] via-amber-500 to-[#006a4e]";
-    iconBox = "bg-gradient-to-tr from-[#f2b705] to-amber-500 text-[#12231d] shadow-md shadow-amber-600/20";
+    topBar = "from-gold via-amber-500 to-pitch";
+    iconBox = "bg-gradient-to-tr from-gold to-amber-500 text-pitch shadow-md shadow-amber-600/20";
     titleColor = "text-amber-900";
     amountColor = "text-slate-900";
     TrendIcon = Wallet;

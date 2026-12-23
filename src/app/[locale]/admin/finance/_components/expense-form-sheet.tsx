@@ -273,7 +273,7 @@ export function ExpenseFormSheet({
 
         {/* Success Toast Banner */}
         {successToast && (
-          <div className="mx-5 mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[#006a4e] text-xs font-bold flex items-center gap-2 animate-fadeIn">
+          <div className="mx-5 mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-brand-700 text-xs font-bold flex items-center gap-2 animate-fadeIn">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{successToast}</span>
           </div>
@@ -309,7 +309,7 @@ export function ExpenseFormSheet({
                   {isBn ? "বর্তমান উদ্বৃত্ত:" : "Current remaining:"}{" "}
                   <span
                     className={`font-black tabular-nums ${
-                      currentRemaining < 10000 ? "text-amber-600" : "text-[#006a4e]"
+                      currentRemaining < 10000 ? "text-amber-600" : "text-brand-700"
                     }`}
                   >
                     {formatMoney(currentRemaining)}
@@ -396,7 +396,7 @@ export function ExpenseFormSheet({
                   : "e.g. Match jerseys & bibs / Clubhouse maintenance"
               }
               {...register("spentOn")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all"
             />
             {errors.spentOn && (
               <p className="text-[11px] font-semibold text-[#f42a41] mt-1">
@@ -468,7 +468,7 @@ export function ExpenseFormSheet({
                         <span>{isBn ? "ক্লাউডে আপলোড হচ্ছে..." : "Uploading image..."}</span>
                       </span>
                     ) : (
-                      <span className="text-[11px] text-[#006a4e] font-semibold flex items-center gap-1">
+                      <span className="text-[11px] text-brand-700 font-semibold flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 shrink-0" />
                         <span>{isBn ? "আপলোড সম্পন্ন" : "Uploaded to cloud"}</span>
                       </span>
@@ -488,10 +488,10 @@ export function ExpenseFormSheet({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full py-4 border-2 border-dashed border-slate-200 hover:border-[#006a4e] rounded-xl flex flex-col items-center justify-center gap-1.5 bg-slate-50/50 hover:bg-emerald-50/30 transition-all cursor-pointer group"
+                className="w-full py-4 border-2 border-dashed border-slate-200 hover:border-pitch rounded-xl flex flex-col items-center justify-center gap-1.5 bg-slate-50/50 hover:bg-emerald-50/30 transition-all cursor-pointer group"
               >
-                <UploadCloud className="w-6 h-6 text-slate-400 group-hover:text-[#006a4e] transition-colors" />
-                <span className="text-xs font-bold text-slate-600 group-hover:text-[#006a4e]">
+                <UploadCloud className="w-6 h-6 text-slate-400 group-hover:text-brand-700 transition-colors" />
+                <span className="text-xs font-bold text-slate-600 group-hover:text-brand-700">
                   {isBn
                     ? "রসিদ বা ভাউচার আপলোড করুন"
                     : "Upload receipt image or voucher"}
@@ -519,7 +519,7 @@ export function ExpenseFormSheet({
                   : "Any specific notes or bill details..."
               }
               {...register("note")}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 transition-all resize-none"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-pitch focus:ring-2 focus:ring-pitch/20 transition-all resize-none"
             />
           </div>
         </form>
@@ -543,7 +543,7 @@ export function ExpenseFormSheet({
                 ? updateExpenseMutation.isPending
                 : addExpenseMutation.isPending
             }
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 via-[#f42a41] to-red-700 hover:from-rose-700 hover:to-red-800 active:scale-95 disabled:opacity-50 text-white text-xs sm:text-sm font-black shadow-lg shadow-rose-900/20 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 via-[#f42a41] to-red-700 hover:from-rose-700 hover:to-red-800 active:scale-95 disabled:opacity-50 text-white text-xs sm:text-sm font-black shadow-lg shadow-rose-900/20 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             {(isEditing
               ? updateExpenseMutation.isPending

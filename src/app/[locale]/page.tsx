@@ -14,7 +14,6 @@ import LandingMotion from "@/components/home/LandingMotion";
 import "@/components/home/landing.css";
 import "@/components/home/activities.css";
 import "@/components/home/people.css";
-import "@/components/home/frame.css";
 
 const display = Barlow_Condensed({
   weight: "700",

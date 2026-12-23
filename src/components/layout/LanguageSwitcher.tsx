@@ -76,7 +76,7 @@ function LanguageSwitcherInner({
             aria-current={l === locale ? "true" : undefined}
             className={`rounded-xl px-2.5 py-1 transition-all ${
               l === locale
-                ? "bg-[#006a4e] text-white font-bold shadow-xs"
+                ? "bg-pitch text-white font-bold shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -100,7 +100,7 @@ function LanguageSwitcherInner({
           aria-current={l === locale ? "true" : undefined}
           className={`rounded-full px-2.5 py-1 transition-colors ${
             l === locale
-              ? "bg-white text-[#006a4e] font-bold shadow-xs"
+              ? "bg-white text-brand-700 font-bold shadow-xs"
               : "text-white/80 hover:text-white"
           }`}
         >
@@ -159,7 +159,7 @@ function LanguageSwitcherFallback({
             aria-current={l === locale ? "true" : undefined}
             className={`rounded-xl px-2.5 py-1 transition-all ${
               l === locale
-                ? "bg-[#006a4e] text-white font-bold shadow-xs"
+                ? "bg-pitch text-white font-bold shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -182,7 +182,7 @@ function LanguageSwitcherFallback({
           aria-current={l === locale ? "true" : undefined}
           className={`rounded-full px-2.5 py-1 transition-colors ${
             l === locale
-              ? "bg-white text-[#006a4e] font-bold shadow-xs"
+              ? "bg-white text-brand-700 font-bold shadow-xs"
               : "text-white/80 hover:text-white"
           }`}
         >

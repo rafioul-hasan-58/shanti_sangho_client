@@ -33,7 +33,7 @@ export default async function ForgotPasswordPage({
   const dict = await getDictionary(locale);
 
   return (
-    <main className="h-[calc(100dvh-67px)] overflow-y-auto flex flex-col items-center justify-start pt-4 pb-4 px-4 sm:px-6 md:h-auto md:min-h-[calc(100dvh-71px)] md:overflow-visible md:pt-10 md:pb-8 bg-[#f7f4ea]">
+    <main className="h-[calc(100dvh-var(--club-header-height))] overflow-y-auto flex flex-col items-center justify-start pt-4 pb-4 px-4 sm:px-6 md:h-auto md:min-h-[calc(100dvh-var(--club-header-height))] md:overflow-visible md:pt-10 md:pb-8 bg-chalk">
       <ForgotPasswordForm locale={locale} dict={dict} />
     </main>
   );

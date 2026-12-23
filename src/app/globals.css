@@ -3,13 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --primary: #006a4e;
-  --primary-dark: #004d38;
-  --primary-light: #00a67e;
-  --secondary: #f2b705;   /* gold accent */
-  --accent: #f42a41;      /* flag red, use sparingly */
-  --surface: #f7f4ea;     /* cream page background */
-  --text: #12231d;
+  --primary: theme(colors.pitch);
+  --primary-dark: theme(colors.brand.950);
+  --primary-light: theme(colors.brand.600);
+  --secondary: theme(colors.gold);
+  --accent: theme(colors.flag);
+  --surface: theme(colors.chalk);
+  --text: theme(colors.pitch);
+  --chart-sports: theme(colors.brand.400);
 }
 
 @layer base {
@@ -45,7 +46,7 @@
   backdrop-filter: blur(4px);
   border-top-left-radius: 8px;
   padding: 1px 5px !important;
-  color: #1e4d3b !important;
+  color: theme(colors.brand.800) !important;
 }
 
 @media (min-width: 640px) {
@@ -56,10 +57,13 @@
   }
 }
 
-/* 3D Logo Flip Animation (Matching BCB signature 360 flip) */
+/* Both faces of the club crest stay upright as it turns. */
 @keyframes logoFlip360 {
   0% {
     transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(180deg);
   }
   100% {
     transform: rotateY(360deg);
@@ -85,7 +89,7 @@
 }
 
 .animate-logo-flip {
-  animation: logoFlip360 5.5s linear infinite;
+  animation: logoFlip360 5.5s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -119,24 +123,12 @@
   animation-delay: 1.2s;
 }
 
-/* ==========================================================================
-   PIONEER OF PEACE - DYNAMIC CUSTOMIZABLE BACKGROUNDS
-   Change these colors anytime: 'black', 'white', '#000000', '#ffffff', etc.
-   ========================================================================== */
-:root {
-  /* Change photo background here: light green '#d5eedd', 'white', 'black', '#006a4e', etc. */
-  --pioneer-photo-bg: #d5eedd;
-
-  /* Change card background here: '#ffffff', '#0b1210', etc. */
-  --pioneer-card-bg: #ffffff;
-}
-
 .pioneer-photo-frame {
-  background-color: var(--pioneer-photo-bg, #d5eedd);
+  background-color: var(--pioneer-photo-bg, theme(colors.brand.100));
 }
 
 .pioneer-card {
-  background-color: var(--pioneer-card-bg, #ffffff);
+  background-color: var(--pioneer-card-bg, theme(colors.white));
 }
 
 /* OTP wrong-entry shake & digit-fill pop animations */

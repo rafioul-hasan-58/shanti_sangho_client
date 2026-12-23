@@ -188,7 +188,7 @@ export function ImageCropModal({
             onClick={onClose}
             disabled={isProcessing}
             aria-label={isBn ? "বন্ধ করুন" : "Close"}
-            className="p-1.5 sm:p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="p-1.5 sm:p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <X className="w-5 h-5" />
           </button>
@@ -222,7 +222,7 @@ export function ImageCropModal({
             classes={{
               containerClassName: "w-full h-full",
               cropAreaClassName:
-                "!border-2 !border-[#f2b705] !rounded-lg !shadow-[0_0_0_9999px_rgba(0,0,0,0.72)]",
+                "!border-2 !border-gold !rounded-lg !shadow-[0_0_0_9999px_rgba(0,0,0,0.72)]",
             }}
           />
 
@@ -234,7 +234,7 @@ export function ImageCropModal({
               disabled={zoom >= 3 || isProcessing}
               aria-label="Zoom in / জুম বড় করুন"
               title="Zoom in (+)"
-              className="w-10 h-10 rounded-full bg-neutral-900/90 hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center border border-white/20 shadow-lg backdrop-blur-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705] active:scale-95"
+              className="w-10 h-10 rounded-full bg-neutral-900/90 hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center border border-white/20 shadow-lg backdrop-blur-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold active:scale-95"
             >
               <Plus className="w-5 h-5" />
             </button>
@@ -244,7 +244,7 @@ export function ImageCropModal({
               disabled={zoom <= 1 || isProcessing}
               aria-label="Zoom out / জুম ছোট করুন"
               title="Zoom out (-)"
-              className="w-10 h-10 rounded-full bg-neutral-900/90 hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center border border-white/20 shadow-lg backdrop-blur-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705] active:scale-95"
+              className="w-10 h-10 rounded-full bg-neutral-900/90 hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center border border-white/20 shadow-lg backdrop-blur-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold active:scale-95"
             >
               <Minus className="w-5 h-5" />
             </button>
@@ -263,10 +263,10 @@ export function ImageCropModal({
             disabled={isProcessing}
             onChange={(e) => setZoom(Number(e.target.value))}
             aria-label="Zoom slider / জুম নিয়ন্ত্রণ"
-            className="w-full h-1.5 bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-[#f2b705] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="w-full h-1.5 bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           />
           <span className="text-xs font-medium text-neutral-400">3x</span>
-          <span className="text-xs font-mono font-semibold text-[#f2b705] min-w-[36px] text-right">
+          <span className="text-xs font-mono font-semibold text-gold min-w-[36px] text-right">
             {zoom.toFixed(1)}x
           </span>
         </div>
@@ -278,9 +278,9 @@ export function ImageCropModal({
             onClick={handleReset}
             disabled={isProcessing}
             aria-label={isBn ? "অবস্থান রিসেট করুন" : "Reset position and zoom"}
-            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
-            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#f2b705]" />
+            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold" />
             <span>{isBn ? "রিসেট" : "Reset"}</span>
           </button>
 
@@ -289,7 +289,7 @@ export function ImageCropModal({
               type="button"
               onClick={onClose}
               disabled={isProcessing}
-              className="px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+              className="px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               {isBn ? "বাতিল" : "Cancel"}
             </button>
@@ -300,7 +300,7 @@ export function ImageCropModal({
               disabled={!croppedAreaPixels || isProcessing}
               aria-label={isBn ? "ছবি সংরক্ষণ করুন" : "Save photo"}
               title="Save (Enter)"
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#006a4e] hover:bg-[#004d38] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-extrabold shadow-lg transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b705]"
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-pitch hover:bg-brand-950 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-extrabold shadow-lg transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
               <span>{isBn ? "সংরক্ষণ করুন" : "Save Photo"}</span>

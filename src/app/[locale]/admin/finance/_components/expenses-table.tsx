@@ -301,7 +301,7 @@ export function ExpensesTable({
             <button
               type="button"
               onClick={() => refetch()}
-              className="px-4 py-2 rounded-xl bg-[#006a4e] text-white text-xs font-bold"
+              className="px-4 py-2 rounded-xl bg-pitch text-white text-xs font-bold"
             >
               {isBn ? "আবার চেষ্টা করুন" : "Retry"}
             </button>

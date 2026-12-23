@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import SpinningLogo from "@/components/layout/SpinningLogo";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
@@ -63,7 +63,7 @@ export default function AdminLayoutClient({
 
   return (
     <>
-      <div className="min-h-screen bg-[#f7f4ea] flex flex-col md:flex-row font-sans text-slate-800">
+      <div className="min-h-screen bg-chalk flex flex-col md:flex-row font-sans text-slate-800">
         {/* Unified Dashboard Sidebar for Desktop & Mobile Slide-Out Drawer */}
         <DashboardSidebar
           activeTab={getActiveTab()}
@@ -81,19 +81,12 @@ export default function AdminLayoutClient({
         {/* Main Content Area */}
         <div className="flex-1 min-w-0 flex flex-col pb-24 md:pb-6 overflow-x-hidden">
           {/* Mobile Top Header matching Dashboard */}
-          <header className="md:hidden sticky top-0 z-30 bg-[#006a4e] border-b border-white/20 px-4 py-2.5 flex items-center justify-between gap-4 shadow-md">
+          <header className="md:hidden sticky top-0 z-30 bg-pitch border-b border-white/20 px-4 py-2.5 flex items-center justify-between gap-4 shadow-md">
             <Link
               href={`/${locale}`}
               className="flex items-center gap-2.5 select-none"
             >
-              <div className="relative h-10 w-10 shrink-0 rounded-2xl bg-[#e8f5ef] border border-[#c2e2d0] p-1.5 flex items-center justify-center shadow-xs">
-                <Image
-                  src="/logo.png"
-                  alt={BRAND_NAME_EN}
-                  fill
-                  className="object-contain p-0.5 drop-shadow-xs"
-                />
-              </div>
+              <SpinningLogo className="h-10 w-10" />
               <div className="text-left">
                 <h2 className="font-black text-sm text-white tracking-tight leading-tight">
                   {isBn ? "সাভারচালা শান্তি সংঘ" : BRAND_NAME_EN}
