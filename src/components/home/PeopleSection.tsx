@@ -7,14 +7,21 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { Locale } from "@/i18n/config";
 
+export type PortraitFrame = { scale: number; translate: string };
+
 interface Props {
   id: "committee" | "media-admin";
   locale: Locale;
   copy: Dictionary["sections"]["committee"];
-  people: { id: string; name: string; role: string; image: string }[];
+  people: { id: string; name: string; role: string; image: string; frame?: PortraitFrame }[];
   details: string;
   less: string;
   children?: ReactNode;
+}
+
+// Request enough pixels for the visible crop, including full-length photos.
+function committeeSizes(scale = 1) {
+  return `(min-width: 1280px) ${Math.ceil(192 * scale)}px, (min-width: 768px) ${Math.ceil(15 * scale)}vw, ${Math.ceil(32 * scale)}vw`;
 }
 
 export default function PeopleSection({ id, locale, copy, people, details, less, children }: Props) {
@@ -42,7 +49,8 @@ export default function PeopleSection({ id, locale, copy, people, details, less,
                   alt={person.name}
                   src={person.image}
                   fill
-                  sizes={compact ? "(min-width: 768px) 96px, 80px" : "(min-width: 1200px) 280px, (min-width: 768px) 23vw, 45vw"}
+                  style={person.frame}
+                  sizes={compact ? "(min-width: 768px) 96px, 80px" : committeeSizes(person.frame?.scale)}
                   unoptimized={person.image.endsWith(".svg")}
                 />
               </div>

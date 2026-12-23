@@ -1,4 +1,5 @@
 # Changelog
+- Redesigned the Executive Committee cards with large circular portraits, consistent framing for all 16 members and aligned profile links.
 - Centered sports names and descriptions under their icons. Harun keeps his full tribute, while Roman and Lutfor each have a centered portrait, role and name. Redesigned the digital team's profile cards with larger portraits and two columns on phones.
 - Centered each sports icon on mobile and returned the chat button to the lower-right corner.
 - Refreshed the English and Bangla landing page with green and gold styling, responsive photos, custom sports illustrations, carousel controls, and gentle transitions. All sections retain their original order. On phones, Harun appears above Roman and Lutfor.
