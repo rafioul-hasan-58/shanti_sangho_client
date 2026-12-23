@@ -153,7 +153,6 @@ export default function Navbar({
             </Link>
           )}
 
-          {isHome && <div id="club-chat-slot" className="md:hidden" />}
           {/* Mobile Menu Hamburger */}
           <button
             ref={menuButton}

@@ -85,30 +85,20 @@
 .club-footer .creator a:hover { color: var(--secondary); }
 .club-footer .creator .creator-title { color: var(--secondary); font-size: .7rem; letter-spacing: .12em; font-weight: 750; }
 .club-footer .creator .creator-photo { border-radius: 50%; overflow: hidden; width: 52px; height: 52px; background: theme(colors.brand.100); }
-.club-chat > .chat-launcher { bottom: 1.1rem; right: 1.1rem; }
-.club-chat > .chat-launcher > button {
-  width: 50px;
-  height: 50px;
-  background: var(--primary) !important;
-  box-shadow: 0 5px 20px theme(colors.pitch / 20%);
-  border: 2px solid theme(colors.white);
+@media (min-width: 768px) {
+  .club-chat > .chat-launcher { bottom: 1.1rem; right: 1.1rem; }
+  .club-chat > .chat-launcher > button {
+    width: 50px;
+    height: 50px;
+    background: var(--primary) !important;
+    box-shadow: 0 5px 20px theme(colors.pitch / 20%);
+    border: 2px solid theme(colors.white);
+  }
+  .club-chat > .chat-launcher > button svg { width: 24px; height: 24px; }
 }
-.club-chat > .chat-launcher > button svg { width: 24px; height: 24px; }
 @media (max-width: 767px) {
   .club-header [role="menu"] { position: fixed; top: 67px; right: 4.5vw; }
-  #club-chat-slot { width: 38px; margin-left: .4rem; }
-  #club-chat-slot > div { position: static; }
-  #club-chat-slot button {
-    width: 38px;
-    height: 42px;
-    box-shadow: none;
-    background: transparent !important;
-    border: none;
-  }
-  #club-chat-slot svg { width: 21px; height: 21px; }
-  .club-header .club-menu-button { padding-left: .25rem; }
-  .club-chat > .fixed { top: 76px; bottom: auto; max-height: calc(100dvh - 88px); }
-  .club-chat > .chat-launcher { visibility: hidden; }
+  .club-chat > .fixed:not(.chat-launcher) { max-height: min(82vh, calc(100dvh - 108px)); }
   .club-footer { padding-bottom: 3rem; }
 }
 @media (max-width: 438px) {

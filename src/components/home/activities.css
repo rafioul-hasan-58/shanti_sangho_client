@@ -58,9 +58,13 @@
   .story-photo { min-height: 0; aspect-ratio: 1.65; width: 100%; height: auto; }
   .events-list { gap: .85rem; }
 }
+@media (max-width: 767px) {
+  .sports-list li { flex-direction: column; gap: .6rem; padding-inline: 0; }
+  .sports-list .sport-mark { align-self: center; }
+  .sports-list li:nth-child(odd) > div { padding-right: .65rem; }
+  .sports-list li:nth-child(even) > div { padding-left: 1.2rem; }
+}
 @media (max-width: 639px) {
-  .sports-list li { flex-direction: column; gap: .6rem; padding-right: .65rem; }
-  .sports-list li:nth-child(even) { padding-right: 0; }
   .sports-list h3 { font-size: 1.125rem; }
   .sports-list p { font-size: .85rem; }
   .story-photo { aspect-ratio: 1.22; }

@@ -5,6 +5,7 @@
 - [x] Hero carousel
 - [x] Skateboarding club mascot for page transitions and the first homepage photo, with reduced motion support
 - [x] Mobile-first landing page redesign with all existing sections, motion preferences, and Harun above Roman and Lutfor on phones
+- [x] Center sports icons in mobile columns and restore the floating chat button
 - [x] Member + admin dashboard shells, role switcher
 - [x] Login / register pages
 - [x] `dateOfBirth` field in user profile, profile settings, edit modal, and user details views

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { createPortal } from "react-dom";
 import usePanelDismiss from "@/components/home/usePanelDismiss";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,16 +21,6 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
   const pathname = usePathname();
   const isBn = locale === "bn";
   const isHome = pathname === `/${locale}`;
-  const [mobileSlot, setMobileSlot] = useState<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (!isHome) return;
-    const mobile = window.matchMedia("(max-width: 767px)");
-    const placeLauncher = () => setMobileSlot(mobile.matches ? document.getElementById("club-chat-slot") : null);
-    placeLauncher();
-    mobile.addEventListener("change", placeLauncher);
-    return () => mobile.removeEventListener("change", placeLauncher);
-  }, [isHome]);
   const [isOpen, setIsOpen] = useState(false);
   const chatButton = usePanelDismiss(isHome && isOpen, ".club-chat", setIsOpen);
   const [input, setInput] = useState("");
@@ -317,8 +306,8 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
   const launcher = (
     <div className="chat-launcher fixed bottom-6 right-6 z-50 flex items-center justify-center">
       {/* Radiating Waves / Radiation effect outside the button */}
-      {!isOpen && !isHome && (
-        <div className="absolute inset-0 pointer-events-none -z-10 flex items-center justify-center">
+      {!isOpen && (
+        <div className={`absolute inset-0 pointer-events-none -z-10 flex items-center justify-center motion-reduce:hidden ${isHome ? "md:hidden" : ""}`}>
           {/* Radiation Wave 1 (Brand Green) */}
           <span className="absolute w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#006a4e]/70 animate-radiate-1" />
           {/* Radiation Wave 2 (Vibrant Green) */}
@@ -379,7 +368,7 @@ export default function ChatBot({ locale, labels }: { locale: Locale; labels: Di
 
   return (
     <div className={isHome ? "chatbot-root club-chat" : "chatbot-root"}>
-      {isHome && mobileSlot ? createPortal(launcher, mobileSlot) : launcher}
+      {launcher}
 
       {/* Chatbot Popup Window */}
       {isOpen && (
