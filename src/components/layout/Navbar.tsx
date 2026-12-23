@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import usePanelDismiss from "@/components/home/usePanelDismiss";
 import Image from "next/image";
 import Link from "next/link";
+import { UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
@@ -25,6 +27,8 @@ export default function Navbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
   const isBn = locale === "bn";
+  const isHome = pathname === `/${locale}`;
+  const menuButton = usePanelDismiss(isHome && mobileMenuOpen, ".club-menu", setMobileMenuOpen);
 
   // Hide public navbar on dashboard and admin portal to show full-height dashboard layout
   const isDashboardRoute =
@@ -52,7 +56,7 @@ export default function Navbar({
     },
     {
       href: `/${locale}#committee`,
-      label: dict.nav.committee || (isBn ? "কমিটি" : "Comette"),
+      label: dict.nav.committee,
       hasDropdown: false,
     },
     {
@@ -63,12 +67,12 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[#006a4e] border-b-[3px] border-white shadow-md">
-      <div className="mx-auto flex h-16 md:h-[68px] max-w-7xl items-center justify-between pl-4 pr-0">
+    <header className={`sticky top-0 z-50 ${isHome ? "club-header" : "bg-[#006a4e] border-b-[3px] border-white shadow-md"}`}>
+      <div className={`flex items-center justify-between ${isHome ? "club-bar club-width" : "mx-auto h-16 md:h-[68px] max-w-7xl pl-4 pr-0"}`}>
         {/* Brand / Logo */}
         <Link
           href={`/${locale}`}
-          className="flex items-center gap-3 sm:gap-3.5 py-1 group outline-none focus:outline-none focus-visible:outline-none ring-0 select-none"
+          className="club-wordmark flex items-center gap-3 sm:gap-3.5 py-1 group outline-none focus:outline-none focus-visible:outline-none ring-0 select-none"
         >
           {/* 3D Flipping Logo */}
           <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 flex items-center justify-center perspective-800">
@@ -108,7 +112,7 @@ export default function Navbar({
         </Link>
 
         {/* Center / Desktop Nav Items */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 h-full">
+        <nav className="club-nav hidden md:flex items-center gap-6 lg:gap-8 h-full">
           {navLinks.map((item) => (
             <Link
               key={item.href}
@@ -131,7 +135,7 @@ export default function Navbar({
         {/* Right Action: Language Switcher + User Profile / Login Button */}
         <div className="flex items-center h-full">
           {/* Language Switcher */}
-          <div className="hidden sm:flex items-center mr-3">
+          <div className="club-language hidden sm:flex items-center mr-3">
             <LanguageSwitcher locale={locale} />
           </div>
 
@@ -140,21 +144,23 @@ export default function Navbar({
               <UserProfileDropdown user={user} locale={locale} onLogout={logout} />
             </div>
           ) : (
-            /* Login Button (Full height white block matching BCB style) */
             <Link
               href={`/${locale}/login`}
-              className="self-stretch flex items-center justify-center px-5 sm:px-8 bg-white text-[#006a4e] font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-neutral-100 transition-colors shadow-inner"
+              className={isHome ? "club-login" : "self-stretch flex items-center justify-center px-5 sm:px-8 bg-white text-[#006a4e] font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-neutral-100 transition-colors shadow-inner"}
             >
+              {isHome && <UserRound size={17} aria-hidden />}
               {dict.nav.login || (isBn ? "লগইন" : "LOGIN")}
             </Link>
           )}
 
+          {isHome && <div id="club-chat-slot" className="md:hidden" />}
           {/* Mobile Menu Hamburger */}
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex items-center justify-center p-3 text-white hover:text-white/80 focus:outline-none"
-            aria-label="Toggle navigation menu"
+            className="club-menu-button md:hidden flex items-center justify-center p-3 text-white hover:text-white/80 focus:outline-none"
+            aria-label={dict.nav.menu}
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
@@ -172,7 +178,7 @@ export default function Navbar({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#005a42] border-t border-white/20 px-4 py-4 space-y-3 shadow-lg animate-in slide-in-from-top duration-200">
+        <div className="club-menu md:hidden bg-[#005a42] border-t border-white/20 px-4 py-4 space-y-3 shadow-lg animate-in slide-in-from-top duration-200">
           <nav className="flex flex-col space-y-2">
             {navLinks.map((item) => (
               <Link
@@ -191,7 +197,7 @@ export default function Navbar({
             ))}
           </nav>
           <div className="pt-2 flex items-center justify-between">
-            <span className="text-xs uppercase tracking-wider text-white/80 font-semibold">Language</span>
+            <span className="text-xs uppercase tracking-wider text-white/80 font-semibold">{dict.nav.language}</span>
             <LanguageSwitcher locale={locale} />
           </div>
 

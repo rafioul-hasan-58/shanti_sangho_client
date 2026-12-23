@@ -1,0 +1,120 @@
+.club-home {
+  --club-ink: theme(colors.pitch);
+  --club-copy: color-mix(in srgb, var(--club-ink) 72%, theme(colors.white));
+  --club-rule: theme(colors.pitch / 14%);
+  --club-ease: cubic-bezier(.22,.7,.2,1);
+  background: theme(colors.white);
+  color: var(--club-ink);
+  font-family: var(--font-latin), var(--font-bangla), sans-serif;
+}
+.club-width {
+  width: min(1192px, 88%);
+  margin-inline: auto;
+}
+.club-home section[id] { scroll-margin-top: 81px; }
+.club-block { padding-block: clamp(3.75rem, 6.4vw, 6.5rem); }
+.club-heading { margin-bottom: clamp(1.8rem, 3vw, 3rem); }
+.club-heading.centered { text-align: center; max-width: 680px; margin-inline: auto; }
+.club-heading p, .story-text p, .tribute-info p, .events-list p {
+  color: var(--club-copy);
+  font-size: clamp(.9375rem,1.08vw,1rem);
+  line-height: 1.75;
+  margin-top: 1rem;
+}
+.club-heading p { margin-top: .8rem; max-width: 46rem; text-wrap: pretty; }
+.club-label, .person-role, .event-category {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--primary);
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .15em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+.club-label::before {
+  content: "";
+  width: 5px;
+  height: 15px;
+  margin: 0 18px 0 3px;
+  background: var(--secondary);
+  box-shadow: 8px 0 var(--secondary), 16px 0 var(--secondary);
+  transform: skew(-21deg);
+}
+.club-title {
+  font: 700 clamp(2.4rem,3.9vw,3.6rem)/1.04 var(--club-display), var(--font-latin), sans-serif;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin-top: .55rem;
+}
+.club-home:lang(bn) { font-family: var(--font-bangla),var(--font-latin),sans-serif; }
+.club-home:lang(bn) .club-title { font: 800 clamp(1.85rem,3.35vw,3.1rem)/1.3 var(--font-bangla); letter-spacing: 0; }
+.club-home:lang(bn) :is(.club-label,.person-role,.event-category) { font-size: .94rem; letter-spacing: normal; }
+.club-home:lang(bn) p { line-height: 1.75; }
+.club-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .85rem 1.4rem;
+  border-radius: 100px;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: .875rem;
+  font-weight: 700;
+  transition: background .25s, color .25s;
+}
+.club-button svg { flex: none; transition: transform .35s; }
+.club-button[aria-expanded=true] svg { transform: rotate(180deg); }
+.club-button:hover { background: var(--primary); color: theme(colors.white); }
+.questions { border-top: 1px solid var(--club-rule); }
+.question { border-bottom: 1px solid var(--club-rule); }
+.question button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  font-size: clamp(1rem,1.3vw,1.125rem);
+  font-weight: 650;
+  padding: 1.4rem 0;
+  transition: color .25s;
+}
+.question button svg { flex: none; transition: transform .35s ease; }
+.question button:hover, .question button[aria-expanded=true] { color: var(--primary); }
+.question button[aria-expanded=true] svg { transform: rotate(45deg); }
+.answer {
+  display: grid;
+  grid-template-rows: 1fr;
+  color: var(--club-copy);
+  font-size: .95rem;
+  line-height: 1.7;
+  transition: grid-template-rows .36s var(--club-ease), opacity .25s;
+}
+.answer[inert] { grid-template-rows: 0fr; opacity: 0; }
+.club-home :is(button,a):focus-visible, .club-header :is(a,button):focus-visible, .club-footer a:focus-visible {
+  outline: 3px solid var(--secondary) !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 1023px) {
+  .club-width { width: 91%; }
+  .club-home section[id] { scroll-margin-top: 69px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.club-home) { scroll-behavior: smooth; }
+  .club-home .club-enter, .club-person:nth-child(n+9) {
+    animation: club-rise .67s var(--club-ease) backwards;
+  }
+  .club-home :is(.sports-list,.committee-grid,.admin-grid) > :nth-child(4n+2) { animation-delay: 60ms; }
+  .club-home :is(.sports-list,.committee-grid,.admin-grid) > :nth-child(4n+3) { animation-delay: 120ms; }
+  .club-home :is(.sports-list,.committee-grid,.admin-grid) > :nth-child(4n+4) { animation-delay: 180ms; }
+  .events-list article:nth-child(2), .tribute:nth-child(2) { animation-delay: 80ms; }
+  .events-list article:nth-child(3), .tribute:nth-child(3) { animation-delay: 160ms; }
+  @keyframes club-rise { from { opacity: 0; transform: translateY(18px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .club-home *, .club-header *, .club-footer * { transition-duration: 0s !important; animation: none !important; }
+}

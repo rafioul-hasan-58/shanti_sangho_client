@@ -5,10 +5,11 @@
   },
   "brand": "Shavarchala Shanti Sangho",
   "loading": "Loading…",
+  "chat": { "open": "Open chat", "close": "Close chat" },
   "nav": {
     "home": "Home",
     "about": "About Us",
-    "committee": "Comette",
+    "committee": "Committee",
     "members": "Members",
     "gallery": "Gallery",
     "spl": "SPL",
@@ -17,26 +18,36 @@
     "events": "Events",
     "contact": "Contact",
     "dashboard": "My dashboard",
-    "admin": "Admin dashboard"
+    "admin": "Admin dashboard",
+    "language": "Language",
+    "menu": "Toggle navigation menu"
   },
   "hero": {
     "slides": [
       {
-        "title": "United We Work, Win or Lose with Pride",
-        "text": "Unity, cooperation, and sports can bring mental peace and help build a better life."
+        "title": "United We Work, Win\u00a0or\u00a0Lose",
+        "alt": "Club members gathered on the field with their trophies",
+        "text": "Unity, cooperation, and sports can bring mental peace and help build a better life.",
+        "accent": "with Pride"
       },
       {
-        "title": "We Believe Unity Is Our Greatest Strength",
-        "text": "Sports are not just entertainment; they help develop discipline, patience, brotherhood, and a healthy mindset."
+        "title": "We Believe Unity Is Our",
+        "alt": "Football players and supporters lined up on the pitch",
+        "text": "Sports are not just entertainment; they help develop discipline, patience, brotherhood, and a healthy mindset.",
+        "accent": "Greatest Strength"
       },
       {
-        "title": "Healthy Body, Happy Mind, Stronger Bonds",
-        "text": "Regular sports activities keep the body healthy, refresh the mind, and strengthen relationships among people."
+        "title": "Healthy Body, Happy Mind,",
+        "alt": "Club members at a community awards gathering",
+        "text": "Regular sports activities keep the body healthy, refresh the mind, and strengthen relationships among people.",
+        "accent": "Stronger Bonds"
       }
     ],
     "prev": "Previous slide",
     "next": "Next slide",
-    "goTo": "Go to slide"
+    "goTo": "Go to slide",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow"
   },
   "sections": {
     "sportsTitle": "What we play",
@@ -57,7 +68,191 @@
         "name": "Badminton",
         "text": "Winter badminton tournaments and court practice."
       }
-    ]
+    ],
+    "sportsLabel": "OUR SPORTS & ACTIVITIES",
+    "about": {
+      "label": "OUR FOUNDATION & HERITAGE",
+      "title": "Founded in 2007: 19+ Years of Community & Sporting Excellence",
+      "caption": "19+ Years of SPL, Annual Sports & Waz Mahfil",
+      "paragraphs": [
+        "Established in 2007 by visionary youth and sports enthusiasts in Shavarchala, Shanti Sangho began with a shared dream: creating a healthy sports environment, nurturing athletic talent, and fostering lasting brotherhood in the community.",
+        "For over 19 years, Shavarchala Shanti Sangho has proudly and consistently organized three signature annual events — the SPL (Shanti Sangho Premier League), the Annual Sports Program, and the Annual Waz Mahfil. Beyond sports, we lead community service, humanitarian aid, and social welfare programs."
+      ],
+      "stats": [
+        {
+          "value": "2007",
+          "label": "Foundation Year"
+        },
+        {
+          "value": "19+",
+          "label": "Years of Heritage"
+        },
+        {
+          "value": "SPL",
+          "label": "Premier League"
+        },
+        {
+          "value": "3",
+          "label": "Signature Annual Events"
+        }
+      ],
+      "programs": [
+        {
+          "name": "SPL Premier League",
+          "text": "Football & Cricket"
+        },
+        {
+          "name": "Annual Sports Program",
+          "text": "Athletics & Games"
+        },
+        {
+          "name": "Annual Waz Mahfil",
+          "text": "Spiritual Gathering"
+        }
+      ]
+    },
+    "events": {
+      "label": "19+ YEARS OF HERITAGE EVENTS",
+      "title": "SPL & Our 3 Signature Annual Events",
+      "intro": "For over 19 years, Shavarchala Shanti Sangho has consistently organized 3 signature annual programs — the SPL Premier League, the Annual Sports Program, and the Annual Waz Mahfil.",
+      "items": [
+        {
+          "number": "01",
+          "category": "Premier League",
+          "title": "SPL Premier League",
+          "text": "Shanti Sangho's premier sporting event. Featuring exciting summer football and winter cricket tournaments with enthusiastic local teams.",
+          "tag": "Football & Cricket"
+        },
+        {
+          "number": "02",
+          "category": "Sports Competition",
+          "title": "Annual Sports Program",
+          "text": "A community festival of athletics, sprints, fun contests, and traditional sports bringing together children, youth, and elders alike.",
+          "tag": "Community Festival"
+        },
+        {
+          "number": "03",
+          "category": "Spiritual & Moral",
+          "title": "Annual Waz Mahfil",
+          "text": "An inspirational annual spiritual gathering with esteemed Islamic scholars to promote faith, moral values, youth guidance, and community peace.",
+          "tag": "Values & Peace"
+        }
+      ]
+    },
+    "pioneers": {
+      "label": "Former Presidents",
+      "title": "Pioneer of Peace",
+      "intro": "Honoring our esteemed former presidents who ignited the torch of peace, unity, and brotherhood across generations of Shavarchala Shanti Sangho.",
+      "leaders": [
+        {
+          "name": "Harun Sheikh",
+          "role": "Founder President",
+          "tribute": "Forever honored for his guiding leadership, steadfast commitment to harmony, and building the foundation of Shavarchala Shanti Sangho."
+        },
+        {
+          "name": "Tanvir Khorshed Roman",
+          "role": "Former President",
+          "tribute": "A revered pioneer whose inspiring dedication deepened the club's fraternal bond, athletic spirit, and social leadership."
+        },
+        {
+          "name": "Lutfor Rahman",
+          "role": "Former President",
+          "tribute": "An unforgettable stalwart who united local youth in brotherhood through sportsmanship, discipline, and community peace."
+        }
+      ]
+    },
+    "committee": {
+      "label": "LEADERSHIP & MANAGEMENT",
+      "title": "Executive Committee",
+      "intro": "Governing council of {count} executive members",
+      "all": "View All Committee Members ({count})"
+    },
+    "admins": {
+      "label": "DIGITAL & MEDIA WING",
+      "title": "Facebook & Website Admin Panel",
+      "intro": "{count}-member dedicated team managing official website, Facebook page & digital media",
+      "all": "View All Admins ({count})"
+    },
+    "officialPage": "Visit Official Page",
+    "details": "View Details",
+    "less": "Show Less",
+    "faq": {
+      "label": "FAQ",
+      "title": "Frequently Asked Questions",
+      "intro": "Learn more about Shavarchala Shanti Sangho, our leadership, website engineering, tech stack, and community.",
+      "items": [
+        {
+          "id": "founding",
+          "question": "When was Shavarchala Shanti Sangho founded?",
+          "paragraphs": [
+            "Shavarchala Shanti Sangho was officially established in 2007. For over 19+ years, the organization has consistently championed brotherhood, community welfare, athletic development, and positive youth leadership across Shavarchala and surrounding villages.",
+            "The club began its historic journey under Founder President Harun Sheikh and dedicated local youth aiming to build a united and vibrant community."
+          ]
+        },
+        {
+          "id": "president",
+          "question": "Who is the current President of the club?",
+          "paragraphs": [
+            "The current President of Shavarchala Shanti Sangho is Mahfojor Rahman.",
+            "Under his dedicated leadership, the 16-member executive council and club members successfully organize signature annual events including the SPL Premier League, annual athletics, community welfare initiatives, and cultural gatherings."
+          ],
+          "link": "View President's Profile"
+        },
+        {
+          "id": "engineer",
+          "question": "Who is the Software / Lead Engineer of this website?",
+          "paragraphs": [
+            "Sourav Prodhan is the Lead Engineer, Creator, and primary maintainer of the Shavarchala Shanti Sangha website. He has independently handled the website's planning, design, development, and all technical operations and maintenance.",
+            "He completed his Diploma in Engineering in Computer Science & Technology (CST) from Mymensingh Polytechnic Institute. He is currently working as a Software Engineer."
+          ],
+          "link": "View Engineer's Profile"
+        },
+        {
+          "id": "technology",
+          "question": "What technologies are used to build this website?",
+          "paragraphs": [
+            "The website is built using the following technologies:",
+            "Frontend: Next.js 15, React 19, TypeScript, Tailwind CSS",
+            "Backend: Node.js, NestJS, REST API, JWT Authentication",
+            "Database: MongoDB, Prisma ORM",
+            "Cloud & Authentication: Cloudinary, Google OAuth 2.0",
+            "Other Features: Bangla and English support, admin dashboard, and member management."
+          ]
+        },
+        {
+          "id": "members",
+          "question": "How many members does Shavarchala Shanti Sangho have?",
+          "paragraphs": [
+            "Shavarchala Shanti Sangho represents a growing community spanning youth, community elders, and expatriates abroad.",
+            "Additionally, numerous village supporters and expatriate brothers globally actively sponsor, advise, and support the club's social welfare and sports programs."
+          ],
+          "stats": [
+            [
+              "16",
+              "Executive Council"
+            ],
+            [
+              "12",
+              "Digital & Media Admins"
+            ],
+            [
+              "150+",
+              "Registered Members"
+            ]
+          ],
+          "link": "Explore Members Directory"
+        },
+        {
+          "id": "join",
+          "question": "How can someone join or register as a member?",
+          "paragraphs": [
+            "Joining our official community is quick and easy via Google Single Sign-On or Email registration.",
+            "After registering, simply complete your personal and contact details from the dashboard and submit for club membership verification. Once reviewed and approved by the administration, your profile appears in the official directory."
+          ],
+          "link": "Register Now"
+        }
+      ]
+    }
   },
   "role": {
     "label": "Viewing as",

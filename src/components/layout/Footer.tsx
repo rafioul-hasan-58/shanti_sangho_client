@@ -22,6 +22,7 @@ export default function Footer({
 }) {
   const pathname = usePathname();
   const isBn = locale === "bn";
+  const isHome = pathname === `/${locale}`;
 
   // Hide footer on dashboard, admin portals, and member details view
   const isDashboardRoute =
@@ -63,9 +64,9 @@ export default function Footer({
   ];
 
   return (
-    <footer className={`${isAuthRoute ? "hidden md:block " : "mt-20 "}border-t-[3px] border-white bg-[#006a4e] text-white font-sans shadow-lg`}>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <footer className={isHome ? "club-footer" : `${isAuthRoute ? "hidden md:block " : "mt-20 "}border-t-[3px] border-white bg-[#006a4e] text-white font-sans shadow-lg`}>
+      <div className={`py-12 md:py-16 ${isHome ? "club-width" : "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"}`}>
+        <div className="footer-columns grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Brand & Description */}
           <div className="md:col-span-5 lg:col-span-5 space-y-4">
             <Link
@@ -157,10 +158,10 @@ export default function Footer({
 
           {/* Right Column: Lead Engineer & Creator Card */}
           <div className="md:col-span-4 lg:col-span-4">
-            <div className="rounded-2xl border border-white/20 bg-white p-5 shadow-xl hover:shadow-2xl transition-all text-gray-900">
+            <div className={isHome ? "creator" : "rounded-2xl border border-white/20 bg-white p-5 shadow-xl hover:shadow-2xl transition-all text-gray-900"}>
               {/* Creator Pill Badge */}
               <div className="mb-3">
-                <span className="inline-block rounded-full bg-purple-50 border border-purple-200/80 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-700">
+                <span className={isHome ? "creator-title" : "inline-block rounded-full bg-purple-50 border border-purple-200/80 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-700"}>
                   LEAD ENGINEER & CREATOR
                 </span>
               </div>
@@ -169,13 +170,13 @@ export default function Footer({
               <div className="flex items-center gap-3.5">
                 {/* Avatar with status dot */}
                 <div className="relative shrink-0">
-                  <div className="h-12 w-12 sm:h-13 sm:w-13 rounded-xl overflow-hidden ring-2 ring-purple-200/90 shadow-xs bg-purple-50">
+                  <div className={isHome ? "creator-photo" : "h-12 w-12 sm:h-13 sm:w-13 rounded-xl overflow-hidden ring-2 ring-purple-200/90 shadow-xs bg-purple-50"}>
                     <Image
                       src="/images/committee/sourav_footer.png"
                       alt="Sourav Prodhan"
                       width={56}
                       height={56}
-                      priority
+                      priority={!isHome}
                       className="h-full w-full object-cover"
                     />
                   </div>

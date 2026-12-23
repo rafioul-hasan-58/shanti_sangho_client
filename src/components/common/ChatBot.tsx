@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
+import usePanelDismiss from "@/components/home/usePanelDismiss";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/getDictionary";
 import { BRAND_NAME_EN, FULL_BRAND_NAME_EN } from "@/lib/constants/site";
 
 interface Message {
@@ -15,10 +18,22 @@ interface Message {
   quickAction?: { label: string; href: string };
 }
 
-export default function ChatBot({ locale }: { locale: Locale }) {
+export default function ChatBot({ locale, labels }: { locale: Locale; labels: Dictionary["chat"] }) {
   const pathname = usePathname();
   const isBn = locale === "bn";
+  const isHome = pathname === `/${locale}`;
+  const [mobileSlot, setMobileSlot] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const placeLauncher = () => setMobileSlot(mobile.matches ? document.getElementById("club-chat-slot") : null);
+    placeLauncher();
+    mobile.addEventListener("change", placeLauncher);
+    return () => mobile.removeEventListener("change", placeLauncher);
+  }, [isHome]);
   const [isOpen, setIsOpen] = useState(false);
+  const chatButton = usePanelDismiss(isHome && isOpen, ".club-chat", setIsOpen);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -299,67 +314,72 @@ export default function ChatBot({ locale }: { locale: Locale }) {
     }, 600);
   };
 
-  return (
-    <div className="chatbot-root">
-      {/* Floating Action Button (Matches the User's Attached Screenshot with Radiation Effect) */}
-      <div className="fixed bottom-6 right-6 z-50 flex items-center justify-center">
-        {/* Radiating Waves / Radiation effect outside the button */}
-        {!isOpen && (
-          <div className="absolute inset-0 pointer-events-none -z-10 flex items-center justify-center">
-            {/* Radiation Wave 1 (Brand Green) */}
-            <span className="absolute w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#006a4e]/70 animate-radiate-1" />
-            {/* Radiation Wave 2 (Vibrant Green) */}
-            <span className="absolute w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#007a5a]/60 animate-radiate-2" />
-            {/* Ambient outer glow */}
-            <span className="absolute -inset-3 rounded-full bg-emerald-400/30 blur-md animate-pulse" />
-          </div>
-        )}
+  const launcher = (
+    <div className="chat-launcher fixed bottom-6 right-6 z-50 flex items-center justify-center">
+      {/* Radiating Waves / Radiation effect outside the button */}
+      {!isOpen && !isHome && (
+        <div className="absolute inset-0 pointer-events-none -z-10 flex items-center justify-center">
+          {/* Radiation Wave 1 (Brand Green) */}
+          <span className="absolute w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#006a4e]/70 animate-radiate-1" />
+          {/* Radiation Wave 2 (Vibrant Green) */}
+          <span className="absolute w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#007a5a]/60 animate-radiate-2" />
+          {/* Ambient outer glow */}
+          <span className="absolute -inset-3 rounded-full bg-emerald-400/30 blur-md animate-pulse" />
+        </div>
+      )}
 
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close chatbot" : "Open chatbot"}
-          style={
-            isOpen
-              ? { backgroundColor: "#005a42" }
-              : {
-                  background:
-                    "linear-gradient(135deg, #005a42 0%, #006a4e 40%, #007a5a 75%, #008f6b 100%)",
-                }
-          }
-          className={`relative group w-14 h-14 sm:w-15 sm:h-15 rounded-full flex items-center justify-center border-[2.5px] border-white transition-all duration-300 transform active:scale-95 cursor-pointer ${
-            isOpen
-              ? "text-white rotate-90 shadow-2xl ring-4 ring-white/40"
-              : "text-white hover:scale-105 shadow-[0_8px_24px_rgba(0,106,78,0.42),0_4px_12px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_28px_rgba(0,106,78,0.55),0_6px_16px_rgba(0,0,0,0.3)]"
-          }`}
-        >
-          {isOpen ? (
-            /* Close Icon when open */
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        ref={chatButton}
+        aria-label={isOpen ? labels.close : labels.open}
+        aria-expanded={isOpen}
+        style={
+          isOpen
+            ? { backgroundColor: "#005a42" }
+            : {
+                background:
+                  "linear-gradient(135deg, #005a42 0%, #006a4e 40%, #007a5a 75%, #008f6b 100%)",
+              }
+        }
+        className={`relative group w-14 h-14 sm:w-15 sm:h-15 rounded-full flex items-center justify-center border-[2.5px] border-white transition-all duration-300 transform active:scale-95 cursor-pointer ${
+          isOpen
+            ? "text-white rotate-90 shadow-2xl ring-4 ring-white/40"
+            : "text-white hover:scale-105 shadow-[0_8px_24px_rgba(0,106,78,0.42),0_4px_12px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_28px_rgba(0,106,78,0.55),0_6px_16px_rgba(0,0,0,0.3)]"
+        }`}
+      >
+        {isOpen ? (
+          /* Close Icon when open */
+          <svg
+            className="w-6 h-6 stroke-white fill-none"
+            viewBox="0 0 24 24"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        ) : (
+          /* Speech bubble icon matching screenshot */
+          <div className="relative flex items-center justify-center">
             <svg
-              className="w-6 h-6 stroke-white fill-none"
+              className="w-7 h-7 stroke-white fill-none group-hover:scale-105 transition-transform duration-200"
               viewBox="0 0 24 24"
-              strokeWidth={2.5}
+              strokeWidth={2.2}
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              <path d="M18 6L6 18M6 6l12 12" />
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
             </svg>
-          ) : (
-            /* Speech bubble icon matching screenshot */
-            <div className="relative flex items-center justify-center">
-              <svg
-                className="w-7 h-7 stroke-white fill-none group-hover:scale-105 transition-transform duration-200"
-                viewBox="0 0 24 24"
-                strokeWidth={2.2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-              </svg>
-            </div>
-          )}
-        </button>
-      </div>
+          </div>
+        )}
+      </button>
+    </div>
+  );
+
+  return (
+    <div className={isHome ? "chatbot-root club-chat" : "chatbot-root"}>
+      {isHome && mobileSlot ? createPortal(launcher, mobileSlot) : launcher}
 
       {/* Chatbot Popup Window */}
       {isOpen && (

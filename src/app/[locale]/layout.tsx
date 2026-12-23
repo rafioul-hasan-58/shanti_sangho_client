@@ -64,7 +64,7 @@ export default async function LocaleLayout({
               <Navbar locale={locale} dict={dict} />
               {children}
               <Footer dict={dict} locale={locale} />
-              <ChatBot locale={locale} />
+              <ChatBot locale={locale} labels={dict.chat} />
             </AuthProvider>
           </RoleProvider>
         </QueryProvider>
