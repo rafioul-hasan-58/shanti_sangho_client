@@ -42,7 +42,7 @@ export default function PeopleSection({ id, locale, copy, people, details, less,
                   alt={person.name}
                   src={person.image}
                   fill
-                  sizes={compact ? "76px" : "(min-width: 1200px) 280px, (min-width: 768px) 23vw, 45vw"}
+                  sizes={compact ? "(min-width: 768px) 96px, 80px" : "(min-width: 1200px) 280px, (min-width: 768px) 23vw, 45vw"}
                   unoptimized={person.image.endsWith(".svg")}
                 />
               </div>

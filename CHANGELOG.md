@@ -1,4 +1,5 @@
 # Changelog
+- Centered sports names and descriptions under their icons. Harun keeps his full tribute, while Roman and Lutfor each have a centered portrait, role and name. Redesigned the digital team's profile cards with larger portraits and two columns on phones.
 - Centered each sports icon on mobile and returned the chat button to the lower-right corner.
 - Refreshed the English and Bangla landing page with green and gold styling, responsive photos, custom sports illustrations, carousel controls, and gentle transitions. All sections retain their original order. On phones, Harun appears above Roman and Lutfor.
 - Added a smiling skateboarder built around the club crest. It appears while pages or the first homepage photo load, with English and Bangla loading labels and a still pose for reduced motion. The looping preview is available at `/images/shanti-skater.gif`.

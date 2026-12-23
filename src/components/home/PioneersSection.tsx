@@ -19,21 +19,25 @@ export default function PioneersSection({ locale, copy, brand }: {
         <h2 className="club-title">{pioneers.title}</h2>
         <p>{pioneers.intro}</p>
       </div>
-      <div className="grid grid-cols-2 gap-x-4 sm:gap-x-7 md:grid-cols-3 md:gap-6">
+      <div className="grid grid-cols-2 gap-y-7 gap-x-4 sm:gap-x-7 lg:grid-cols-[2.3fr_1fr_1fr]">
         {pioneers.leaders.map((person, i) => (
           <Link href={`/${locale}/${slugs[i]}`} key={slugs[i]} className="tribute" data-reveal>
             <div className="portrait">
               <Image src={`/images/formar_president/${slugs[i]}.png`} alt={person.name} fill
-                sizes="(min-width: 1280px) 380px, (min-width: 768px) 30vw, (min-width: 490px) 132px, 27vw" />
+                sizes="(min-width: 1024px) 250px, (min-width: 640px) 190px, (min-width: 490px) 132px, 27vw" />
             </div>
             <div className="tribute-info">
               <span className="person-role">
                 {i === 0 && <Crown aria-hidden size={16} />}{person.role}
               </span>
               <h3>{person.name}</h3>
-              <span className="text-sm text-brand-700">{brand}</span>
-              <p>“{person.tribute}”</p>
-              <span className="detail-link">{details}<ArrowUpRight aria-hidden size={16} /></span>
+              {person.tribute && (
+                <>
+                  <span className="text-sm text-brand-700">{brand}</span>
+                  <p>“{person.tribute}”</p>
+                  <span className="detail-link">{details}<ArrowUpRight aria-hidden size={16} /></span>
+                </>
+              )}
             </div>
           </Link>
         ))}
